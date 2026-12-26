@@ -1392,7 +1392,256 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    @media print { .step-nav { display: none !important; } }
+
+    /* ===== GLOBAL UI REFRESH & STATUSBAR v1.3.6 ===== */
+    :root {
+      --navy: #0f294a;
+      --navy-hover: #1a3d6b;
+      --navy-dark: #0a1c35;
+      --navy-tint: #eef4ff;
+      --brand-blue: #2563eb;
+      --bg-canvas: #dce4ee;
+      --bg-panel: #f4f7fb;
+      --border-hairline: #e2e8f0;
+      --border-ui: #cfd9e6;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px -4px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --ring: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .top-brand-stripe {
+      height: 3px;
+      background: linear-gradient(90deg, #0f172a 0%, #2563eb 55%, #06b6d4 100%);
+    }
+    .top-toolbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-bottom: 1px solid #d7e0ec;
+      box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+    }
+    .toolbar-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #dbe4f0;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.10);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .toolbar-logo-box:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand-blue);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+    }
+    .brand-title {
+      font-size: 14.5px;
+      letter-spacing: -0.2px;
+      color: var(--navy);
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+      letter-spacing: 0.1px;
+    }
+    .btn {
+      border-radius: 8.5px;
+      font-weight: 600;
+      letter-spacing: -0.05px;
+    }
+    .btn-soft-navy {
+      background: #edf4ff;
+      color: #163a70;
+      border-color: #c7dcfe;
+    }
+    .btn-soft-navy:hover {
+      background: #ddeaff;
+      border-color: #93bbfd;
+      color: #0f294a;
+    }
+    .btn-primary-print {
+      background-image: linear-gradient(180deg, #1d4ed8 0%, #0f294a 100%);
+      border-color: #0a1c35;
+      box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.42);
+    }
+    .btn-primary-print:hover {
+      background-image: linear-gradient(180deg, #2563eb 0%, #163761 100%);
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.48);
+    }
+    .left-editor {
+      background: #f2f5fa;
+      border-right: 1px solid #d5dfec;
+    }
+    .editor-tabs {
+      background: #e9eff7;
+      padding: 8px 11px;
+      gap: 6px;
+      border-bottom: 1px solid #d8e1ee;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: #475569;
+    }
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.55);
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #d2deee;
+      box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.10), inset 0 -2.5px 0 var(--brand-blue);
+    }
+    .form-card {
+      background: #ffffff;
+      border-radius: 13px;
+      border: 1px solid #dde5f0;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card:hover {
+      border-color: #c8d5e7;
+      box-shadow: var(--shadow-md);
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      background: #fcfdff;
+      border-color: #d2dce9;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      background: #ffffff;
+      border-color: var(--brand-blue);
+      box-shadow: var(--ring);
+    }
+    .right-preview {
+      background: radial-gradient(circle at 1px 1px, rgba(100, 116, 139, 0.18) 1px, transparent 0) 0 0 / 20px 20px, #d5dee9;
+    }
+    .preview-bar {
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #d5dfec;
+    }
+    .step-nav {
+      background: #fafcff;
+      border-top: 1px solid #dbe3ef;
+      padding: 9px 14px;
+    }
+
+    /* ===== BOTTOM APPLICATION STATUSBAR ===== */
+    .app-statusbar {
+      height: 29px;
+      flex-shrink: 0;
+      background: #0f1f38;
+      color: #cbd5e1;
+      border-top: 1px solid #1e3354;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      z-index: 36;
+      user-select: none;
+    }
+    .sb-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      min-width: 0;
+      color: #cbd5e1;
+    }
+    .sb-sep {
+      width: 1px;
+      height: 12px;
+      background: rgba(148, 163, 184, 0.28);
+      flex-shrink: 0;
+    }
+    .sb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+    .sb-save-text {
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    .sb-label {
+      color: #94a3b8;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .sb-mono {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sb-meta {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .sb-btn {
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 9999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background .14s ease, color .14s ease, border-color .14s ease;
+    }
+    .sb-btn:hover {
+      background: rgba(37, 99, 235, 0.30);
+      color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.55);
+    }
+    .sb-ota-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .sb-ver {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 1.5px 7px;
+      border-radius: 4px;
+    }
+    @media (max-width: 820px) {
+      .sb-hide-sm { display: none !important; }
+    }
+    @media print {
+      .step-nav, .app-statusbar { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1426,10 +1675,7 @@
         <div class="brand-title">
           <span>MeggerReport Pro</span>
         </div>
-        <div class="brand-status-row">
-          <span class="active-ba-pill" id="toolbar-active-ba">001/BA-MEGGER/MEP/XII/2026</span>
-          <span class="status-inline"><span class="status-dot"></span><span id="save-status-text">Siap</span></span>
-        </div>
+        <div class="brand-subtitle">Laporan Uji Tahanan Isolasi &bull; SLO / SLF</div>
       </div>
     </div>
 
@@ -2019,6 +2265,31 @@
       </div>
     </main>
   </div>
+
+  <!-- BOTTOM APPLICATION STATUSBAR -->
+  <footer class="app-statusbar no-print" role="status" aria-live="polite">
+    <div class="sb-group">
+      <span class="sb-item" title="Status penyimpanan otomatis draft">
+        <span class="sb-dot"></span>
+        <span id="save-status-text" class="sb-save-text">Siap</span>
+      </span>
+      <span class="sb-sep"></span>
+      <span class="sb-item" title="Nomor Berita Acara aktif">
+        <span class="sb-label sb-hide-sm">No. BA</span>
+        <span class="sb-mono" id="toolbar-active-ba">001/BA-MEGGER/MEP/XII/2026</span>
+      </span>
+      <span class="sb-sep sb-hide-sm"></span>
+      <span class="sb-item sb-meta sb-hide-sm" id="sb-doc-meta">3 Fasa &bull; 3 Lembar A4</span>
+    </div>
+    <div class="sb-group">
+      <button type="button" id="sb-ota-btn" class="sb-btn" title="Klik untuk cek pembaruan online dari GitHub">
+        <span class="sb-ota-dot"></span>
+        <span>GitHub OTA</span>
+      </button>
+      <span class="sb-sep"></span>
+      <span class="sb-ver" id="sb-app-version">v1.3.5</span>
+    </div>
+  </footer>
 
   <!-- ==================== MODAL 1: PENGATURAN APLIKASI (4 TAB) ==================== -->
   <div id="settings-modal" class="modal-backdrop no-print">
@@ -3807,6 +4078,11 @@
           });
           var countBadge = $('preview-page-count');
           if (countBadge) countBadge.textContent = 'Total: ' + totalPages + ' Lembar A4';
+          var sbMeta = $('sb-doc-meta');
+          if (sbMeta) {
+            var ph = (Store.state && Store.state.phaseType === '1P') ? '1 Fasa' : '3 Fasa';
+            sbMeta.textContent = ph + ' • ' + totalPages + ' Lembar A4';
+          }
         },
 
         renderMeggerOnly: function () {
@@ -4469,7 +4745,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.5',
+        APP_VERSION: '1.3.6',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -6450,6 +6726,7 @@
               var regLoaded = results[2];
               var info = results[3];
               if (info && info.ok && info.version) self.APP_VERSION = info.version;
+              if ($('sb-app-version')) $('sb-app-version').textContent = 'v' + self.APP_VERSION;
               if (regLoaded && !Store._hadSavedDraft) {
                 Store.state.baSeq = Store.nextSeq(Store.state.baYear);
               }
@@ -6466,6 +6743,8 @@
               if (dup) self.toast('Peringatan: Nomor ' + Store.baNo() + ' sudah tercatat sebelumnya.');
             }).catch(function () {});
           }
+          if ($('sb-app-version')) $('sb-app-version').textContent = 'v' + self.APP_VERSION;
+          if ($('sb-ota-btn')) $('sb-ota-btn').addEventListener('click', function () { App.checkForUpdate(true); });
           setTimeout(function () { App.checkForUpdate(false); }, 2500);
           var ab0 = document.querySelector('.zoom-btn.active');
           if (window.innerWidth <= 980 || (ab0 && ab0.getAttribute('data-zoom') === 'auto')) this.setZoom('auto');
