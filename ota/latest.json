@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.20",
-    "fileName":  "patch-v1.3.20.html",
-    "sha256":  "19ddd013fd97ea2d065e1bd3970af08e043731f839f016035cd794fc851c3f79",
-    "notes":  "SLD Engineering Suite: Lampiran SLD otomatis di PDF Laporan Megger, Hal. 2 Panel Schedule \u0026 Audit PUIL 2020 real-time (Arus/KHA/Drop V/Unbalance Fasa), TTD digital di etiket, 6 preset industri, Simpan/Buka .sld.json, Export PNG HD, dan Mode Manual Auto-Snap Port/Pan/Zoom/Align",
-    "publishedAt":  "2026-12-27T07:42:36.7471575+08:00"
+    "version":  "1.3.21",
+    "fileName":  "patch-v1.3.21.html",
+    "sha256":  "1c51dcf51e9d8aeb0d0312bdca395b3ef7c7f4625ab3fece8253a70d73c65885",
+    "notes":  "Perbaikan layout form SLD Builder (box-sizing, grid alignment, topbar \u0026 preview bar tidak tumpang tindih, scrollbar stabil)",
+    "publishedAt":  "2026-12-27T07:47:13.5866178+08:00"
 }

@@ -1763,100 +1763,132 @@
     }
     /* ===== SINGLE LINE DIAGRAM (SLD) BUILDER MODAL V2 ===== */
     #sld-modal .sld-modal-box {
-      width: 97vw; max-width: 1600px; height: 94vh; max-height: 95vh;
+      width: 97vw; max-width: 1620px; height: 95vh; max-height: 96vh;
       padding: 0; overflow: hidden; display: flex; flex-direction: column;
       border-radius: 12px; background: #eef2f7;
     }
+    #sld-modal .sld-modal-box *,
+    #sld-modal .sld-modal-box *::before,
+    #sld-modal .sld-modal-box *::after {
+      box-sizing: border-box;
+    }
     #sld-modal .sld-topbar {
       flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0;
-      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; min-height: 54px;
     }
-    #sld-modal .sld-brand { display: flex; align-items: center; gap: 10px; }
+    #sld-modal .sld-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     #sld-modal .sld-badge-ico {
-      width: 36px; height: 36px; border-radius: 8px; background: #1B365D; color: #ffffff;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px; letter-spacing: .04em;
+      width: 34px; height: 34px; border-radius: 8px; background: #1B365D; color: #ffffff;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; letter-spacing: .04em;
     }
     #sld-modal .sld-mode-switch {
-      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 9px; gap: 3px;
+      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 9px; gap: 3px; flex-shrink: 0;
     }
     #sld-modal .sld-mode-btn {
-      border: none; background: transparent; color: #475569; padding: 6px 13px;
-      border-radius: 7px; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      border: none; background: transparent; color: #475569; padding: 6px 12px; white-space: nowrap;
+      border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+      transition: background .12s ease, color .12s ease;
     }
     #sld-modal .sld-mode-btn.active {
       background: #1B365D; color: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,0.18);
     }
+    #sld-modal .sld-topbar-actions {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    #sld-modal .sld-topbar-sep {
+      width: 1px; height: 22px; background: #cbd5e1; margin: 0 2px; flex-shrink: 0;
+    }
     #sld-modal .sld-workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; }
     #sld-modal .sld-sidebar {
-      width: 400px; flex-shrink: 0; background: #f8fafc; border-right: 1px solid #e2e8f0;
+      width: 385px; flex-shrink: 0; background: #f8fafc; border-right: 1px solid #cbd5e1;
       display: flex; flex-direction: column; min-height: 0;
     }
     #sld-modal .sld-sidebar-head {
-      padding: 9px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 8px 10px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0;
     }
     #sld-modal .sld-sidebar-body {
-      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px;
+      display: flex; flex-direction: column; gap: 9px;
+      scrollbar-gutter: stable;
     }
     #sld-modal .sld-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px;
-      padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+      background: #ffffff; border: 1px solid #dbe2ea; border-radius: 9px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
     }
     #sld-modal .sld-card-title {
-      font-size: 12.5px; font-weight: 800; color: #1B365D; margin: 0;
+      font-size: 12px; font-weight: 800; color: #1B365D; margin: 0;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;
     }
-    #sld-modal .sld-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    #sld-modal .sld-g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
-    #sld-modal label.sld-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 3px; }
+    #sld-modal .sld-g2 {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 7px 8px; align-items: end;
+    }
+    #sld-modal .sld-g3 {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 7px; align-items: end;
+    }
+    #sld-modal .sld-g2 > div,
+    #sld-modal .sld-g3 > div { min-width: 0; }
+    #sld-modal label.sld-lbl {
+      display: block; font-size: 11px; font-weight: 700; color: #475569;
+      margin-bottom: 3px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     #sld-modal input[type="text"], #sld-modal input[type="number"], #sld-modal select {
-      width: 100%; padding: 6.5px 9px; border: 1px solid #cbd5e1; border-radius: 6px;
-      font-size: 12.5px; font-family: inherit; color: #0f172a; background: #ffffff;
+      width: 100%; height: 32px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 12px; font-family: inherit; color: #0f172a; background: #ffffff;
+      transition: border-color .12s ease, box-shadow .12s ease;
     }
     #sld-modal input:focus, #sld-modal select:focus {
-      outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.12);
+      outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.14);
     }
     #sld-modal .sld-chk {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600;
+      color: #334155; cursor: pointer; line-height: 1.3;
     }
-    #sld-modal .sld-chk input { width: 15px; height: 15px; accent-color: #1B365D; margin: 0; }
+    #sld-modal .sld-chk input { width: 14px; height: 14px; accent-color: #1B365D; margin: 0; flex-shrink: 0; }
     #sld-modal .sld-branch-item {
       border: 1px solid #cbd5e1; border-left: 4px solid #1B365D; border-radius: 7px;
-      padding: 8px 9px; background: #fbfdff; display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 9px; background: #f8fbff; display: flex; flex-direction: column; gap: 6px;
     }
     #sld-modal .sld-branch-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     #sld-modal .sld-branch-badge {
-      font-size: 11px; font-weight: 800; color: #ffffff; background: #1B365D;
+      font-size: 10.5px; font-weight: 800; color: #ffffff; background: #1B365D;
       padding: 2px 7px; border-radius: 4px;
     }
     #sld-modal .sld-orient-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     #sld-modal .sld-orient-btn {
-      padding: 8px 9px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #ffffff;
-      color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 8px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #ffffff;
+      color: #334155; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all .12s ease;
     }
     #sld-modal .sld-orient-btn.active {
       border-color: #1B365D; background: #eff6ff; color: #1B365D;
     }
-    #sld-modal .sld-tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    #sld-modal .sld-pal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    #sld-modal .sld-tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    #sld-modal .sld-pal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     #sld-modal .sld-tool-btn, #sld-modal .sld-pal-btn {
-      padding: 6.5px 6px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;
-      color: #1e293b; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
-      text-align: center; transition: all .12s ease;
+      min-height: 30px; padding: 5px 5px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;
+      color: #1e293b; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+      text-align: center; line-height: 1.2; transition: all .12s ease;
     }
     #sld-modal .sld-tool-btn:hover, #sld-modal .sld-pal-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
     #sld-modal .sld-tool-btn.active, #sld-modal .sld-pal-btn.active {
       background: #1B365D; color: #ffffff; border-color: #1B365D;
     }
     #sld-modal .sld-pal-cat {
-      font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: .04em; margin-top: 3px;
+      font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: .04em; margin-top: 3px;
     }
     #sld-modal .sld-preview-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #dbe3ee; }
     #sld-modal .sld-preview-bar {
-      height: 40px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0;
-      padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 42px; height: auto; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px 12px; flex-wrap: wrap;
     }
     #sld-modal .sld-preview-scroll {
       flex: 1; overflow: auto; padding: 16px; display: flex; justify-content: center; align-items: flex-start;
@@ -1864,8 +1896,12 @@
     #sld-modal .sld-sheet-frame {
       background: #ffffff; box-shadow: 0 12px 32px rgba(15,23,42,0.18);
       transform-origin: top center; transition: transform .14s ease;
+      flex-shrink: 0;
     }
     #sld-modal .sld-sheet-frame svg { display: block; width: 1122px; height: 793px; user-select: none; }
+    @media (max-width: 1180px) {
+      #sld-modal .sld-sidebar { width: 345px; }
+    }
     /* Enlarged Global App UI Scale (keeps .a4-page body print sizes intact) */
     .brand-subtitle { font-size: 12px !important; }
     .tab-btn { font-size: 13px !important; padding: 9px 6px !important; }
@@ -2962,14 +2998,16 @@
           <button type="button" id="btn-sld-mode-simple" class="sld-mode-btn active">1. Mode Simple</button>
           <button type="button" id="btn-sld-mode-manual" class="sld-mode-btn">2. Mode Manual (Kanvas)</button>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="btn-sld-save-json" class="btn btn-outline btn-sm" title="Simpan proyek SLD ke file .sld.json">Simpan SLD</button>
-          <button type="button" id="btn-sld-open-json" class="btn btn-outline btn-sm" title="Buka file proyek .sld.json">Buka SLD</button>
+        <div class="sld-topbar-actions">
+          <button type="button" id="btn-sld-save-json" class="btn btn-outline btn-sm" title="Simpan proyek SLD ke file .sld.json">Simpan</button>
+          <button type="button" id="btn-sld-open-json" class="btn btn-outline btn-sm" title="Buka file proyek .sld.json">Buka</button>
           <input type="file" id="sld-file-open" accept=".json,.sld.json" style="display:none;" />
+          <span class="sld-topbar-sep" aria-hidden="true"></span>
           <button type="button" id="btn-sld-png" class="btn btn-outline btn-sm" title="Unduh gambar PNG resolusi tinggi 300 DPI">PNG HD</button>
           <button type="button" id="btn-sld-svg" class="btn btn-outline btn-sm">SVG</button>
           <button type="button" id="btn-sld-print" class="btn btn-outline btn-sm">Cetak</button>
           <button type="button" id="btn-sld-pdf" class="btn btn-navy btn-sm">Simpan PDF SLD</button>
+          <span class="sld-topbar-sep" aria-hidden="true"></span>
           <button type="button" id="btn-sld-close" class="btn btn-outline btn-sm" title="Tutup">&times; Tutup</button>
         </div>
       </div>
@@ -2993,7 +3031,7 @@
               <div id="sld-puil-banner" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;color:#14532d;"></div>
               <div class="sld-card">
                 <h4 class="sld-card-title">
-                  <span>Arah Diagram &amp; Konversi</span>
+                  <span>A. Arah Diagram &amp; Konversi</span>
                   <button type="button" id="btn-sld-to-manual" class="btn btn-soft-navy btn-xs" title="Salin diagram ini ke Mode Manual agar bisa digeser &amp; diedit bebas">Edit di Mode Manual &rarr;</button>
                 </h4>
                 <div class="sld-orient-row">
@@ -7814,7 +7852,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.20',
+        APP_VERSION: '1.3.21',
         _updating: false,
 
         checkForUpdate: async function (manual) {
