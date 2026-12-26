@@ -56,7 +56,7 @@ function Push-ToGitHub([string]$commitMsg) {
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-      & git add package.json package-lock.json main.js preload.js index.html publish-ota.ps1 publish-update.bat build_windows.bat .gitignore build ota
+      & git add package.json package-lock.json main.js preload.js index.html publish-ota.ps1 publish-update.bat build_windows.bat .gitignore .gitattributes build ota
       if ($LASTEXITCODE -ne 0) { throw "git add gagal." }
       $status = & git status --porcelain
       if ($status) {
