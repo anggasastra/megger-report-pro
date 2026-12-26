@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.16",
-    "fileName":  "patch-v1.3.16.html",
-    "sha256":  "aac07e046c32c982f6be623428641c0b50b7aa9e01ba4297b91a56a8ad567105",
-    "notes":  "Pilihan ukuran kertas SLD (A3, A4, F4, A2, A5 Landscape) dengan skala teks proporsional agar tajam dan mudah dibaca saat printout",
-    "publishedAt":  "2026-12-27T02:57:43.3901818+08:00"
+    "version":  "1.3.17",
+    "fileName":  "patch-v1.3.17.html",
+    "sha256":  "9a8ad0cf8bb1deaae3fd1de0b5921f0de0489fbc362a7dbdf8a2c3d1fd28bc2c",
+    "notes":  "SLD Mode Simple mendukung sub-cabang distribusi (cabang pada cabang), simbol standar IEC 60617 lengkap (saklar tunggal/ganda/triple/tukar, stop kontak arde/ganda, pompa, heater), dan pilihan warna Hitam Polos (CAD) vs Berwarna",
+    "publishedAt":  "2026-12-27T03:14:09.6736731+08:00"
 }

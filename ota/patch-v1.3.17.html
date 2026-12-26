@@ -3156,12 +3156,20 @@
                   <button type="button" class="sld-pal-btn" data-msym="busbar-v">Busbar Vert</button>
                   <button type="button" class="sld-pal-btn" data-msym="subpanel">Sub-Panel</button>
                 </div>
-                <div class="sld-pal-cat">Beban &amp; Teks</div>
+                <div class="sld-pal-cat">Saklar, Stop Kontak &amp; Beban</div>
                 <div class="sld-pal-grid">
-                  <button type="button" class="sld-pal-btn" data-msym="motor">Motor (M)</button>
                   <button type="button" class="sld-pal-btn" data-msym="lamp">Lampu</button>
+                  <button type="button" class="sld-pal-btn" data-msym="sw-single">Saklar Tunggal</button>
+                  <button type="button" class="sld-pal-btn" data-msym="sw-double">Saklar Ganda</button>
+                  <button type="button" class="sld-pal-btn" data-msym="sw-triple">Saklar Triple</button>
+                  <button type="button" class="sld-pal-btn" data-msym="sw-hotel">Saklar Tukar</button>
                   <button type="button" class="sld-pal-btn" data-msym="socket">Stop Kontak</button>
+                  <button type="button" class="sld-pal-btn" data-msym="socket-pe">Stop Kontak PE</button>
+                  <button type="button" class="sld-pal-btn" data-msym="socket-double">Stop Kontak 2x</button>
                   <button type="button" class="sld-pal-btn" data-msym="ac">Unit AC</button>
+                  <button type="button" class="sld-pal-btn" data-msym="motor">Motor (M)</button>
+                  <button type="button" class="sld-pal-btn" data-msym="pump">Pompa Air</button>
+                  <button type="button" class="sld-pal-btn" data-msym="heater">Water Heater</button>
                   <button type="button" class="sld-pal-btn" data-msym="capacitor">Kapasitor</button>
                   <button type="button" class="sld-pal-btn" data-msym="text">Teks Label</button>
                 </div>
@@ -3184,6 +3192,13 @@
           <div class="sld-preview-bar">
             <div id="sld-preview-status" style="font-size:12px;font-weight:700;color:#1B365D;">Live Vector Preview</div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <label for="sld-color-mode" style="font-size:11.5px;color:#475569;font-weight:700;margin:0;">Warna:</label>
+                <select id="sld-color-mode" style="width:auto;padding:4px 8px;font-size:12px;font-weight:700;border-radius:6px;">
+                  <option value="color">Berwarna (Fasa R/S/T)</option>
+                  <option value="mono">Hitam Polos (CAD / B&amp;W)</option>
+                </select>
+              </div>
               <div style="display:flex;align-items:center;gap:5px;">
                 <label for="sld-paper-size" style="font-size:11.5px;color:#475569;font-weight:700;margin:0;">Kertas:</label>
                 <select id="sld-paper-size" style="width:auto;padding:4px 8px;font-size:12px;font-weight:700;border-radius:6px;">
@@ -4979,13 +4994,37 @@
           ground:    { label: 'PE', sub: '≤ 2 Ω', color: '#15803d' },
           'busbar-h':{ label: 'BUSBAR R-S-T-N-PE', sub: '', color: '#1B365D', w: 280 },
           'busbar-v':{ label: 'BUSBAR', sub: '', color: '#1B365D', h: 240 },
-          subpanel:  { label: 'SDP Lantai 1', sub: 'Sub-Panel', color: '#1B365D', va: 5000 },
-          motor:     { label: 'Motor / Pompa', sub: '3 Phase', color: '#1B365D', va: 3500 },
-          lamp:      { label: 'Penerangan', sub: 'Lampu', color: '#d97706', va: 1000 },
-          socket:    { label: 'Stop Kontak', sub: 'Umum', color: '#dc2626', va: 1800 },
-          ac:        { label: 'Unit AC', sub: 'Split/VRV', color: '#0891b2', va: 2200 },
-          capacitor: { label: 'Kapasitor Bank', sub: 'kVAR', color: '#7c3aed' },
-          text:      { label: 'Catatan / Label', sub: '', color: '#0f172a' }
+          subpanel:       { label: 'SDP Lantai 1', sub: 'Sub-Panel', color: '#1B365D', va: 5000 },
+          lamp:           { label: 'Penerangan', sub: 'Lampu', color: '#d97706', va: 800 },
+          'sw-single':    { label: 'Saklar Tunggal', sub: 'S1 (1 Gang)', color: '#1B365D', va: 400 },
+          'sw-double':    { label: 'Saklar Ganda', sub: 'S2 (Seri)', color: '#1B365D', va: 600 },
+          'sw-triple':    { label: 'Saklar Triple', sub: 'S3 (3 Gang)', color: '#1B365D', va: 900 },
+          'sw-hotel':     { label: 'Saklar Tukar', sub: 'S6 (Hotel)', color: '#1B365D', va: 400 },
+          socket:         { label: 'Stop Kontak', sub: 'Umum', color: '#dc2626', va: 1600 },
+          'socket-pe':    { label: 'Stop Kontak PE', sub: 'Berarde', color: '#dc2626', va: 1800 },
+          'socket-double':{ label: 'Stop Kontak 2x', sub: 'Ganda', color: '#dc2626', va: 2200 },
+          ac:             { label: 'Unit AC', sub: 'Split/VRV', color: '#0891b2', va: 2200 },
+          motor:          { label: 'Motor Listrik', sub: '3 Phase', color: '#1B365D', va: 3500 },
+          pump:           { label: 'Pompa Air', sub: 'Booster', color: '#0369a1', va: 1500 },
+          heater:         { label: 'Water Heater', sub: 'Pemanas', color: '#b45309', va: 1800 },
+          spare:          { label: 'Spare', sub: 'Cadangan', color: '#64748b', va: 0 },
+          capacitor:      { label: 'Kapasitor Bank', sub: 'kVAR', color: '#7c3aed' },
+          text:           { label: 'Catatan / Label', sub: '', color: '#0f172a' }
+        },
+
+        LOAD_TYPES: [
+          'Sub-Panel', 'Penerangan', 'Saklar Tunggal', 'Saklar Ganda', 'Saklar Triple', 'Saklar Tukar',
+          'Stop Kontak', 'Stop Kontak Arde', 'Stop Kontak Ganda', 'AC', 'Motor', 'Pompa', 'Water Heater', 'Spare'
+        ],
+
+        loadToSymKey: function (load) {
+          var m = {
+            'Sub-Panel': 'subpanel', 'Penerangan': 'lamp', 'Lampu': 'lamp',
+            'Saklar Tunggal': 'sw-single', 'Saklar Ganda': 'sw-double', 'Saklar Triple': 'sw-triple', 'Saklar Tukar': 'sw-hotel',
+            'Stop Kontak': 'socket', 'Stop Kontak Arde': 'socket-pe', 'Stop Kontak Ganda': 'socket-double',
+            'AC': 'ac', 'Motor': 'motor', 'Pompa': 'pump', 'Water Heater': 'heater', 'Spare': 'spare'
+          };
+          return m[load] || 'socket';
         },
 
         sample3P: function () {
@@ -5012,13 +5051,19 @@
             groundVal: 'PE ≤ 2 Ω',
             showKwh: true, showSpd: true, showMeter: true, showGround: true,
             showLegend: true, showSummary: true, showTitleblock: true,
+            colorMode: 'color',
             branches: [
-              { name: 'SDP Lantai 1', prot: 'MCCB', rating: '32A/3P', phase: 'R-S-T', cable: 'NYY 4x6 mm²', va: 11000, load: 'Sub-Panel' },
-              { name: 'SDP Lantai 2', prot: 'MCB', rating: '25A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 8500, load: 'Sub-Panel' },
-              { name: 'Pompa Hydrant', prot: 'Kontaktor+TOR', rating: '20A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 5500, load: 'Motor' },
-              { name: 'Stop Kontak Umum', prot: 'RCBO', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 2200, load: 'Stop Kontak' },
-              { name: 'Penerangan Lt. 1', prot: 'MCB', rating: '10A/1P', phase: 'S', cable: 'NYM 3x1.5 mm²', va: 1400, load: 'Penerangan' },
-              { name: 'AC Split Ruang', prot: 'ELCB/RCCB', rating: '20A/30mA', phase: 'T', cable: 'NYM 3x2.5 mm²', va: 2600, load: 'AC' }
+              {
+                name: 'SDP Lantai 1', prot: 'MCCB', rating: '32A/3P', phase: 'R-S-T', cable: 'NYY 4x6 mm²', va: 5800, load: 'Sub-Panel',
+                subs: [
+                  { name: 'Lampu Ruang Utama', prot: 'MCB', rating: '6A/1P', phase: 'R', cable: 'NYM 3x1.5 mm²', va: 900, load: 'Saklar Ganda' },
+                  { name: 'Stop Kontak Lt.1', prot: 'RCBO', rating: '16A/30mA', phase: 'S', cable: 'NYM 3x2.5 mm²', va: 2400, load: 'Stop Kontak Arde' },
+                  { name: 'AC Split Lt.1', prot: 'MCB', rating: '16A/1P', phase: 'T', cable: 'NYM 3x2.5 mm²', va: 2500, load: 'AC' }
+                ]
+              },
+              { name: 'SDP Lantai 2', prot: 'MCB', rating: '25A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 8500, load: 'Sub-Panel', subs: [] },
+              { name: 'Pompa Hydrant', prot: 'Kontaktor+TOR', rating: '20A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 5500, load: 'Pompa', subs: [] },
+              { name: 'Penerangan Koridor', prot: 'MCB', rating: '10A/1P', phase: 'S', cable: 'NYM 3x1.5 mm²', va: 1200, load: 'Saklar Triple', subs: [] }
             ],
             manual: { boxes: [], nodes: [], wires: [] }
           };
@@ -5118,10 +5163,25 @@
           if (!scale || Math.abs(scale - 1) < 0.01) return svgStr;
           return svgStr.replace(/font-size="([0-9.]+)"/g, function (_, num) {
             var v = parseFloat(num);
-            if (isNaN(v)) return _; 
+            if (isNaN(v)) return _;
             var scaled = Math.min(14.5, Math.max(6.8, v * scale));
             return 'font-size="' + scaled.toFixed(2) + '"';
           });
+        },
+
+        toMonoSvg: function (svgStr, isExport) {
+          return svgStr
+            .replace(/(fill|stroke)="(#[0-9a-fA-F]{3,6}|rgba\([^)]+\))"/g, function (m, attr, val) {
+              var v = val.toLowerCase();
+              if (v === '#fff' || v === '#ffffff' || v === 'none') return m;
+              if (!isExport && (v === '#2563eb' || v === 'rgba(37,99,235,0.08)')) return m;
+              if (attr === 'fill' && (v === '#eff6ff' || v === '#fffbeb' || v === '#f8fbff' || v === '#fcfffd' || v === '#fbfdff' || v === '#f0f9ff' || v === '#ecfeff' || v === '#f8fafc' || v === '#f1f5f9' || v.indexOf('rgba(248') === 0)) {
+                return 'fill="#ffffff"';
+              }
+              if (v === '#e2e8f0' || v === '#cbd5e1') return attr + '="#777777"';
+              if (v === '#64748b' || v === '#94a3b8') return attr + '="#333333"';
+              return attr + '="#000000"';
+            });
         },
 
         ensureData: function () {
@@ -5134,7 +5194,9 @@
           if (!this.data.mode) this.data.mode = 'simple';
           if (!this.data.orientation) this.data.orientation = 'vertical';
           if (!this.data.paperSize || !this.PAPER_SIZES[this.data.paperSize]) this.data.paperSize = 'A3';
+          if (!this.data.colorMode) this.data.colorMode = 'color';
           if (!Array.isArray(this.data.branches)) this.data.branches = [];
+          this.data.branches.forEach(function (b) { if (!Array.isArray(b.subs)) b.subs = []; });
           if (!this.data.manual || typeof this.data.manual !== 'object') this.data.manual = { boxes: [], nodes: [], wires: [] };
           if (!Array.isArray(this.data.manual.boxes)) this.data.manual.boxes = [];
           if (!Array.isArray(this.data.manual.nodes)) this.data.manual.nodes = [];
@@ -5224,10 +5286,11 @@
           var d = this.ensureData();
           var p = this.getPaper(d);
           var scPct = Math.round(p.textScale * 100) + '%';
+          var cTag = d.colorMode === 'mono' ? 'Hitam Polos' : 'Berwarna';
           if (d.mode === 'manual') {
-            el.innerHTML = 'Mode Manual &bull; ' + p.label + ' (Teks ' + scPct + ') &bull; ' + d.manual.nodes.length + ' Simbol, ' + d.manual.wires.length + ' Garis';
+            el.innerHTML = 'Mode Manual &bull; ' + p.code + ' (' + cTag + ', Teks ' + scPct + ') &bull; ' + d.manual.nodes.length + ' Simbol, ' + d.manual.wires.length + ' Garis';
           } else {
-            el.innerHTML = 'Mode Simple (' + (d.orientation === 'horizontal' ? 'Kiri &rarr; Kanan' : 'Atas &rarr; Bawah') + ') &bull; ' + p.label + ' (Teks ' + scPct + ')';
+            el.innerHTML = 'Mode Simple (' + (d.orientation === 'horizontal' ? 'Kiri &rarr; Kanan' : 'Atas &rarr; Bawah') + ') &bull; ' + p.code + ' (' + cTag + ', Teks ' + scPct + ')';
           }
         },
 
@@ -5335,6 +5398,7 @@
           ];
           checks.forEach(function (c) { if ($(c[0])) $(c[0]).checked = !!d[c[1]]; });
           if ($('sld-paper-size')) $('sld-paper-size').value = d.paperSize || 'A3';
+          if ($('sld-color-mode')) $('sld-color-mode').value = d.colorMode || 'color';
           if ($('btn-sld-orient-v')) $('btn-sld-orient-v').classList.toggle('active', d.orientation !== 'horizontal');
           if ($('btn-sld-orient-h')) $('btn-sld-orient-h').classList.toggle('active', d.orientation === 'horizontal');
           this.renderBranchEditor();
@@ -5344,7 +5408,8 @@
 
         renderBranchEditor: function () {
           var d = this.ensureData();
-          if ($('sld-branch-count')) $('sld-branch-count').textContent = d.branches.length;
+          var totalSubs = d.branches.reduce(function (acc, b) { return acc + (Array.isArray(b.subs) ? b.subs.length : 0); }, 0);
+          if ($('sld-branch-count')) $('sld-branch-count').textContent = d.branches.length + (totalSubs ? (' + ' + totalSubs + ' sub') : '');
           var wrap = $('sld-branches-list');
           if (!wrap) return;
           if (!d.branches.length) {
@@ -5352,21 +5417,43 @@
             return;
           }
           var self = this;
+          var buildOpts = function (arr, cur) {
+            return arr.map(function (o) { return '<option value="' + o + '"' + (cur === o ? ' selected' : '') + '>' + o + '</option>'; }).join('');
+          };
+          var protList = ['MCB', 'MCCB', 'ELCB/RCCB', 'RCBO', 'Fuse', 'Kontaktor+TOR'];
+          var phList = ['R-S-T', 'R', 'S', 'T'];
           wrap.innerHTML = d.branches.map(function (b, i) {
             var col = self.phaseColor(b.phase);
-            var loadOpts = ['Sub-Panel', 'Penerangan', 'Stop Kontak', 'AC', 'Motor', 'Spare'].map(function (o) {
-              return '<option value="' + o + '"' + (b.load === o ? ' selected' : '') + '>' + o + '</option>';
-            }).join('');
-            var protOpts = ['MCB', 'MCCB', 'ELCB/RCCB', 'RCBO', 'Kontaktor+TOR'].map(function (o) {
-              return '<option value="' + o + '"' + (b.prot === o ? ' selected' : '') + '>' + o + '</option>';
-            }).join('');
-            var phOpts = ['R-S-T', 'R', 'S', 'T'].map(function (o) {
-              return '<option value="' + o + '"' + (b.phase === o ? ' selected' : '') + '>' + o + '</option>';
-            }).join('');
+            var subs = Array.isArray(b.subs) ? b.subs : [];
+            var subsHtml = subs.length ? ('<div style="margin-top:8px;padding-left:10px;border-left:2px dashed #94a3b8;display:flex;flex-direction:column;gap:6px;">' +
+              subs.map(function (sb, j) {
+                var scol = self.phaseColor(sb.phase);
+                return '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:3px solid ' + scol + ';border-radius:6px;padding:7px;">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
+                    '<span style="font-size:10.5px;font-weight:800;color:#fff;background:' + scol + ';padding:1px 6px;border-radius:4px;">G' + (i + 1) + '.' + (j + 1) + ' &bull; ' + esc(sb.phase) + '</span>' +
+                    '<button type="button" class="btn btn-danger btn-xs" data-act="del-sub" data-i="' + i + '" data-j="' + j + '">Hapus</button>' +
+                  '</div>' +
+                  '<div class="sld-g2">' +
+                    '<div><label class="sld-lbl">Nama Sub-Cabang</label><input type="text" data-sub="1" data-f="name" data-i="' + i + '" data-j="' + j + '" value="' + esc(sb.name) + '" /></div>' +
+                    '<div><label class="sld-lbl">Simbol Beban</label><select data-sub="1" data-f="load" data-i="' + i + '" data-j="' + j + '">' + buildOpts(self.LOAD_TYPES, sb.load) + '</select></div>' +
+                  '</div>' +
+                  '<div class="sld-g3">' +
+                    '<div><label class="sld-lbl">Proteksi</label><select data-sub="1" data-f="prot" data-i="' + i + '" data-j="' + j + '">' + buildOpts(protList, sb.prot) + '</select></div>' +
+                    '<div><label class="sld-lbl">Rating</label><input type="text" data-sub="1" data-f="rating" data-i="' + i + '" data-j="' + j + '" value="' + esc(sb.rating) + '" /></div>' +
+                    '<div><label class="sld-lbl">Fasa</label><select data-sub="1" data-f="phase" data-i="' + i + '" data-j="' + j + '">' + buildOpts(phList, sb.phase) + '</select></div>' +
+                  '</div>' +
+                  '<div class="sld-g2">' +
+                    '<div><label class="sld-lbl">Kabel</label><input type="text" data-sub="1" data-f="cable" data-i="' + i + '" data-j="' + j + '" value="' + esc(sb.cable) + '" /></div>' +
+                    '<div><label class="sld-lbl">Daya (VA)</label><input type="number" min="0" step="50" data-sub="1" data-f="va" data-i="' + i + '" data-j="' + j + '" value="' + (Number(sb.va) || 0) + '" /></div>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>') : '';
             return '<div class="sld-branch-item" style="border-left-color:' + col + ';">' +
               '<div class="sld-branch-head">' +
-                '<span class="sld-branch-badge" style="background:' + col + ';">G' + (i + 1) + ' &bull; ' + esc(b.phase) + '</span>' +
+                '<span class="sld-branch-badge" style="background:' + col + ';">G' + (i + 1) + ' &bull; ' + esc(b.phase) + (subs.length ? (' (' + subs.length + ' Sub)') : '') + '</span>' +
                 '<div style="display:flex;gap:4px;">' +
+                  '<button type="button" class="btn btn-outline btn-xs" style="color:#0f766e;border-color:#0f766e;" data-act="add-sub" data-i="' + i + '" title="Tambah sub-cabang distribusi di bawah jalur ini">+ Sub</button>' +
                   '<button type="button" class="btn btn-outline btn-xs" data-act="up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>' +
                   '<button type="button" class="btn btn-outline btn-xs" data-act="dn" data-i="' + i + '"' + (i === d.branches.length - 1 ? ' disabled' : '') + '>&darr;</button>' +
                   '<button type="button" class="btn btn-danger btn-xs" data-act="del" data-i="' + i + '">Hapus</button>' +
@@ -5374,17 +5461,18 @@
               '</div>' +
               '<div class="sld-g2">' +
                 '<div><label class="sld-lbl">Nama Jalur / Panel</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" /></div>' +
-                '<div><label class="sld-lbl">Tipe Beban</label><select data-f="load" data-i="' + i + '">' + loadOpts + '</select></div>' +
+                '<div><label class="sld-lbl">Simbol Beban</label><select data-f="load" data-i="' + i + '">' + buildOpts(self.LOAD_TYPES, b.load) + '</select></div>' +
               '</div>' +
               '<div class="sld-g3">' +
-                '<div><label class="sld-lbl">Proteksi</label><select data-f="prot" data-i="' + i + '">' + protOpts + '</select></div>' +
+                '<div><label class="sld-lbl">Proteksi</label><select data-f="prot" data-i="' + i + '">' + buildOpts(protList, b.prot) + '</select></div>' +
                 '<div><label class="sld-lbl">Rating</label><input type="text" data-f="rating" data-i="' + i + '" value="' + esc(b.rating) + '" /></div>' +
-                '<div><label class="sld-lbl">Fasa</label><select data-f="phase" data-i="' + i + '">' + phOpts + '</select></div>' +
+                '<div><label class="sld-lbl">Fasa</label><select data-f="phase" data-i="' + i + '">' + buildOpts(phList, b.phase) + '</select></div>' +
               '</div>' +
               '<div class="sld-g2">' +
                 '<div><label class="sld-lbl">Jenis &amp; Ukuran Kabel</label><input type="text" data-f="cable" data-i="' + i + '" value="' + esc(b.cable) + '" /></div>' +
                 '<div><label class="sld-lbl">Daya Beban (VA)</label><input type="number" min="0" step="100" data-f="va" data-i="' + i + '" value="' + (Number(b.va) || 0) + '" /></div>' +
               '</div>' +
+              subsHtml +
             '</div>';
           }).join('');
         },
@@ -5483,27 +5571,74 @@
             return '<line x1="0" y1="' + (-bh / 2) + '" x2="0" y2="' + (bh / 2) + '" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>';
           }
           if (type === 'subpanel') {
-            return '<rect x="-18" y="-12" width="36" height="24" rx="3" fill="#eff6ff" stroke="' + c + '" stroke-width="2"/>' +
-              '<line x1="-18" y1="12" x2="18" y2="-12" stroke="' + c + '" stroke-width="1.3"/>';
+            return '<rect x="-16" y="-11" width="32" height="22" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<polygon points="-16,11 16,-11 16,11" fill="' + c + '"/>';
           }
           if (type === 'motor') {
-            return '<circle cx="0" cy="0" r="14" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
-              '<text x="0" y="5" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + c + '">M</text>';
+            return '<circle cx="0" cy="0" r="13" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<text x="0" y="3.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + c + '">M</text>' +
+              '<text x="0" y="10.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="' + c + '">~</text>';
+          }
+          if (type === 'pump') {
+            return '<circle cx="0" cy="0" r="12" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<polygon points="-4,-6 8,0 -4,6" fill="none" stroke="' + c + '" stroke-width="1.8"/>';
           }
           if (type === 'lamp') {
-            return '<circle cx="0" cy="0" r="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>' +
-              '<line x1="-7" y1="-7" x2="7" y2="7" stroke="#d97706" stroke-width="1.6"/>' +
-              '<line x1="7" y1="-7" x2="-7" y2="7" stroke="#d97706" stroke-width="1.6"/>';
+            return '<circle cx="0" cy="0" r="10.5" fill="#fffbeb" stroke="#d97706" stroke-width="1.9"/>' +
+              '<line x1="-7.4" y1="-7.4" x2="7.4" y2="7.4" stroke="#d97706" stroke-width="1.7"/>' +
+              '<line x1="7.4" y1="-7.4" x2="-7.4" y2="7.4" stroke="#d97706" stroke-width="1.7"/>';
+          }
+          if (type === 'sw-single') {
+            return '<circle cx="-5" cy="7" r="4.2" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-2" y1="3.5" x2="9" y2="-10" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="9" y1="-10" x2="14" y2="-6" stroke="' + c + '" stroke-width="2"/>';
+          }
+          if (type === 'sw-double') {
+            return '<circle cx="-6" cy="7" r="4.2" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-3" y1="3.5" x2="9" y2="-11" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="9" y1="-11" x2="14" y2="-7" stroke="' + c + '" stroke-width="1.9"/>' +
+              '<line x1="5" y1="-6.2" x2="10" y2="-2.2" stroke="' + c + '" stroke-width="1.9"/>';
+          }
+          if (type === 'sw-triple') {
+            return '<circle cx="-7" cy="8" r="4" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-4" y1="4.5" x2="10" y2="-12" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="10" y1="-12" x2="14.5" y2="-8.5" stroke="' + c + '" stroke-width="1.8"/>' +
+              '<line x1="6.5" y1="-8" x2="11" y2="-4.5" stroke="' + c + '" stroke-width="1.8"/>' +
+              '<line x1="3" y1="-4" x2="7.5" y2="-0.5" stroke="' + c + '" stroke-width="1.8"/>';
+          }
+          if (type === 'sw-hotel') {
+            return '<circle cx="0" cy="0" r="4.2" fill="#ffffff" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="3" y1="-3" x2="11" y2="-11" stroke="' + c + '" stroke-width="1.9"/>' +
+              '<line x1="11" y1="-11" x2="15" y2="-7" stroke="' + c + '" stroke-width="1.9"/>' +
+              '<line x1="-3" y1="3" x2="-11" y2="11" stroke="' + c + '" stroke-width="1.9"/>' +
+              '<line x1="-11" y1="11" x2="-15" y2="7" stroke="' + c + '" stroke-width="1.9"/>';
           }
           if (type === 'socket') {
-            return '<path d="M -10 2 A 10 10 0 0 1 10 2" fill="none" stroke="' + c + '" stroke-width="2"/>' +
-              '<line x1="-12" y1="2" x2="12" y2="2" stroke="' + c + '" stroke-width="2"/>' +
-              '<line x1="-4" y1="2" x2="-4" y2="11" stroke="' + c + '" stroke-width="2"/>' +
-              '<line x1="4" y1="2" x2="4" y2="11" stroke="' + c + '" stroke-width="2"/>';
+            return '<line x1="0" y1="-13" x2="0" y2="-4" stroke="' + c + '" stroke-width="2"/>' +
+              '<path d="M -9 6 A 9 9 0 0 1 9 6" fill="none" stroke="' + c + '" stroke-width="2.1"/>';
+          }
+          if (type === 'socket-pe') {
+            return '<line x1="0" y1="-14" x2="0" y2="-4" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-7" y1="-7" x2="7" y2="-7" stroke="' + c + '" stroke-width="2"/>' +
+              '<path d="M -9 6 A 9 9 0 0 1 9 6" fill="none" stroke="' + c + '" stroke-width="2.1"/>';
+          }
+          if (type === 'socket-double') {
+            return '<line x1="0" y1="-14" x2="0" y2="-5" stroke="' + c + '" stroke-width="2"/>' +
+              '<path d="M -10 4 A 10 10 0 0 1 10 4" fill="none" stroke="' + c + '" stroke-width="2"/>' +
+              '<path d="M -6 8 A 6 6 0 0 1 6 8" fill="none" stroke="' + c + '" stroke-width="1.8"/>';
           }
           if (type === 'ac') {
-            return '<rect x="-16" y="-10" width="32" height="20" rx="3" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>' +
-              '<text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0891b2">AC</text>';
+            return '<rect x="-15" y="-10" width="30" height="20" rx="2" fill="#ecfeff" stroke="#0891b2" stroke-width="1.9"/>' +
+              '<text x="0" y="3.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0891b2">AC</text>' +
+              '<line x1="-10" y1="7" x2="10" y2="7" stroke="#0891b2" stroke-width="1.1"/>';
+          }
+          if (type === 'heater') {
+            return '<rect x="-14" y="-10" width="28" height="20" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1.9"/>' +
+              '<polyline points="-9,3 -5,-4 0,3 5,-4 9,3" fill="none" stroke="#b45309" stroke-width="1.7"/>';
+          }
+          if (type === 'spare') {
+            return '<line x1="0" y1="-12" x2="0" y2="4" stroke="' + c + '" stroke-width="1.8" stroke-dasharray="3,2"/>' +
+              '<polygon points="0,9 -5,2 5,2" fill="' + c + '"/>';
           }
           if (type === 'capacitor') {
             return '<line x1="0" y1="-18" x2="0" y2="-4" stroke="' + c + '" stroke-width="2"/>' +
@@ -5530,16 +5665,16 @@
               ['mccb', 'MCCB/ACB', 'Pemutus Utama'],
               ['elcb', 'ELCB/RCBO', 'Proteksi Bocor'],
               ['contactor', 'Kontaktor', 'Saklar Magnet'],
-              ['fuse', 'Fuse', 'Sekring Pengaman'],
               ['spd', 'SPD 40kA', 'Surge Arrester'],
               ['kwh', 'kWh Meter', 'Pengukur Energi'],
               ['ground', 'Grounding', 'Pembumian PE'],
               ['subpanel', 'Sub-Panel', 'Panel Distribusi'],
-              ['motor', 'Motor (M)', 'Beban Induktif'],
-              ['lamp', 'Lampu', 'Penerangan'],
+              ['lamp', 'Lampu', 'Penerangan IEC'],
+              ['sw-single', 'Saklar 1/2/3', 'S1/S2/S3/Tukar'],
               ['socket', 'Stop Kontak', 'Kotak Kontak'],
+              ['socket-pe', 'Stop Kontak PE', 'Berarde / Ganda'],
               ['ac', 'Unit AC', 'Pendingin HVAC'],
-              ['trafo', 'Trafo', 'Transformator']
+              ['motor', 'Motor / Pompa', 'Beban Induktif']
             ];
             legItems.forEach(function (it, idx) {
               var colIdx = idx % 2;
@@ -5699,33 +5834,84 @@
             if (n === 0) {
               svg += '<text x="' + cx + '" y="560" text-anchor="middle" font-size="12.5" font-weight="700" fill="#94a3b8">Klik "+ Tambah Cabang" di panel kiri untuk menambah jalur distribusi</text>';
             } else {
-              var span = busX2 - busX1 - 60;
-              var step = n === 1 ? 0 : span / (n - 1);
-              var fSc = n > 7 ? 0.85 : 1;
+              var getProtKey = function (pr) { return /elcb|rccb/i.test(pr) ? 'elcb' : /rcbo/i.test(pr) ? 'rcbo' : /mccb/i.test(pr) ? 'mccb' : /fuse/i.test(pr) ? 'fuse' : /kontaktor/i.test(pr) ? 'contactor' : 'mcb'; };
+              var weights = d.branches.map(function (b) { return (b.subs && b.subs.length) ? Math.max(1.35, b.subs.length * 0.92) : 1; });
+              var totalW = weights.reduce(function (a, b) { return a + b; }, 0);
+              var areaX1 = 56, areaW = 748;
+              var curX = areaX1;
+              var fSc = totalW > 6.5 ? 0.86 : 1;
               d.branches.forEach(function (b, idx) {
-                var bx = n === 1 ? cx : (busX1 + 30 + step * idx);
+                var segW = (weights[idx] / totalW) * areaW;
+                var bx = curX + segW / 2;
+                var segLeft = curX, segRight = curX + segW;
+                curX += segW;
                 var col = self.phaseColor(b.phase);
-                var pKey = /elcb|rccb/i.test(b.prot) ? 'elcb' : /rcbo/i.test(b.prot) ? 'rcbo' : /mccb/i.test(b.prot) ? 'mccb' : /kontaktor/i.test(b.prot) ? 'contactor' : 'mcb';
-                var lKey = b.load === 'Motor' ? 'motor' : b.load === 'Sub-Panel' ? 'subpanel' : (b.load === 'Penerangan' || b.load === 'Lampu') ? 'lamp' : b.load === 'AC' ? 'ac' : 'socket';
+                var pKey = getProtKey(b.prot);
+                var lKey = self.loadToSymKey(b.load);
+                var subs = Array.isArray(b.subs) ? b.subs : [];
                 svg += '<circle cx="' + bx + '" cy="' + busY + '" r="3.5" fill="' + col + '"/>';
-                svg += '<line x1="' + bx + '" y1="' + busY + '" x2="' + bx + '" y2="448" stroke="' + col + '" stroke-width="2"/>';
-                svg += '<rect x="' + (bx - 16) + '" y="416" width="32" height="13" rx="3" fill="' + col + '"/>';
-                svg += '<text x="' + bx + '" y="425.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
-                svg += '<g transform="translate(' + bx + ',468)">' + self.drawSymbolCore(pKey, col) + '</g>';
-                svg += '<text x="' + bx + '" y="506" text-anchor="middle" font-size="' + (8.4 * fSc) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + '</text>';
-                svg += '<text x="' + bx + '" y="517" text-anchor="middle" font-size="' + (7.8 * fSc) + '" font-weight="700" fill="#334155">' + esc(b.rating) + '</text>';
-                svg += '<line x1="' + bx + '" y1="522" x2="' + bx + '" y2="626" stroke="' + col + '" stroke-width="1.8"/>';
-                var cT = b.phase === 'R-S-T' ? 4 : 3;
-                for (var t = 0; t < cT; t++) {
-                  var ty = 542 + t * 4;
-                  svg += '<line x1="' + (bx - 5) + '" y1="' + (ty + 2.5) + '" x2="' + (bx + 5) + '" y2="' + (ty - 2.5) + '" stroke="' + col + '" stroke-width="1.3"/>';
+                if (subs.length > 0) {
+                  // Branch WITH nested Sub-Distribution Panel (Cabang pada Cabang)
+                  svg += '<line x1="' + bx + '" y1="' + busY + '" x2="' + bx + '" y2="436" stroke="' + col + '" stroke-width="2"/>';
+                  svg += '<rect x="' + (bx - 16) + '" y="404" width="32" height="12" rx="3" fill="' + col + '"/>';
+                  svg += '<text x="' + bx + '" y="413" text-anchor="middle" font-size="7.2" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
+                  svg += '<g transform="translate(' + bx + ',454) scale(0.84)">' + self.drawSymbolCore(pKey, col) + '</g>';
+                  svg += '<text x="' + (bx + 15) + '" y="451" font-size="' + (7.8 * fSc) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + ' ' + esc(b.rating) + '</text>';
+                  svg += '<text x="' + (bx + 15) + '" y="462" font-size="' + (7.1 * fSc) + '" font-weight="700" fill="#334155">' + esc(String(b.cable || '').slice(0, 14)) + '</text>';
+                  svg += '<line x1="' + bx + '" y1="472" x2="' + bx + '" y2="522" stroke="' + col + '" stroke-width="2"/>';
+                  var subBoxX = segLeft + 6, subBoxW = Math.max(90, segW - 12);
+                  var subBusY = 522, subBusX1 = subBoxX + 14, subBusX2 = subBoxX + subBoxW - 14;
+                  var subSumVa = subs.reduce(function (acc, sb) { return acc + (Number(sb.va) || 0); }, 0) || (Number(b.va) || 0);
+                  svg += '<rect x="' + subBoxX + '" y="494" width="' + subBoxW + '" height="254" rx="5" fill="#ffffff" stroke="' + col + '" stroke-width="1.3" stroke-dasharray="5,3"/>';
+                  svg += '<rect x="' + (subBoxX + 6) + '" y="485" width="' + Math.min(subBoxW - 12, Math.max(92, String(b.name || '').length * 5.6 + 22)) + '" height="15" rx="3" fill="' + col + '"/>';
+                  svg += '<text x="' + (subBoxX + 12) + '" y="495.5" font-size="7.6" font-weight="800" fill="#ffffff">' + esc(String(b.name || 'SUB-PANEL').slice(0, 22)) + '</text>';
+                  svg += '<text x="' + (subBoxX + subBoxW - 8) + '" y="511" text-anchor="end" font-size="7" font-weight="700" fill="#475569">Total: ' + subSumVa.toLocaleString('id-ID') + ' VA</text>';
+                  svg += '<line x1="' + subBusX1 + '" y1="' + subBusY + '" x2="' + subBusX2 + '" y2="' + subBusY + '" stroke="' + col + '" stroke-width="4.5" stroke-linecap="round"/>';
+                  var subStep = subs.length === 1 ? 0 : (subBusX2 - subBusX1 - 24) / (subs.length - 1);
+                  var sfSc = subs.length > 3 ? 0.84 : 0.94;
+                  subs.forEach(function (sb, sIdx) {
+                    var sx = subs.length === 1 ? bx : (subBusX1 + 12 + subStep * sIdx);
+                    var scol = self.phaseColor(sb.phase);
+                    var spKey = getProtKey(sb.prot);
+                    var slKey = self.loadToSymKey(sb.load);
+                    svg += '<circle cx="' + sx + '" cy="' + subBusY + '" r="2.8" fill="' + scol + '"/>';
+                    svg += '<line x1="' + sx + '" y1="' + subBusY + '" x2="' + sx + '" y2="550" stroke="' + scol + '" stroke-width="1.6"/>';
+                    svg += '<g transform="translate(' + sx + ',566) scale(0.76)">' + self.drawSymbolCore(spKey, scol) + '</g>';
+                    svg += '<text x="' + sx + '" y="594" text-anchor="middle" font-size="' + (7.2 * sfSc) + '" font-weight="800" fill="' + scol + '">' + esc(sb.prot) + '</text>';
+                    svg += '<text x="' + sx + '" y="603" text-anchor="middle" font-size="' + (6.8 * sfSc) + '" font-weight="700" fill="#334155">' + esc(sb.rating) + '</text>';
+                    svg += '<line x1="' + sx + '" y1="607" x2="' + sx + '" y2="662" stroke="' + scol + '" stroke-width="1.5"/>';
+                    var scT = sb.phase === 'R-S-T' ? 4 : 3;
+                    for (var st = 0; st < scT; st++) {
+                      var sty = 618 + st * 3.5;
+                      svg += '<line x1="' + (sx - 4) + '" y1="' + (sty + 2) + '" x2="' + (sx + 4) + '" y2="' + (sty - 2) + '" stroke="' + scol + '" stroke-width="1.1"/>';
+                    }
+                    svg += '<text x="' + sx + '" y="647" text-anchor="middle" font-size="' + (6.6 * sfSc) + '" font-weight="700" fill="#1e293b">' + esc(String(sb.cable || '').slice(0, 13)) + '</text>';
+                    svg += '<g transform="translate(' + sx + ',676) scale(0.86)">' + self.drawSymbolCore(slKey, scol) + '</g>';
+                    svg += '<text x="' + sx + '" y="704" text-anchor="middle" font-size="' + (7.4 * sfSc) + '" font-weight="800" fill="#0f172a">' + esc(String(sb.name || '').slice(0, 13)) + '</text>';
+                    svg += '<text x="' + sx + '" y="715" text-anchor="middle" font-size="' + (6.9 * sfSc) + '" font-weight="700" fill="#0369a1">' + (Number(sb.va) || 0).toLocaleString('id-ID') + ' VA</text>';
+                    svg += '<text x="' + sx + '" y="725" text-anchor="middle" font-size="6.4" font-weight="700" fill="#64748b">' + esc(sb.phase) + '</text>';
+                  });
+                } else {
+                  // Standard Leaf Branch
+                  svg += '<line x1="' + bx + '" y1="' + busY + '" x2="' + bx + '" y2="448" stroke="' + col + '" stroke-width="2"/>';
+                  svg += '<rect x="' + (bx - 16) + '" y="416" width="32" height="13" rx="3" fill="' + col + '"/>';
+                  svg += '<text x="' + bx + '" y="425.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
+                  svg += '<g transform="translate(' + bx + ',468)">' + self.drawSymbolCore(pKey, col) + '</g>';
+                  svg += '<text x="' + bx + '" y="506" text-anchor="middle" font-size="' + (8.4 * fSc) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + '</text>';
+                  svg += '<text x="' + bx + '" y="517" text-anchor="middle" font-size="' + (7.8 * fSc) + '" font-weight="700" fill="#334155">' + esc(b.rating) + '</text>';
+                  svg += '<line x1="' + bx + '" y1="522" x2="' + bx + '" y2="626" stroke="' + col + '" stroke-width="1.8"/>';
+                  var cT = b.phase === 'R-S-T' ? 4 : 3;
+                  for (var t = 0; t < cT; t++) {
+                    var ty = 542 + t * 4;
+                    svg += '<line x1="' + (bx - 5) + '" y1="' + (ty + 2.5) + '" x2="' + (bx + 5) + '" y2="' + (ty - 2.5) + '" stroke="' + col + '" stroke-width="1.3"/>';
+                  }
+                  svg += '<rect x="' + (bx - 36) + '" y="570" width="72" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>';
+                  svg += '<text x="' + bx + '" y="580" text-anchor="middle" font-size="' + (7.2 * fSc) + '" font-weight="700" fill="#1e293b">' + esc(String(b.cable || '').slice(0, 15)) + '</text>';
+                  svg += '<g transform="translate(' + bx + ',644)">' + self.drawSymbolCore(lKey, col) + '</g>';
+                  svg += '<rect x="' + (bx - 42) + '" y="668" width="84" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>';
+                  svg += '<text x="' + bx + '" y="682" text-anchor="middle" font-size="' + (8.2 * fSc) + '" font-weight="800" fill="#0f172a">' + esc(String(b.name || '').slice(0, 15)) + '</text>';
+                  svg += '<text x="' + bx + '" y="695" text-anchor="middle" font-size="' + (7.6 * fSc) + '" font-weight="700" fill="#0369a1">' + (Number(b.va) || 0).toLocaleString('id-ID') + ' VA</text>';
                 }
-                svg += '<rect x="' + (bx - 36) + '" y="570" width="72" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>';
-                svg += '<text x="' + bx + '" y="580" text-anchor="middle" font-size="' + (7.2 * fSc) + '" font-weight="700" fill="#1e293b">' + esc(String(b.cable || '').slice(0, 15)) + '</text>';
-                svg += '<g transform="translate(' + bx + ',644)">' + self.drawSymbolCore(lKey, col) + '</g>';
-                svg += '<rect x="' + (bx - 42) + '" y="668" width="84" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>';
-                svg += '<text x="' + bx + '" y="682" text-anchor="middle" font-size="' + (8.2 * fSc) + '" font-weight="800" fill="#0f172a">' + esc(String(b.name || '').slice(0, 15)) + '</text>';
-                svg += '<text x="' + bx + '" y="695" text-anchor="middle" font-size="' + (7.6 * fSc) + '" font-weight="700" fill="#0369a1">' + (Number(b.va) || 0).toLocaleString('id-ID') + ' VA</text>';
               });
             }
           } else {
@@ -5791,25 +5977,61 @@
             if (n === 0) {
               svg += '<text x="628" y="398" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">Klik "+ Tambah Cabang" untuk menambah jalur</text>';
             } else {
-              var spanY = busY2 - busY1 - 44;
-              var stepY = n === 1 ? 0 : spanY / (n - 1);
-              var fScH = n > 7 ? 0.85 : 1;
+              var getProtKeyH = function (pr) { return /elcb|rccb/i.test(pr) ? 'elcb' : /rcbo/i.test(pr) ? 'rcbo' : /mccb/i.test(pr) ? 'mccb' : /fuse/i.test(pr) ? 'fuse' : /kontaktor/i.test(pr) ? 'contactor' : 'mcb'; };
+              var wH = d.branches.map(function (b) { return (b.subs && b.subs.length) ? Math.max(1.3, b.subs.length * 0.95) : 1; });
+              var totWH = wH.reduce(function (a, b) { return a + b; }, 0);
+              var areaY1 = 84, areaH = 640;
+              var curY = areaY1;
+              var fScH = totWH > 6.5 ? 0.85 : 1;
               d.branches.forEach(function (b, idx) {
-                var by = n === 1 ? cy : (busY1 + 22 + stepY * idx);
+                var segH = (wH[idx] / totWH) * areaH;
+                var by = curY + segH / 2;
+                var segTop = curY;
+                curY += segH;
                 var col = self.phaseColor(b.phase);
-                var pKey = /elcb|rccb/i.test(b.prot) ? 'elcb' : /rcbo/i.test(b.prot) ? 'rcbo' : /mccb/i.test(b.prot) ? 'mccb' : /kontaktor/i.test(b.prot) ? 'contactor' : 'mcb';
-                var lKey = b.load === 'Motor' ? 'motor' : b.load === 'Sub-Panel' ? 'subpanel' : (b.load === 'Penerangan' || b.load === 'Lampu') ? 'lamp' : b.load === 'AC' ? 'ac' : 'socket';
+                var pKey = getProtKeyH(b.prot);
+                var lKey = self.loadToSymKey(b.load);
+                var subs = Array.isArray(b.subs) ? b.subs : [];
                 svg += '<circle cx="' + busX + '" cy="' + by + '" r="3.5" fill="' + col + '"/>';
-                svg += '<line x1="' + busX + '" y1="' + by + '" x2="676" y2="' + by + '" stroke="' + col + '" stroke-width="1.9"/>';
-                svg += '<rect x="444" y="' + (by - 7) + '" width="32" height="14" rx="3" fill="' + col + '"/>';
-                svg += '<text x="460" y="' + (by + 2.8) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
-                svg += '<g transform="translate(514,' + by + ') rotate(90)">' + self.drawSymbolCore(pKey, col) + '</g>';
-                svg += '<text x="514" y="' + (by - 15) + '" text-anchor="middle" font-size="' + (7.8 * fScH) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + ' ' + esc(b.rating) + '</text>';
-                svg += '<rect x="558" y="' + (by - 7.5) + '" width="86" height="15" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>';
-                svg += '<text x="601" y="' + (by + 3) + '" text-anchor="middle" font-size="' + (7.3 * fScH) + '" font-weight="700" fill="#1e293b">' + esc(String(b.cable || '').slice(0, 15)) + '</text>';
-                svg += '<g transform="translate(674,' + by + ') scale(0.85)">' + self.drawSymbolCore(lKey, col) + '</g>';
-                svg += '<text x="702" y="' + (by - 1) + '" font-size="' + (8.4 * fScH) + '" font-weight="800" fill="#0f172a">' + esc(String(b.name || '').slice(0, 17)) + '</text>';
-                svg += '<text x="702" y="' + (by + 11) + '" font-size="' + (7.6 * fScH) + '" font-weight="700" fill="#0369a1">' + (Number(b.va) || 0).toLocaleString('id-ID') + ' VA</text>';
+                if (subs.length > 0) {
+                  // Horizontal nested Sub-Distribution Panel
+                  svg += '<line x1="' + busX + '" y1="' + by + '" x2="552" y2="' + by + '" stroke="' + col + '" stroke-width="1.9"/>';
+                  svg += '<g transform="translate(468,' + by + ') rotate(90) scale(0.84)">' + self.drawSymbolCore(pKey, col) + '</g>';
+                  svg += '<text x="468" y="' + (by - 14) + '" text-anchor="middle" font-size="' + (7.5 * fScH) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + ' ' + esc(b.rating) + '</text>';
+                  svg += '<text x="468" y="' + (by + 20) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#334155">' + esc(String(b.cable || '').slice(0, 14)) + '</text>';
+                  var sbBoxY = segTop + 5, sbBoxH = Math.max(58, segH - 10);
+                  var sbBusX = 552, sbBusY1 = sbBoxY + 18, sbBusY2 = sbBoxY + sbBoxH - 10;
+                  svg += '<rect x="534" y="' + sbBoxY + '" width="276" height="' + sbBoxH + '" rx="5" fill="#ffffff" stroke="' + col + '" stroke-width="1.3" stroke-dasharray="5,3"/>';
+                  svg += '<rect x="540" y="' + (sbBoxY - 8) + '" width="' + Math.min(220, Math.max(92, String(b.name || '').length * 5.6 + 20)) + '" height="15" rx="3" fill="' + col + '"/>';
+                  svg += '<text x="546" y="' + (sbBoxY + 2) + '" font-size="7.5" font-weight="800" fill="#ffffff">' + esc(String(b.name || 'SUB-PANEL').slice(0, 22)) + '</text>';
+                  svg += '<line x1="' + sbBusX + '" y1="' + sbBusY1 + '" x2="' + sbBusX + '" y2="' + sbBusY2 + '" stroke="' + col + '" stroke-width="4.5" stroke-linecap="round"/>';
+                  var subStepY = subs.length === 1 ? 0 : (sbBusY2 - sbBusY1 - 20) / (subs.length - 1);
+                  subs.forEach(function (sb, sIdx) {
+                    var sy = subs.length === 1 ? by : (sbBusY1 + 10 + subStepY * sIdx);
+                    var scol = self.phaseColor(sb.phase);
+                    var spKey = getProtKeyH(sb.prot);
+                    var slKey = self.loadToSymKey(sb.load);
+                    svg += '<circle cx="' + sbBusX + '" cy="' + sy + '" r="2.6" fill="' + scol + '"/>';
+                    svg += '<line x1="' + sbBusX + '" y1="' + sy + '" x2="694" y2="' + sy + '" stroke="' + scol + '" stroke-width="1.6"/>';
+                    svg += '<g transform="translate(596,' + sy + ') rotate(90) scale(0.74)">' + self.drawSymbolCore(spKey, scol) + '</g>';
+                    svg += '<text x="596" y="' + (sy - 11) + '" text-anchor="middle" font-size="6.9" font-weight="800" fill="' + scol + '">' + esc(sb.prot) + ' ' + esc(sb.rating) + '</text>';
+                    svg += '<text x="650" y="' + (sy - 4) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#1e293b">' + esc(String(sb.cable || '').slice(0, 12)) + '</text>';
+                    svg += '<g transform="translate(696,' + sy + ') scale(0.78)">' + self.drawSymbolCore(slKey, scol) + '</g>';
+                    svg += '<text x="716" y="' + (sy - 1) + '" font-size="7.5" font-weight="800" fill="#0f172a">' + esc(String(sb.name || '').slice(0, 14)) + '</text>';
+                    svg += '<text x="716" y="' + (sy + 9) + '" font-size="6.9" font-weight="700" fill="#0369a1">' + (Number(sb.va) || 0).toLocaleString('id-ID') + ' VA (' + esc(sb.phase) + ')</text>';
+                  });
+                } else {
+                  svg += '<line x1="' + busX + '" y1="' + by + '" x2="676" y2="' + by + '" stroke="' + col + '" stroke-width="1.9"/>';
+                  svg += '<rect x="444" y="' + (by - 7) + '" width="32" height="14" rx="3" fill="' + col + '"/>';
+                  svg += '<text x="460" y="' + (by + 2.8) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
+                  svg += '<g transform="translate(514,' + by + ') rotate(90)">' + self.drawSymbolCore(pKey, col) + '</g>';
+                  svg += '<text x="514" y="' + (by - 15) + '" text-anchor="middle" font-size="' + (7.8 * fScH) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + ' ' + esc(b.rating) + '</text>';
+                  svg += '<rect x="558" y="' + (by - 7.5) + '" width="86" height="15" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>';
+                  svg += '<text x="601" y="' + (by + 3) + '" text-anchor="middle" font-size="' + (7.3 * fScH) + '" font-weight="700" fill="#1e293b">' + esc(String(b.cable || '').slice(0, 15)) + '</text>';
+                  svg += '<g transform="translate(674,' + by + ') scale(0.85)">' + self.drawSymbolCore(lKey, col) + '</g>';
+                  svg += '<text x="702" y="' + (by - 1) + '" font-size="' + (8.4 * fScH) + '" font-weight="800" fill="#0f172a">' + esc(String(b.name || '').slice(0, 17)) + '</text>';
+                  svg += '<text x="702" y="' + (by + 11) + '" font-size="' + (7.6 * fScH) + '" font-weight="700" fill="#0369a1">' + (Number(b.va) || 0).toLocaleString('id-ID') + ' VA</text>';
+                }
               });
             }
           }
@@ -5910,27 +6132,45 @@
             });
             countText = mNodes.length + ' Simbol';
           } else {
-            d.branches.forEach(function (b) {
-              var v = Number(b.va) || 0;
+            var subCount = 0;
+            var addVa = function (ph, v) {
               totVa += v;
-              if (b.phase === 'R-S-T') { vaR += v / 3; vaS += v / 3; vaT += v / 3; }
-              else if (b.phase === 'R') vaR += v;
-              else if (b.phase === 'S') vaS += v;
-              else if (b.phase === 'T') vaT += v;
+              if (ph === 'R-S-T') { vaR += v / 3; vaS += v / 3; vaT += v / 3; }
+              else if (ph === 'R') vaR += v;
+              else if (ph === 'S') vaS += v;
+              else if (ph === 'T') vaT += v;
+            };
+            d.branches.forEach(function (b) {
+              var subs = Array.isArray(b.subs) ? b.subs : [];
+              if (subs.length > 0) {
+                subCount += subs.length;
+                var sSum = 0;
+                subs.forEach(function (sb) { var sv = Number(sb.va) || 0; sSum += sv; addVa(sb.phase, sv); });
+                if (sSum === 0 && Number(b.va) > 0) addVa(b.phase, Number(b.va));
+              } else {
+                addVa(b.phase, Number(b.va) || 0);
+              }
             });
-            countText = d.branches.length + ' Jalur';
+            countText = d.branches.length + ' Jalur' + (subCount ? (' + ' + subCount + ' Sub') : '');
           }
           var estAmp = is3P ? (totVa / (1.732 * 380)) : (totVa / 220);
           var paper = this.getPaper(d);
+          var isMono = d.colorMode === 'mono';
+          var frameCol = isMono ? '#000000' : '#1B365D';
           var svg = '<svg id="sld-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, Arial, sans-serif">';
           svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
-          svg += '<rect x="16" y="16" width="' + (W - 32) + '" height="' + (H - 32) + '" fill="none" stroke="#1B365D" stroke-width="2.2"/>';
-          svg += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="#1B365D" stroke-width="0.9"/>';
+          svg += '<rect x="16" y="16" width="' + (W - 32) + '" height="' + (H - 32) + '" fill="none" stroke="' + frameCol + '" stroke-width="2.2"/>';
+          svg += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="' + frameCol + '" stroke-width="0.9"/>';
 
           var diagPart = (d.mode === 'manual') ? this.buildManualDiagramSvg(d, isExport) : this.buildSimpleDiagramSvg(d);
           var rightPart = this.buildRightColumnSvg(d, { countText: countText, totVa: totVa, estAmp: estAmp, vaR: vaR, vaS: vaS, vaT: vaT });
-          svg += this.scaleSvgFonts(diagPart, paper.textScale);
-          svg += this.scaleSvgFonts(rightPart, Math.min(1.14, Math.max(0.95, paper.textScale * 0.94)));
+          diagPart = this.scaleSvgFonts(diagPart, paper.textScale);
+          rightPart = this.scaleSvgFonts(rightPart, Math.min(1.14, Math.max(0.95, paper.textScale * 0.94)));
+          if (isMono) {
+            diagPart = this.toMonoSvg(diagPart, isExport);
+            rightPart = this.toMonoSvg(rightPart, isExport);
+          }
+          svg += diagPart + rightPart;
           svg += '</svg>';
           return svg;
         },
@@ -6085,7 +6325,15 @@
             self.renderSvg();
             self.updateStatusBar();
             self.saveState();
-            App.toast('Kertas SLD: ' + p.name + ' (Skala teks ' + Math.round(p.textScale * 100) + '%)');
+            App.toast('Kertas SLD: ' + p.label + ' (Skala teks ' + Math.round(p.textScale * 100) + '%)');
+          });
+          if ($('sld-color-mode')) $('sld-color-mode').addEventListener('change', function (e) {
+            var d = self.ensureData();
+            d.colorMode = e.target.value === 'mono' ? 'mono' : 'color';
+            self.renderSvg();
+            self.updateStatusBar();
+            self.saveState();
+            App.toast('Mode warna SLD: ' + (d.colorMode === 'mono' ? 'Hitam Polos (CAD / B&W)' : 'Berwarna (Fasa R/S/T)'));
           });
           if ($('btn-sld-to-manual')) $('btn-sld-to-manual').addEventListener('click', function () { self.convertSimpleToManual(); });
           if ($('btn-sldm-from-simple')) $('btn-sldm-from-simple').addEventListener('click', function () { self.convertSimpleToManual(); });
@@ -6244,28 +6492,29 @@
             d.branches.push({
               name: 'Jalur Baru ' + idx, prot: 'MCB', rating: '16A/1P',
               phase: d.phase === '3 Phase' ? ['R', 'S', 'T'][(idx - 1) % 3] : 'R',
-              cable: 'NYM 3x2.5 mm²', va: 1500, load: 'Stop Kontak'
+              cable: 'NYM 3x2.5 mm²', va: 1500, load: 'Stop Kontak', subs: []
             });
             self.renderBranchEditor(); self.renderSvg(); self.saveState();
           });
           if ($('sld-branches-list')) {
-            $('sld-branches-list').addEventListener('input', function (e) {
+            var onBranchEdit = function (e, isChange) {
               var i = Number(e.target.dataset.i), f = e.target.dataset.f;
               if (!f || isNaN(i)) return;
               var d = self.ensureData();
               if (!d.branches[i]) return;
-              d.branches[i][f] = f === 'va' ? Number(e.target.value) : e.target.value;
+              var val = f === 'va' ? Number(e.target.value) : e.target.value;
+              if (e.target.dataset.sub === '1') {
+                var j = Number(e.target.dataset.j);
+                if (!Array.isArray(d.branches[i].subs) || !d.branches[i].subs[j]) return;
+                d.branches[i].subs[j][f] = val;
+              } else {
+                d.branches[i][f] = val;
+              }
+              if (isChange && f === 'phase') self.renderBranchEditor();
               self.renderSvg(); self.saveState();
-            });
-            $('sld-branches-list').addEventListener('change', function (e) {
-              var i = Number(e.target.dataset.i), f = e.target.dataset.f;
-              if (!f || isNaN(i)) return;
-              var d = self.ensureData();
-              if (!d.branches[i]) return;
-              d.branches[i][f] = f === 'va' ? Number(e.target.value) : e.target.value;
-              if (f === 'phase') self.renderBranchEditor();
-              self.renderSvg(); self.saveState();
-            });
+            };
+            $('sld-branches-list').addEventListener('input', function (e) { onBranchEdit(e, false); });
+            $('sld-branches-list').addEventListener('change', function (e) { onBranchEdit(e, true); });
             $('sld-branches-list').addEventListener('click', function (e) {
               var btn = e.target.closest('button[data-act]');
               if (!btn) return;
@@ -6274,13 +6523,27 @@
               if (act === 'del') d.branches.splice(i, 1);
               else if (act === 'up' && i > 0) { var t1 = d.branches[i - 1]; d.branches[i - 1] = d.branches[i]; d.branches[i] = t1; }
               else if (act === 'dn' && i < d.branches.length - 1) { var t2 = d.branches[i + 1]; d.branches[i + 1] = d.branches[i]; d.branches[i] = t2; }
+              else if (act === 'add-sub' && d.branches[i]) {
+                if (!Array.isArray(d.branches[i].subs)) d.branches[i].subs = [];
+                var sIdx = d.branches[i].subs.length + 1;
+                d.branches[i].subs.push({
+                  name: 'Sub-Grup ' + (i + 1) + '.' + sIdx,
+                  prot: 'MCB', rating: '10A/1P',
+                  phase: d.phase === '3 Phase' ? ['R', 'S', 'T'][(sIdx - 1) % 3] : 'R',
+                  cable: 'NYM 3x1.5 mm²', va: 600,
+                  load: sIdx % 2 === 1 ? 'Saklar Tunggal' : 'Stop Kontak Arde'
+                });
+              } else if (act === 'del-sub' && d.branches[i] && Array.isArray(d.branches[i].subs)) {
+                var j = Number(btn.dataset.j);
+                if (!isNaN(j)) d.branches[i].subs.splice(j, 1);
+              }
               self.renderBranchEditor(); self.renderSvg(); self.saveState();
             });
           }
           if ($('btn-sld-blank')) $('btn-sld-blank').addEventListener('click', function () { self.ensureData().branches = []; self.syncInputs(); self.saveState(); App.toast('Kanvas SLD dikosongkan. Siap dibangun dari 0.'); });
           if ($('btn-sld-import')) $('btn-sld-import').addEventListener('click', function () { self.importFromMegger(); });
-          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; self.data = self.sample3P(); self.data.orientation = orient; self.data.paperSize = paper; self.syncInputs(); self.saveState(); });
-          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; self.data = self.sample1P(); self.data.orientation = orient; self.data.paperSize = paper; self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; var cm = cur.colorMode || 'color'; self.data = self.sample3P(); self.data.orientation = orient; self.data.paperSize = paper; self.data.colorMode = cm; self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; var cm = cur.colorMode || 'color'; self.data = self.sample1P(); self.data.orientation = orient; self.data.paperSize = paper; self.data.colorMode = cm; self.syncInputs(); self.saveState(); });
           if ($('btn-sld-svg')) $('btn-sld-svg').addEventListener('click', function () { self.exportSvg(); });
           if ($('btn-sld-print')) $('btn-sld-print').addEventListener('click', function () { self.runExport('print'); });
           if ($('btn-sld-pdf')) $('btn-sld-pdf').addEventListener('click', function () { self.runExport('pdf'); });
@@ -6960,7 +7223,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.16',
+        APP_VERSION: '1.3.17',
         _updating: false,
 
         checkForUpdate: async function (manual) {
