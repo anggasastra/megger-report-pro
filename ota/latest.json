@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.12",
-    "fileName":  "patch-v1.3.12.html",
-    "sha256":  "e258160986528cfbf24d9445efa0da162ec71354b9f8bbac8d2269bc14e20625",
-    "notes":  "Toolbar makin ringkas: Form Lapangan \u0026 Arsip dipindah ke Menu, tombol + Nomor Baru dipindah ke sidebar A. Nomor Dokumen",
-    "publishedAt":  "2026-12-27T01:38:28.1104691+08:00"
+    "version":  "1.3.13",
+    "fileName":  "patch-v1.3.13.html",
+    "sha256":  "db7e523ffe720d440cdacd2a801ce63519b2f19087d76bbaf0acbc50ee397c28",
+    "notes":  "Menambahkan Export Laporan Excel (.xlsx) murni via exceljs lengkap dengan kop surat, logo, multi-sheet, tanda tangan, dan print setup A4",
+    "publishedAt":  "2026-12-27T01:43:15.4413836+08:00"
 }

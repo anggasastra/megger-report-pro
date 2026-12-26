@@ -593,6 +593,25 @@ app.whenReady().then(() => {
     }
   });
 
+  ipcMain.handle('megger:export-excel', async (event, args) => {
+    try {
+      const win = BrowserWindow.fromWebContents(event.sender) || mainWindowRef;
+      const defName = String((args && args.defaultName) || 'Laporan_Megger.xlsx').replace(/[\\/:*?"<>|]/g, '-');
+      const save = await dialog.showSaveDialog(win, {
+        title: 'Export Laporan Excel Rapi (.xlsx)',
+        defaultPath: defName,
+        filters: [{ name: 'Excel Workbook (*.xlsx)', extensions: ['xlsx'] }]
+      });
+      if (save.canceled || !save.filePath) return { ok: false, canceled: true };
+      const { buildExcelWorkbook } = require('./excel-exporter');
+      const wb = await buildExcelWorkbook(args || {});
+      await wb.xlsx.writeFile(save.filePath);
+      return { ok: true, path: save.filePath };
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err) };
+    }
+  });
+
   ipcMain.handle('megger:project-open', async (event) => {
     try {
       const win = BrowserWindow.fromWebContents(event.sender) || mainWindowRef;

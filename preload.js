@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('meggerApi', {
   projectSave: (args) => ipcRenderer.invoke('megger:project-save', args || {}),
   projectOpen: () => ipcRenderer.invoke('megger:project-open'),
   exportCsv: (args) => ipcRenderer.invoke('megger:export-csv', args || {}),
+  exportExcel: (args) => ipcRenderer.invoke('megger:export-excel', args || {}),
   openFolder: (target) => ipcRenderer.invoke('megger:open-folder', { target }),
   getAppInfo: () => ipcRenderer.invoke('megger:app-info'),
   checkUpdate: () => ipcRenderer.invoke('megger:update-check'),
