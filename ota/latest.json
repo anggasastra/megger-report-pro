@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.7",
-    "fileName":  "patch-v1.3.7.html",
-    "sha256":  "4172180e19f2665c7e600263d696e4ed33646e2833810c60e572a31cdda427bf",
-    "notes":  "Refresh tampilan global, statusbar baru lebih rapi \u0026 fix checksum OTA GitHub",
-    "publishedAt":  "2026-12-27T00:40:54.4310847+08:00"
+    "version":  "1.3.8",
+    "fileName":  "patch-v1.3.8.html",
+    "sha256":  "2954613f2b8181fa918aba2553bd8c2b0cf6bb1a886d0c2d37214d0f37d9e066",
+    "notes":  "Gaya status HUD melayang, bersihkan preview bar (tanpa Mode Fokus \u0026 1-2-3), default zoom 100%",
+    "publishedAt":  "2026-12-27T00:48:01.3591361+08:00"
 }
