@@ -1796,31 +1796,22 @@
       </div>
     </div>
 
-    <!-- Center: Unified Core Workflow Dock -->
-    <nav class="toolbar-dock" aria-label="Alur Kerja Utama">
-      <button type="button" id="btn-save-and-next" class="btn dock-btn dock-primary" title="Catat laporan saat ini dan mulai Nomor Urut Baru (Ctrl+N)">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        <span>Nomor Baru</span>
-      </button>
-      <button type="button" id="btn-open-fieldform" class="btn dock-btn" title="Cetak atau Export PDF Paket Form Lapangan sebelum berangkat pengujian">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
-        <span>Form Lapangan</span>
-      </button>
-      <button type="button" id="btn-open-archive" class="btn dock-btn" title="Riwayat & Arsip Laporan Tersimpan (Ctrl+H)">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2Z"/></svg>
-        <span>Arsip</span>
-        <span class="count-pill" id="archive-count-pill">0</span>
-      </button>
-    </nav>
-
     <!-- Right: Compact Menu, Icon Utilities & Primary Export -->
     <div class="toolbar-right-tools">
       <div class="dropdown-wrap" id="file-menu-wrap">
-        <button type="button" id="btn-file-menu" class="btn btn-toolbar-ghost" title="Menu File Proyek, CSV, Auto-Evaluasi & Reset">
+        <button type="button" id="btn-file-menu" class="btn btn-toolbar-ghost" title="Menu Form Lapangan, Arsip, Proyek, CSV & Reset">
           <span>Menu</span>
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="dropdown-menu" id="file-dropdown-menu">
+          <button type="button" class="menu-item" id="btn-open-fieldform">
+            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>Paket Form Lapangan</span>
+          </button>
+          <button type="button" class="menu-item" id="btn-open-archive">
+            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2Z"/></svg>Riwayat &amp; Arsip <span class="count-pill" id="archive-count-pill" style="margin-left:4px;">0</span></span>
+            <span class="menu-kbd">Ctrl+H</span>
+          </button>
+          <div class="menu-sep"></div>
           <button type="button" class="menu-item" id="btn-project-open">
             <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Buka Proyek (.json)</span>
             <span class="menu-kbd">Ctrl+O</span>
@@ -1896,9 +1887,12 @@
         <!-- ==================== TAB 1: BERITA ACARA ==================== -->
         <div id="panel-tab-1" class="tab-panel" style="display:flex;flex-direction:column;gap:10px;">
           <div class="form-card">
-            <div class="card-head">
+            <div class="card-head" style="gap:6px;flex-wrap:wrap;">
               <h3 class="card-title">A. Nomor Dokumen</h3>
-              <button type="button" id="btn-auto-next-seq" class="btn btn-outline btn-xs" title="Ambil nomor urut kosong berikutnya">Auto Urut (+1)</button>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <button type="button" id="btn-auto-next-seq" class="btn btn-outline btn-xs" title="Ambil nomor urut kosong berikutnya">Auto (+1)</button>
+                <button type="button" id="btn-save-and-next" class="btn btn-navy btn-xs" title="Catat laporan saat ini dan mulai Nomor Urut Baru (Ctrl+N)">+ Nomor Baru</button>
+              </div>
             </div>
             <div class="ba-number-builder">
               <input type="text" id="inp-baSeq" class="input-ctrl seq-inp" placeholder="001" />
@@ -5160,7 +5154,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.11',
+        APP_VERSION: '1.3.12',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -6465,7 +6459,7 @@
           self.initSigPad();
 
           // Field Forms Modal Events (Pra-Pengujian)
-          if ($('btn-open-fieldform')) $('btn-open-fieldform').addEventListener('click', function () { FieldForms.openModal(); });
+          if ($('btn-open-fieldform')) $('btn-open-fieldform').addEventListener('click', function () { if ($('file-dropdown-menu')) $('file-dropdown-menu').classList.remove('open'); FieldForms.openModal(); });
           if ($('btn-ff-close')) $('btn-ff-close').addEventListener('click', function () { $('fieldform-modal').classList.remove('open'); });
           ['ff-phase', 'ff-extra-rows', 'ff-inc-megger', 'ff-inc-ground', 'ff-inc-voltage', 'ff-inc-load', 'ff-inc-elcb', 'ff-inc-checklist', 'ff-inc-guide'].forEach(function (fid) {
             if ($(fid)) $(fid).addEventListener('change', function () { FieldForms.updateSummary(); });
@@ -6478,7 +6472,7 @@
           if ($('fieldform-modal')) $('fieldform-modal').addEventListener('click', function (e) { if (e.target === $('fieldform-modal')) $('fieldform-modal').classList.remove('open'); });
 
           // Archive Modal Events
-          $('btn-open-archive').addEventListener('click', function () { self.openArchiveModal(); });
+          $('btn-open-archive').addEventListener('click', function () { if ($('file-dropdown-menu')) $('file-dropdown-menu').classList.remove('open'); self.openArchiveModal(); });
           $('btn-archive-close').addEventListener('click', function () { $('archive-modal').classList.remove('open'); });
           $('btn-archive-refresh').addEventListener('click', async function () { await self.refreshArchiveBadge(); self.renderArchiveList(); self.toast('Daftar arsip diperbarui.'); });
           $('inp-archive-search').addEventListener('input', function () { self.renderArchiveList(); });
