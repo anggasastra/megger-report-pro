@@ -2556,6 +2556,7 @@
 
           <!-- LEMBAR 3+: LAMPIRAN FOTO -->
           <div id="photo-sheets-mount"></div>
+          <div id="sld-sheet-mount"></div>
 
         </div>
       </div>
@@ -2961,10 +2962,14 @@
           <button type="button" id="btn-sld-mode-simple" class="sld-mode-btn active">1. Mode Simple</button>
           <button type="button" id="btn-sld-mode-manual" class="sld-mode-btn">2. Mode Manual (Kanvas)</button>
         </div>
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-          <button type="button" id="btn-sld-svg" class="btn btn-outline btn-sm">Unduh SVG</button>
-          <button type="button" id="btn-sld-print" class="btn btn-outline btn-sm">Cetak SLD</button>
-          <button type="button" id="btn-sld-pdf" class="btn btn-navy btn-sm">Simpan PDF SLD (Landscape)</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btn-sld-save-json" class="btn btn-outline btn-sm" title="Simpan proyek SLD ke file .sld.json">Simpan SLD</button>
+          <button type="button" id="btn-sld-open-json" class="btn btn-outline btn-sm" title="Buka file proyek .sld.json">Buka SLD</button>
+          <input type="file" id="sld-file-open" accept=".json,.sld.json" style="display:none;" />
+          <button type="button" id="btn-sld-png" class="btn btn-outline btn-sm" title="Unduh gambar PNG resolusi tinggi 300 DPI">PNG HD</button>
+          <button type="button" id="btn-sld-svg" class="btn btn-outline btn-sm">SVG</button>
+          <button type="button" id="btn-sld-print" class="btn btn-outline btn-sm">Cetak</button>
+          <button type="button" id="btn-sld-pdf" class="btn btn-navy btn-sm">Simpan PDF SLD</button>
           <button type="button" id="btn-sld-close" class="btn btn-outline btn-sm" title="Tutup">&times; Tutup</button>
         </div>
       </div>
@@ -2972,13 +2977,20 @@
         <aside class="sld-sidebar">
           <!-- PANEL KIRI: MODE SIMPLE -->
           <div id="sld-panel-simple" style="display:flex;flex-direction:column;flex:1;min-height:0;">
-            <div class="sld-sidebar-head">
-              <button type="button" id="btn-sld-blank" class="btn btn-outline btn-xs" title="Kosongkan cabang untuk mulai dari 0">Mulai dari 0</button>
-              <button type="button" id="btn-sld-import" class="btn btn-navy btn-xs" title="Tarik data lokasi, panel, &amp; group dari laporan Megger aktif">Tarik Data Megger</button>
-              <button type="button" id="btn-sld-3p" class="btn btn-outline btn-xs">Contoh 3P</button>
-              <button type="button" id="btn-sld-1p" class="btn btn-outline btn-xs">Contoh 1P</button>
+            <div class="sld-sidebar-head" style="gap:6px;">
+              <select id="sld-preset-select" style="flex:1;min-width:150px;padding:4px 7px;font-size:12px;font-weight:700;border-radius:6px;">
+                <option value="">-- Pilih Template Industri --</option>
+                <option value="gedung3p">Gedung / Kantor 3P (LVMDP + ATS + SDP)</option>
+                <option value="rumah1p">Rumah Tinggal 2 Lantai 1P (5.500 VA)</option>
+                <option value="ruko3p">Ruko / Komersial 3P + Genset (23 kVA)</option>
+                <option value="motor3p">Panel Motor / Pompa (DOL &amp; Star-Delta)</option>
+                <option value="plts">Instalasi PLTS / Solar PV Hybrid</option>
+                <option value="blank">Kanvas Kosong (Mulai dari 0)</option>
+              </select>
+              <button type="button" id="btn-sld-import" class="btn btn-navy btn-xs" title="Tarik data lokasi, panel, &amp; group dari laporan Megger aktif">Tarik Megger</button>
             </div>
             <div class="sld-sidebar-body">
+              <div id="sld-puil-banner" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;color:#14532d;"></div>
               <div class="sld-card">
                 <h4 class="sld-card-title">
                   <span>Arah Diagram &amp; Konversi</span>
@@ -3064,6 +3076,9 @@
                   <label class="sld-chk"><input type="checkbox" id="sld-chk-legend" checked /> Tampilkan Legenda &amp; Simbol (Kanan)</label>
                   <label class="sld-chk"><input type="checkbox" id="sld-chk-summary" checked /> Tampilkan Rekap Daya &amp; Fasa (Kanan)</label>
                   <label class="sld-chk"><input type="checkbox" id="sld-chk-titleblock" checked /> Tampilkan Etiket Gambar Teknik (Kanan Bawah)</label>
+                  <label class="sld-chk"><input type="checkbox" id="sld-chk-sig" checked /> Tempel Tanda Tangan Digital di Etiket</label>
+                  <label class="sld-chk"><input type="checkbox" id="sld-chk-schedule" checked /> Sertakan Hal. 2: Panel Schedule &amp; Audit PUIL (PDF)</label>
+                  <label class="sld-chk" style="color:#0f766e;font-weight:700;"><input type="checkbox" id="sld-chk-attach-pdf" /> Gabung SLD sebagai Lampiran di PDF Laporan Megger</label>
                 </div>
               </div>
             </div>
@@ -3073,17 +3088,26 @@
           <div id="sld-panel-manual" style="display:none;flex-direction:column;flex:1;min-height:0;">
             <div class="sld-sidebar-head">
               <button type="button" id="btn-sldm-undo" class="btn btn-outline btn-xs" title="Batalkan langkah terakhir (Ctrl+Z)">Undo</button>
-              <button type="button" id="btn-sldm-from-simple" class="btn btn-soft-navy btn-xs" title="Salin diagram dari Mode Simple ke kanvas manual">Salin dari Simple</button>
+              <button type="button" id="btn-sldm-from-simple" class="btn btn-soft-navy btn-xs" title="Salin diagram dari Mode Simple ke kanvas manual">Salin Simple</button>
               <button type="button" id="btn-sldm-clear" class="btn btn-danger btn-xs" title="Kosongkan seluruh kanvas manual">Kosongkan</button>
               <label class="sld-chk" style="margin-left:auto;"><input type="checkbox" id="sldm-chk-grid" checked /> Grid</label>
+              <label class="sld-chk"><input type="checkbox" id="sldm-chk-snap" checked /> Snap Port</label>
             </div>
             <div class="sld-sidebar-body">
               <div class="sld-card">
-                <h4 class="sld-card-title">1. Alat Kanvas</h4>
-                <div class="sld-tool-grid">
-                  <button type="button" class="sld-tool-btn active" data-mtool="select">Pilih / Geser</button>
-                  <button type="button" class="sld-tool-btn" data-mtool="wire">Garis / Kabel</button>
-                  <button type="button" class="sld-tool-btn" data-mtool="box">Kotak Blok</button>
+                <h4 class="sld-card-title">
+                  <span>1. Alat Kanvas &amp; Perataan</span>
+                  <div style="display:flex;gap:3px;">
+                    <button type="button" id="btn-sldm-align-x" class="btn btn-outline btn-xs" title="Sejajarkan sumbu vertikal (X) semua simbol terpilih/dekat">Ratakan X</button>
+                    <button type="button" id="btn-sldm-align-y" class="btn btn-outline btn-xs" title="Sejajarkan sumbu horizontal (Y) simbol terpilih/dekat">Ratakan Y</button>
+                    <button type="button" id="btn-sldm-rot" class="btn btn-outline btn-xs" title="Putar simbol terpilih 90 derajat">Putar 90&deg;</button>
+                  </div>
+                </h4>
+                <div class="sld-tool-grid" style="grid-template-columns:repeat(4,1fr);">
+                  <button type="button" class="sld-tool-btn active" data-mtool="select">Pilih</button>
+                  <button type="button" class="sld-tool-btn" data-mtool="wire">Kabel</button>
+                  <button type="button" class="sld-tool-btn" data-mtool="box">Kotak</button>
+                  <button type="button" class="sld-tool-btn" data-mtool="pan" title="Geser kanvas (atau tahan tombol tengah mouse / Ctrl+Wheel untuk zoom)">Geser</button>
                 </div>
                 <div id="sldm-wire-opts" style="display:none;padding-top:4px;border-top:1px solid #f1f5f9;">
                   <div class="sld-g2">
@@ -3132,6 +3156,10 @@
                   <button type="button" class="sld-pal-btn" data-msym="genset">Genset (G)</button>
                   <button type="button" class="sld-pal-btn" data-msym="trafo">Trafo</button>
                   <button type="button" class="sld-pal-btn" data-msym="ats">ATS / COS</button>
+                  <button type="button" class="sld-pal-btn" data-msym="pv">Solar PV</button>
+                  <button type="button" class="sld-pal-btn" data-msym="inverter">Inverter</button>
+                  <button type="button" class="sld-pal-btn" data-msym="battery">Baterai</button>
+                  <button type="button" class="sld-pal-btn" data-msym="stardelta">Star-Delta</button>
                 </div>
                 <div class="sld-pal-cat">Proteksi &amp; Switching</div>
                 <div class="sld-pal-grid">
@@ -3211,9 +3239,11 @@
               </div>
               <div style="display:flex;align-items:center;gap:4px;">
                 <span style="font-size:11.5px;color:#64748b;font-weight:700;">Zoom:</span>
-                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.70">70%</button>
-                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.85">85%</button>
-                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1">100%</button>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-sld-zoom-fit" title="Sesuaikan lebar layar">Fit</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.75">75%</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.95">95%</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1.15">115%</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1.35">135%</button>
               </div>
             </div>
           </div>
@@ -4673,9 +4703,10 @@
 
           if (this._renderTimer) { clearTimeout(this._renderTimer); this._renderTimer = null; this._pendingScope = null; }
 
-          // Sheet 2+ & Sheet 3+
+          // Sheet 2+, Sheet 3+, & Optional SLD Sheet
           this.renderMeggerSheets(s, cfg, locHtml, meggerNum, insp, wit, inspRole, witRole, compName);
           this.renderPhotoSheets(s, locHtml, baNum, meggerNum, insp, wit, inspRole, witRole, compName);
+          this.renderSldSheet(s, cfg, locHtml, baNum, meggerNum, insp, wit, inspRole, witRole, compName);
 
           App.renderLogos();
           App.renderSignatures();
@@ -4729,6 +4760,67 @@
           App.renderLogos(mount);
           App.renderSignatures(mount);
           this.updatePageNumbers();
+        },
+
+        renderSldSheet: function (s, cfg, locHtml, baNum, meggerNum, insp, wit, inspRole, witRole, compName) {
+          var mount = $('sld-sheet-mount');
+          if (!mount) return;
+          var sld = s && s.sldData;
+          if (!sld || !sld.attachToPdf || typeof SLDBuilder === 'undefined') {
+            mount.innerHTML = '';
+            return;
+          }
+          var prevData = SLDBuilder.data;
+          SLDBuilder.data = sld;
+          var svgMarkup = SLDBuilder.buildSvgMarkup(true);
+          var audit = SLDBuilder.computeAudit(sld);
+          SLDBuilder.data = prevData;
+          var rowsHtml = (audit.rows || []).slice(0, 14).map(function (r) {
+            var stCol = r.status === 'FAIL' ? '#dc2626' : (r.status === 'WARN' ? '#d97706' : '#15803d');
+            return '<tr>' +
+              '<td style="font-weight:700;text-align:center;">' + esc(r.code) + '</td>' +
+              '<td>' + esc(r.name) + '</td>' +
+              '<td style="text-align:center;">' + esc(r.phase) + '</td>' +
+              '<td style="text-align:center;">' + esc(r.prot + ' ' + r.rating) + '</td>' +
+              '<td>' + esc(r.cable) + ' (' + r.len + 'm)</td>' +
+              '<td style="text-align:right;">' + Math.round(r.va).toLocaleString('id-ID') + '</td>' +
+              '<td style="text-align:right;">' + r.amp.toFixed(1) + ' A</td>' +
+              '<td style="text-align:right;">' + (r.mm2 ? r.dv.toFixed(2) + '%' : '-') + '</td>' +
+              '<td style="text-align:center;font-weight:800;color:' + stCol + ';">' + r.status + '</td>' +
+            '</tr>';
+          }).join('');
+          var extraNote = audit.rows.length > 14 ? '<div style="font-size:8.5px;color:#475569;margin-top:3px;">* Menampilkan 14 dari ' + audit.rows.length + ' jalur. Cetak Panel Schedule lengkap dari menu Single Line Diagram.</div>' : '';
+          var unbTxt = sld.phase === '3 Phase' ? (' &nbsp;|&nbsp; Unbalance Fasa: <strong>' + audit.unbalance.toFixed(1) + '%</strong>') : '';
+          mount.innerHTML = '<div class="a4-page">' +
+            '<div class="doc-header" style="margin-bottom:8px;">' +
+              '<div class="doc-kop-wrap">' +
+                '<div class="doc-logo-slot" data-logo-slot="1"></div>' +
+                '<div class="doc-kop-text">' +
+                  '<div class="doc-company">' + esc(compName) + '</div>' +
+                  '<div class="doc-title" style="font-size:13px;">LAMPIRAN SINGLE LINE DIAGRAM (SLD) &amp; RINGKASAN PANEL</div>' +
+                  '<div class="doc-sub">No. Dokumen: ' + esc(sld.docno || baNum) + ' &nbsp;|&nbsp; Lokasi: ' + locHtml + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="border:1.5px solid #1B365D;border-radius:4px;overflow:hidden;background:#fff;margin-bottom:8px;">' + svgMarkup.replace(/id="sld-svg"/, 'style="display:block;width:100%;height:auto;"') + '</div>' +
+            '<div style="font-size:9.5px;font-weight:800;color:#1B365D;margin-bottom:4px;display:flex;justify-content:space-between;">' +
+              '<span>RINGKASAN PANEL SCHEDULE &amp; AUDIT PUIL 2020</span>' +
+              '<span>Total: <strong>' + Math.round(audit.totVa).toLocaleString('id-ID') + ' VA</strong> (' + audit.estAmp.toFixed(1) + ' A)' + unbTxt + ' &nbsp;|&nbsp; Audit: <strong style="color:' + (audit.fail ? '#dc2626' : (audit.warn ? '#d97706' : '#15803d')) + ';">' + (audit.fail ? (audit.fail + ' Kritis') : (audit.warn ? (audit.warn + ' Peringatan') : 'LULUS PUIL')) + '</strong></span>' +
+            '</div>' +
+            (rowsHtml ? ('<table style="width:100%;border-collapse:collapse;font-size:8.2px;">' +
+              '<thead><tr style="background:#1B365D;color:#fff;">' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">Grup</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;text-align:left;">Nama Jalur</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">Fasa</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">Proteksi</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;text-align:left;">Kabel &amp; Panjang</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">Daya (VA)</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">Arus</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">&Delta;V%</th>' +
+                '<th style="padding:3px 4px;border:1px solid #cbd5e1;">PUIL</th>' +
+              '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' + extraNote) : '<div style="font-size:9px;color:#64748b;">Mode Manual aktif — lihat detail beban pada diagram di atas.</div>') +
+            '<div class="page-footer"><span class="page-num-label"></span><span>' + esc(compName) + ' &bull; Lampiran SLD</span></div>' +
+          '</div>';
         },
 
         renderPhotosOnly: function () {
@@ -4965,13 +5057,137 @@
         data: null,
         zoom: 0.95,
         _bound: false,
-        mTool: 'select',      // 'select' | 'wire' | 'box' | 'place:<sym>' 
+        mTool: 'select',      // 'select' | 'wire' | 'box' | 'pan' | 'place:<sym>' 
         mSelected: null,      // { kind: 'node'|'box'|'wire', id: string }
         mWireStart: null,     // { x, y }
         mMousePt: null,       // { x, y }
+        mSnapPt: null,        // { x, y } when snapped to port
         mDragging: null,      // { kind, id, offX, offY }
+        mPanning: null,       // { sx, sy, sl, st }
         mUndoStack: [],
         showGrid: true,
+        snapPort: true,
+
+        KHA_CU_TABLE: [
+          [1.5, 15], [2.5, 20], [4, 27], [6, 36], [10, 50], [16, 68],
+          [25, 89], [35, 110], [50, 134], [70, 171], [95, 207], [120, 239]
+        ],
+
+        calcPuil: function (item, sysPhase) {
+          var va = Number(item.va) || 0;
+          var len = Math.max(1, Number(item.len) || 15);
+          var is3P = (item.phase === 'R-S-T') || (sysPhase === '3 Phase' && !item.phase);
+          var amp = is3P ? (va / (1.732 * 380)) : (va / 220);
+          var mIn = String(item.rating || '').match(/([0-9]+(?:\.[0-9]+)?)\s*A/i);
+          var nomA = mIn ? parseFloat(mIn[1]) : 0;
+          var mCab = String(item.cable || '').match(/[x×]\s*([0-9]+(?:\.[0-9]+)?)/i);
+          var mm2 = mCab ? parseFloat(mCab[1]) : 0;
+          var kha = 0;
+          if (mm2 > 0) {
+            for (var k = 0; k < this.KHA_CU_TABLE.length; k++) {
+              if (mm2 <= this.KHA_CU_TABLE[k][0]) { kha = this.KHA_CU_TABLE[k][1]; break; }
+            }
+            if (!kha) kha = Math.round(mm2 * 2.1);
+          }
+          var dv = 0;
+          if (mm2 > 0 && amp > 0) {
+            dv = is3P
+              ? ((1.732 * len * amp * 0.85) / (56 * mm2 * 380)) * 100
+              : ((2 * len * amp * 0.85) / (56 * mm2 * 220)) * 100;
+          }
+          var lowLoad = String(item.load || '').toLowerCase();
+          var isLight = lowLoad.indexOf('penerangan') > -1 || lowLoad.indexOf('lampu') > -1 || lowLoad.indexOf('saklar') > -1;
+          var dvLimit = isLight ? 3.0 : 5.0;
+          var issues = [];
+          var status = 'OK';
+          if (nomA > 0 && amp > nomA) {
+            issues.push('Arus ' + amp.toFixed(1) + 'A > Proteksi ' + nomA + 'A');
+            status = 'FAIL';
+          }
+          if (kha > 0 && nomA > kha) {
+            issues.push('Proteksi ' + nomA + 'A > KHA kabel ' + mm2 + 'mm² (' + kha + 'A)');
+            status = 'FAIL';
+          }
+          if (mm2 > 0 && dv > dvLimit) {
+            issues.push('Drop tegangan ' + dv.toFixed(2) + '% > batas ' + dvLimit + '%');
+            if (status !== 'FAIL') status = 'WARN';
+          }
+          return { va: va, len: len, is3P: is3P, amp: amp, nomA: nomA, mm2: mm2, kha: kha, dv: dv, dvLimit: dvLimit, status: status, issues: issues };
+        },
+
+        computeAudit: function (d) {
+          var self = this;
+          var rows = [];
+          var totVa = 0, vaR = 0, vaS = 0, vaT = 0;
+          var ok = 0, warn = 0, fail = 0;
+          var allIssues = [];
+          var addVa = function (ph, v) {
+            totVa += v;
+            if (ph === 'R-S-T') { vaR += v / 3; vaS += v / 3; vaT += v / 3; }
+            else if (ph === 'R') vaR += v;
+            else if (ph === 'S') vaS += v;
+            else if (ph === 'T') vaT += v;
+          };
+          (d.branches || []).forEach(function (b, i) {
+            var subs = Array.isArray(b.subs) ? b.subs : [];
+            var effVa = Number(b.va) || 0;
+            if (subs.length > 0) {
+              var sSum = subs.reduce(function (acc, sb) { return acc + (Number(sb.va) || 0); }, 0);
+              if (sSum > 0) effVa = sSum;
+            }
+            var bRes = self.calcPuil(Object.assign({}, b, { va: effVa }), d.phase);
+            if (bRes.status === 'FAIL') fail++; else if (bRes.status === 'WARN') warn++; else ok++;
+            bRes.issues.forEach(function (msg) { allIssues.push('G' + (i + 1) + ' (' + (b.name || '-') + '): ' + msg); });
+            rows.push(Object.assign({ code: 'G' + (i + 1), isSub: false, name: b.name || '', load: b.load || '', phase: b.phase || '', prot: b.prot || '', rating: b.rating || '', cable: b.cable || '' }, bRes));
+            if (subs.length > 0) {
+              subs.forEach(function (sb, j) {
+                addVa(sb.phase, Number(sb.va) || 0);
+                var sbRes = self.calcPuil(sb, d.phase);
+                if (sbRes.status === 'FAIL') fail++; else if (sbRes.status === 'WARN') warn++; else ok++;
+                sbRes.issues.forEach(function (msg) { allIssues.push('G' + (i + 1) + '.' + (j + 1) + ' (' + (sb.name || '-') + '): ' + msg); });
+                rows.push(Object.assign({ code: 'G' + (i + 1) + '.' + (j + 1), isSub: true, name: sb.name || '', load: sb.load || '', phase: sb.phase || '', prot: sb.prot || '', rating: sb.rating || '', cable: sb.cable || '' }, sbRes));
+              });
+            } else {
+              addVa(b.phase, Number(b.va) || 0);
+            }
+          });
+          var is3P = d.phase === '3 Phase';
+          var estAmp = is3P ? (totVa / (1.732 * 380)) : (totVa / 220);
+          var unbalance = 0;
+          if (is3P && totVa > 0) {
+            var avg = (vaR + vaS + vaT) / 3;
+            var mx = Math.max(vaR, vaS, vaT), mn = Math.min(vaR, vaS, vaT);
+            if (avg > 0) unbalance = ((mx - mn) / avg) * 100;
+            if (unbalance > 15) {
+              warn++;
+              allIssues.push('Ketidakseimbangan fasa R-S-T ' + unbalance.toFixed(1) + '% (>15% disarankan rata)');
+            }
+          }
+          return { rows: rows, totVa: totVa, estAmp: estAmp, vaR: vaR, vaS: vaS, vaT: vaT, unbalance: unbalance, ok: ok, warn: warn, fail: fail, issues: allIssues };
+        },
+
+        renderPuilBanner: function () {
+          var el = $('sld-puil-banner');
+          if (!el) return;
+          var d = this.ensureData();
+          if (!d.branches.length) { el.style.display = 'none'; return; }
+          var a = this.computeAudit(d);
+          var bg = '#ecfdf5', bd = '#10b981', col = '#065f46', title = 'AUDIT PUIL 2020: LULUS (' + a.ok + ' Jalur OK)';
+          if (a.fail > 0) { bg = '#fef2f2'; bd = '#ef4444'; col = '#991b1b'; title = 'AUDIT PUIL: ' + a.fail + ' KRITIS' + (a.warn ? (', ' + a.warn + ' PERINGATAN') : ''); }
+          else if (a.warn > 0) { bg = '#fffbeb'; bd = '#f59e0b'; col = '#92400e'; title = 'AUDIT PUIL: ' + a.warn + ' PERINGATAN (' + a.ok + ' OK)'; }
+          var unbHtml = d.phase === '3 Phase' ? (' &bull; Unbalance: <strong>' + a.unbalance.toFixed(1) + '%</strong>') : '';
+          var detailHtml = a.issues.length
+            ? ('<div style="margin-top:4px;font-size:10.5px;line-height:1.35;">&bull; ' + a.issues.slice(0, 2).map(esc).join('<br/>&bull; ') + (a.issues.length > 2 ? ('<br/><em>+ ' + (a.issues.length - 2) + ' catatan lain (lihat Hal. 2 Panel Schedule)</em>') : '') + '</div>')
+            : '<div style="margin-top:2px;font-size:10.5px;">Proteksi, KHA kabel &amp; drop tegangan (&Delta;V%) dalam batas aman PUIL.</div>';
+          el.style.display = 'block';
+          el.style.background = bg;
+          el.style.border = '1px solid ' + bd;
+          el.style.borderLeft = '4px solid ' + bd;
+          el.style.borderRadius = '7px';
+          el.style.padding = '7px 9px';
+          el.style.color = col;
+          el.innerHTML = '<div style="font-size:11px;font-weight:800;">' + title + unbHtml + '</div>' + detailHtml;
+        },
 
         SYM_META: {
           pln:       { label: 'SUMBER PLN', sub: '380/220V', color: '#1B365D' },
@@ -5009,6 +5225,10 @@
           heater:         { label: 'Water Heater', sub: 'Pemanas', color: '#b45309', va: 1800 },
           spare:          { label: 'Spare', sub: 'Cadangan', color: '#64748b', va: 0 },
           capacitor:      { label: 'Kapasitor Bank', sub: 'kVAR', color: '#7c3aed' },
+          pv:             { label: 'Panel Surya (PV)', sub: 'DC Array', color: '#0284c7', va: 0 },
+          inverter:       { label: 'Inverter DC/AC', sub: 'Hybrid/On-Grid', color: '#0f766e', va: 0 },
+          battery:        { label: 'Baterai ESS', sub: 'LiFePO4', color: '#15803d', va: 0 },
+          stardelta:      { label: 'Starter Y-Δ', sub: 'Star-Delta', color: '#7c3aed', va: 7500 },
           text:           { label: 'Catatan / Label', sub: '', color: '#0f172a' }
         },
 
@@ -5087,9 +5307,70 @@
               { name: 'Stop Kontak Lt. 1', prot: 'RCBO', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1800, load: 'Stop Kontak' },
               { name: 'Penerangan Utama', prot: 'MCB', rating: '6A/1P', phase: 'R', cable: 'NYM 3x1.5 mm²', va: 650, load: 'Penerangan' },
               { name: 'AC Kamar 1 & 2', prot: 'MCB', rating: '16A/1P', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1600, load: 'AC' },
-              { name: 'Pompa Air & Heater', prot: 'ELCB/RCCB', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1200, load: 'Motor' }
+              { name: 'Pompa Air & Heater', prot: 'ELCB/RCCB', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1200, load: 'Motor', len: 18 }
             ]
           });
+        },
+
+        applyPreset: function (key) {
+          var cur = this.ensureData();
+          var keep = { orientation: cur.orientation, paperSize: cur.paperSize || 'A3', colorMode: cur.colorMode || 'color', showSig: cur.showSig, includeSchedule: cur.includeSchedule, attachToPdf: cur.attachToPdf };
+          if (key === 'gedung3p') {
+            this.data = Object.assign(this.sample3P(), keep);
+          } else if (key === 'rumah1p') {
+            this.data = Object.assign(this.sample1P(), keep);
+          } else if (key === 'ruko3p') {
+            this.data = Object.assign(this.sample3P(), keep, {
+              project: 'Ruko / Kantor 3 Lantai',
+              source: 'PLN', phase: '3 Phase', power: '16.500 VA (380/220V)',
+              incCable: 'NYY 4x10 mm²', mainType: 'MCCB', mainRating: '32A / 3P', mainKa: '10 kA',
+              busbar: 'MDP RUKO 3 LANTAI', groundVal: 'PE ≤ 5 Ω',
+              branches: [
+                { name: 'SDP Lantai 1 (Toko)', prot: 'MCB', rating: '20A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 5200, len: 12, load: 'Sub-Panel', subs: [
+                  { name: 'Lampu Etalase', prot: 'MCB', rating: '6A/1P', phase: 'R', cable: 'NYM 3x1.5 mm²', va: 800, len: 10, load: 'Saklar Ganda' },
+                  { name: 'Stop Kontak Kasir', prot: 'RCBO', rating: '16A/30mA', phase: 'S', cable: 'NYM 3x2.5 mm²', va: 2200, len: 14, load: 'Stop Kontak Arde' },
+                  { name: 'AC Cassette Lt.1', prot: 'MCB', rating: '16A/1P', phase: 'T', cable: 'NYM 3x2.5 mm²', va: 2200, len: 16, load: 'AC' }
+                ]},
+                { name: 'SDP Lantai 2 (Kantor)', prot: 'MCB', rating: '16A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 4400, len: 20, load: 'Sub-Panel', subs: [] },
+                { name: 'SDP Lantai 3 (Hunian)', prot: 'MCB', rating: '16A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 3800, len: 28, load: 'Sub-Panel', subs: [] },
+                { name: 'Pompa Booster & Toren', prot: 'ELCB/RCCB', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1200, len: 22, load: 'Pompa', subs: [] }
+              ]
+            });
+          } else if (key === 'motor3p') {
+            this.data = Object.assign(this.sample3P(), keep, {
+              project: 'Panel Pompa / Motor Industri (MCC)',
+              source: 'PLN + Genset (ATS)', phase: '3 Phase', power: '66.000 VA (380/220V)',
+              incCable: 'NYY 4x35 mm²', mainType: 'MCCB', mainRating: '125A / 3P', mainKa: '25 kA',
+              busbar: 'PANEL MCC MOTOR 3P', groundVal: 'PE ≤ 2 Ω',
+              branches: [
+                { name: 'Pompa Hydrant Utama (Y-Δ)', prot: 'MCCB', rating: '50A/3P', phase: 'R-S-T', cable: 'NYY 4x16 mm²', va: 22000, len: 25, load: 'Motor', subs: [] },
+                { name: 'Pompa Jockey (DOL)', prot: 'Kontaktor+TOR', rating: '20A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 7500, len: 25, load: 'Pompa', subs: [] },
+                { name: 'Kompresor Udara 11kW', prot: 'MCCB', rating: '32A/3P', phase: 'R-S-T', cable: 'NYY 4x10 mm²', va: 14500, len: 18, load: 'Motor', subs: [] },
+                { name: 'Exhaust Fan & Kontrol', prot: 'MCB', rating: '16A/3P', phase: 'R-S-T', cable: 'NYY 4x2.5 mm²', va: 3600, len: 20, load: 'Motor', subs: [] },
+                { name: 'Penerangan Ruang Pompa', prot: 'MCB', rating: '10A/1P', phase: 'R', cable: 'NYM 3x1.5 mm²', va: 900, len: 15, load: 'Penerangan', subs: [] }
+              ]
+            });
+          } else if (key === 'plts') {
+            this.data = Object.assign(this.sample3P(), keep, {
+              project: 'Sistem PLTS Hybrid On-Grid 10 kWp',
+              source: 'PLN + PLTS Hybrid', phase: '3 Phase', power: '16.500 VA + PV 10 kWp',
+              incCable: 'NYY 4x10 mm²', mainType: 'MCCB', mainRating: '40A / 3P', mainKa: '15 kA',
+              busbar: 'PANEL ACDB HYBRID PLTS', groundVal: 'PE ≤ 2 Ω',
+              branches: [
+                { name: 'Inverter Hybrid 10kW (PV+ESS)', prot: 'MCCB', rating: '32A/3P', phase: 'R-S-T', cable: 'NYY 4x6 mm²', va: 10000, len: 10, load: 'Sub-Panel', subs: [
+                  { name: 'Beban Essential (UPS/IT)', prot: 'RCBO', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 2400, len: 15, load: 'Stop Kontak Arde' },
+                  { name: 'Penerangan Essential', prot: 'MCB', rating: '10A/1P', phase: 'S', cable: 'NYM 3x1.5 mm²', va: 1100, len: 18, load: 'Penerangan' }
+                ]},
+                { name: 'Beban Non-Essential (AC)', prot: 'MCB', rating: '25A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 6600, len: 20, load: 'AC', subs: [] },
+                { name: 'EV Charger 7kW', prot: 'RCBO', rating: '32A/30mA', phase: 'T', cable: 'NYY 3x6 mm²', va: 5500, len: 12, load: 'Stop Kontak Arde', subs: [] }
+              ]
+            });
+          } else if (key === 'blank') {
+            this.data = Object.assign(this.ensureData(), { branches: [] });
+          }
+          this.syncInputs();
+          this.saveState();
+          App.toast('Template SLD berhasil diterapkan.');
         },
 
         importFromMegger: function () {
@@ -5195,8 +5476,15 @@
           if (!this.data.orientation) this.data.orientation = 'vertical';
           if (!this.data.paperSize || !this.PAPER_SIZES[this.data.paperSize]) this.data.paperSize = 'A3';
           if (!this.data.colorMode) this.data.colorMode = 'color';
+          if (typeof this.data.showSig === 'undefined') this.data.showSig = true;
+          if (typeof this.data.includeSchedule === 'undefined') this.data.includeSchedule = true;
+          if (typeof this.data.attachToPdf === 'undefined') this.data.attachToPdf = false;
           if (!Array.isArray(this.data.branches)) this.data.branches = [];
-          this.data.branches.forEach(function (b) { if (!Array.isArray(b.subs)) b.subs = []; });
+          this.data.branches.forEach(function (b) {
+            if (!Array.isArray(b.subs)) b.subs = [];
+            if (!b.len) b.len = 15;
+            b.subs.forEach(function (sb) { if (!sb.len) sb.len = 10; });
+          });
           if (!this.data.manual || typeof this.data.manual !== 'object') this.data.manual = { boxes: [], nodes: [], wires: [] };
           if (!Array.isArray(this.data.manual.boxes)) this.data.manual.boxes = [];
           if (!Array.isArray(this.data.manual.nodes)) this.data.manual.nodes = [];
@@ -5394,7 +5682,8 @@
           var checks = [
             ['sld-chk-kwh', 'showKwh'], ['sld-chk-spd', 'showSpd'], ['sld-chk-meter', 'showMeter'],
             ['sld-chk-ground', 'showGround'], ['sld-chk-legend', 'showLegend'],
-            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock']
+            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock'],
+            ['sld-chk-sig', 'showSig'], ['sld-chk-schedule', 'includeSchedule'], ['sld-chk-attach-pdf', 'attachToPdf']
           ];
           checks.forEach(function (c) { if ($(c[0])) $(c[0]).checked = !!d[c[1]]; });
           if ($('sld-paper-size')) $('sld-paper-size').value = d.paperSize || 'A3';
@@ -5402,6 +5691,7 @@
           if ($('btn-sld-orient-v')) $('btn-sld-orient-v').classList.toggle('active', d.orientation !== 'horizontal');
           if ($('btn-sld-orient-h')) $('btn-sld-orient-h').classList.toggle('active', d.orientation === 'horizontal');
           this.renderBranchEditor();
+          this.renderPuilBanner();
           this.renderSvg();
           this.updateStatusBar();
         },
@@ -5422,15 +5712,28 @@
           };
           var protList = ['MCB', 'MCCB', 'ELCB/RCCB', 'RCBO', 'Fuse', 'Kontaktor+TOR'];
           var phList = ['R-S-T', 'R', 'S', 'T'];
+          var puilPill = function (res) {
+            var bg = res.status === 'FAIL' ? '#fee2e2' : (res.status === 'WARN' ? '#fef3c7' : '#dcfce7');
+            var fg = res.status === 'FAIL' ? '#991b1b' : (res.status === 'WARN' ? '#92400e' : '#166534');
+            var txt = res.status === 'OK' ? ('OK ' + res.amp.toFixed(1) + 'A') : (res.status + ' &Delta;V ' + res.dv.toFixed(1) + '%');
+            return '<span title="' + esc(res.issues.join(' | ') || ('Arus ' + res.amp.toFixed(1) + 'A, Drop V ' + res.dv.toFixed(2) + '%')) + '" style="font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:' + bg + ';color:' + fg + ';">' + txt + '</span>';
+          };
           wrap.innerHTML = d.branches.map(function (b, i) {
             var col = self.phaseColor(b.phase);
             var subs = Array.isArray(b.subs) ? b.subs : [];
+            var effVa = Number(b.va) || 0;
+            if (subs.length > 0) {
+              var sSum = subs.reduce(function (acc, sb) { return acc + (Number(sb.va) || 0); }, 0);
+              if (sSum > 0) effVa = sSum;
+            }
+            var bPuil = self.calcPuil(Object.assign({}, b, { va: effVa }), d.phase);
             var subsHtml = subs.length ? ('<div style="margin-top:8px;padding-left:10px;border-left:2px dashed #94a3b8;display:flex;flex-direction:column;gap:6px;">' +
               subs.map(function (sb, j) {
                 var scol = self.phaseColor(sb.phase);
+                var sbPuil = self.calcPuil(sb, d.phase);
                 return '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:3px solid ' + scol + ';border-radius:6px;padding:7px;">' +
-                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">' +
-                    '<span style="font-size:10.5px;font-weight:800;color:#fff;background:' + scol + ';padding:1px 6px;border-radius:4px;">G' + (i + 1) + '.' + (j + 1) + ' &bull; ' + esc(sb.phase) + '</span>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:4px;">' +
+                    '<div style="display:flex;align-items:center;gap:5px;"><span style="font-size:10.5px;font-weight:800;color:#fff;background:' + scol + ';padding:1px 6px;border-radius:4px;">G' + (i + 1) + '.' + (j + 1) + ' &bull; ' + esc(sb.phase) + '</span>' + puilPill(sbPuil) + '</div>' +
                     '<button type="button" class="btn btn-danger btn-xs" data-act="del-sub" data-i="' + i + '" data-j="' + j + '">Hapus</button>' +
                   '</div>' +
                   '<div class="sld-g2">' +
@@ -5442,8 +5745,9 @@
                     '<div><label class="sld-lbl">Rating</label><input type="text" data-sub="1" data-f="rating" data-i="' + i + '" data-j="' + j + '" value="' + esc(sb.rating) + '" /></div>' +
                     '<div><label class="sld-lbl">Fasa</label><select data-sub="1" data-f="phase" data-i="' + i + '" data-j="' + j + '">' + buildOpts(phList, sb.phase) + '</select></div>' +
                   '</div>' +
-                  '<div class="sld-g2">' +
+                  '<div class="sld-g3">' +
                     '<div><label class="sld-lbl">Kabel</label><input type="text" data-sub="1" data-f="cable" data-i="' + i + '" data-j="' + j + '" value="' + esc(sb.cable) + '" /></div>' +
+                    '<div><label class="sld-lbl">Panjang (m)</label><input type="number" min="1" step="1" data-sub="1" data-f="len" data-i="' + i + '" data-j="' + j + '" value="' + (Number(sb.len) || 10) + '" /></div>' +
                     '<div><label class="sld-lbl">Daya (VA)</label><input type="number" min="0" step="50" data-sub="1" data-f="va" data-i="' + i + '" data-j="' + j + '" value="' + (Number(sb.va) || 0) + '" /></div>' +
                   '</div>' +
                 '</div>';
@@ -5451,7 +5755,7 @@
             '</div>') : '';
             return '<div class="sld-branch-item" style="border-left-color:' + col + ';">' +
               '<div class="sld-branch-head">' +
-                '<span class="sld-branch-badge" style="background:' + col + ';">G' + (i + 1) + ' &bull; ' + esc(b.phase) + (subs.length ? (' (' + subs.length + ' Sub)') : '') + '</span>' +
+                '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="sld-branch-badge" style="background:' + col + ';">G' + (i + 1) + ' &bull; ' + esc(b.phase) + (subs.length ? (' (' + subs.length + ' Sub)') : '') + '</span>' + puilPill(bPuil) + '</div>' +
                 '<div style="display:flex;gap:4px;">' +
                   '<button type="button" class="btn btn-outline btn-xs" style="color:#0f766e;border-color:#0f766e;" data-act="add-sub" data-i="' + i + '" title="Tambah sub-cabang distribusi di bawah jalur ini">+ Sub</button>' +
                   '<button type="button" class="btn btn-outline btn-xs" data-act="up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>' +
@@ -5468,9 +5772,10 @@
                 '<div><label class="sld-lbl">Rating</label><input type="text" data-f="rating" data-i="' + i + '" value="' + esc(b.rating) + '" /></div>' +
                 '<div><label class="sld-lbl">Fasa</label><select data-f="phase" data-i="' + i + '">' + buildOpts(phList, b.phase) + '</select></div>' +
               '</div>' +
-              '<div class="sld-g2">' +
+              '<div class="sld-g3">' +
                 '<div><label class="sld-lbl">Jenis &amp; Ukuran Kabel</label><input type="text" data-f="cable" data-i="' + i + '" value="' + esc(b.cable) + '" /></div>' +
-                '<div><label class="sld-lbl">Daya Beban (VA)</label><input type="number" min="0" step="100" data-f="va" data-i="' + i + '" value="' + (Number(b.va) || 0) + '" /></div>' +
+                '<div><label class="sld-lbl">Panjang (m)</label><input type="number" min="1" step="1" data-f="len" data-i="' + i + '" value="' + (Number(b.len) || 15) + '" /></div>' +
+                '<div><label class="sld-lbl">Daya (VA)</label><input type="number" min="0" step="100" data-f="va" data-i="' + i + '" value="' + (Number(b.va) || 0) + '" /></div>' +
               '</div>' +
               subsHtml +
             '</div>';
@@ -5646,6 +5951,34 @@
               '<line x1="-12" y1="4" x2="12" y2="4" stroke="' + c + '" stroke-width="2.4"/>' +
               '<line x1="0" y1="4" x2="0" y2="18" stroke="' + c + '" stroke-width="2"/>';
           }
+          if (type === 'pv') {
+            return '<rect x="-18" y="-13" width="36" height="26" rx="2" fill="#f0f9ff" stroke="' + c + '" stroke-width="1.9"/>' +
+              '<line x1="-18" y1="0" x2="18" y2="0" stroke="' + c + '" stroke-width="1.1"/>' +
+              '<line x1="-6" y1="-13" x2="-6" y2="13" stroke="' + c + '" stroke-width="1.1"/>' +
+              '<line x1="6" y1="-13" x2="6" y2="13" stroke="' + c + '" stroke-width="1.1"/>' +
+              '<text x="0" y="-16" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + c + '">PV DC</text>';
+          }
+          if (type === 'inverter') {
+            return '<rect x="-18" y="-14" width="36" height="28" rx="3" fill="#f0fdfa" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-18" y1="14" x2="18" y2="-14" stroke="' + c + '" stroke-width="1.4"/>' +
+              '<text x="-8" y="-2" text-anchor="middle" font-size="10" font-weight="800" fill="' + c + '">=</text>' +
+              '<text x="8" y="10" text-anchor="middle" font-size="11" font-weight="800" fill="' + c + '">~</text>';
+          }
+          if (type === 'battery') {
+            return '<line x1="0" y1="-20" x2="0" y2="-8" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-13" y1="-8" x2="13" y2="-8" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-7" y1="-2" x2="7" y2="-2" stroke="' + c + '" stroke-width="3.2"/>' +
+              '<line x1="-13" y1="4" x2="13" y2="4" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="-7" y1="10" x2="7" y2="10" stroke="' + c + '" stroke-width="3.2"/>' +
+              '<line x1="0" y1="10" x2="0" y2="20" stroke="' + c + '" stroke-width="2"/>' +
+              '<text x="16" y="-5" font-size="8.5" font-weight="800" fill="' + c + '">+</text>';
+          }
+          if (type === 'stardelta') {
+            return '<rect x="-18" y="-14" width="36" height="28" rx="3" fill="#f5f3ff" stroke="' + c + '" stroke-width="2"/>' +
+              '<text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + c + '">Y / &Delta;</text>' +
+              '<line x1="0" y1="-22" x2="0" y2="-14" stroke="' + c + '" stroke-width="2"/>' +
+              '<line x1="0" y1="14" x2="0" y2="22" stroke="' + c + '" stroke-width="2"/>';
+          }
           if (type === 'text') {
             return '<rect x="-4" y="-4" width="8" height="8" fill="none" stroke="none"/>';
           }
@@ -5740,16 +6073,25 @@
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 141) + '" font-size="8.2" font-weight="700" fill="#475569">NOMOR GAMBAR:</text>';
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 157) + '" font-size="9.4" font-weight="800" fill="#0f172a">' + esc(String(d.docno || '').slice(0, 30)) + '</text>';
 
-            svg += '<line x1="' + rx + '" y1="' + (ty + 203) + '" x2="' + (rx + rw) + '" y2="' + (ty + 203) + '" stroke="#1B365D" stroke-width="1"/>';
+            var inspSig = (Store.state && Store.state.inspectorSig) || (Store.settings && Store.settings.inspectorSig) || '';
+            var witSig = (Store.state && Store.state.witnessSig) || (Store.settings && Store.settings.witnessSig) || '';
+            var todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            svg += '<line x1="' + rx + '" y1="' + (ty + 206) + '" x2="' + (rx + rw) + '" y2="' + (ty + 206) + '" stroke="#1B365D" stroke-width="1"/>';
             svg += '<line x1="' + (rx + rw / 2) + '" y1="' + (ty + 165) + '" x2="' + (rx + rw / 2) + '" y2="' + (ty + th) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 178) + '" font-size="8" font-weight="700" fill="#475569">DIGAMBAR OLEH:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 194) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.drawn || '').slice(0, 16)) + '</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 178) + '" font-size="8" font-weight="700" fill="#475569">DIPERIKSA:</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 194) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.checked || '').slice(0, 16)) + '</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 216) + '" font-size="8" font-weight="700" fill="#475569">REVISI / SKALA:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 232) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.rev || '').slice(0, 16)) + '</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 216) + '" font-size="8" font-weight="700" fill="#475569">SISTEM / KERTAS:</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 232) + '" font-size="9.2" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / ' + esc(this.getPaper(d).code) + '</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 176) + '" font-size="7.8" font-weight="700" fill="#475569">DIGAMBAR OLEH:</text>';
+            if (d.showSig && inspSig && inspSig.indexOf('data:image') === 0) {
+              svg += '<image href="' + inspSig + '" x="' + (rx + 62) + '" y="' + (ty + 168) + '" width="68" height="26" preserveAspectRatio="xMidYMid meet"/>';
+            }
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 201) + '" font-size="8.8" font-weight="800" fill="#0f172a">' + esc(String(d.drawn || '').slice(0, 17)) + '</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 176) + '" font-size="7.8" font-weight="700" fill="#475569">DIPERIKSA:</text>';
+            if (d.showSig && witSig && witSig.indexOf('data:image') === 0) {
+              svg += '<image href="' + witSig + '" x="' + (rx + rw / 2 + 62) + '" y="' + (ty + 168) + '" width="68" height="26" preserveAspectRatio="xMidYMid meet"/>';
+            }
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 201) + '" font-size="8.8" font-weight="800" fill="#0f172a">' + esc(String(d.checked || '').slice(0, 17)) + '</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 218) + '" font-size="7.8" font-weight="700" fill="#475569">REVISI / TGL:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 234) + '" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(String(d.rev || '').slice(0, 8)) + ' &bull; ' + todayStr + '</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 218) + '" font-size="7.8" font-weight="700" fill="#475569">SISTEM / KERTAS:</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 234) + '" font-size="8.8" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / ' + esc(this.getPaper(d).code) + '</text>';
           }
           return svg;
         },
@@ -6101,12 +6443,15 @@
             }
             svg += '</g>';
           });
-          // Live wire rubber-band preview
+          // Live wire rubber-band preview + Auto-Snap Port indicator
           if (!isExport && this.mTool === 'wire' && this.mWireStart && this.mMousePt) {
             var stW = this.mWireStart, enW = this.mMousePt;
             var style = ($('sldm-wire-style') && $('sldm-wire-style').value) || 'ortho';
             var pPts = style === 'straight' ? (stW.x + ',' + stW.y + ' ' + enW.x + ',' + enW.y) : (stW.x + ',' + stW.y + ' ' + enW.x + ',' + stW.y + ' ' + enW.x + ',' + enW.y);
             svg += '<polyline points="' + pPts + '" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" pointer-events="none"/>';
+          }
+          if (!isExport && this.mTool === 'wire' && this.mSnapPt) {
+            svg += '<circle cx="' + this.mSnapPt.x + '" cy="' + this.mSnapPt.y + '" r="6.5" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2" pointer-events="none"/>';
           }
           if (!isExport && !m.boxes.length && !m.nodes.length && !m.wires.length) {
             svg += '<text x="430" y="380" text-anchor="middle" font-size="13.5" font-weight="700" fill="#94a3b8">Kanvas Manual Kosong — Pilih Simbol / Garis / Kotak Blok di Kiri lalu Klik Kanvas</text>';
@@ -6250,22 +6595,206 @@
           this.saveState();
         },
 
-        svgPointFromEvent: function (e) {
+        findSnapPort: function (pt) {
+          if (!this.snapPort) return null;
+          var nodes = (this.ensureData().manual && this.ensureData().manual.nodes) || [];
+          var best = null, bestDist = 20;
+          for (var i = 0; i < nodes.length; i++) {
+            var nd = nodes[i];
+            var ports = (nd.type === 'busbar-h')
+              ? [{ x: nd.x - (nd.w || 280) / 2, y: nd.y }, { x: nd.x, y: nd.y }, { x: nd.x + (nd.w || 280) / 2, y: nd.y }]
+              : (nd.type === 'busbar-v')
+                ? [{ x: nd.x, y: nd.y - (nd.h || 240) / 2 }, { x: nd.x, y: nd.y }, { x: nd.x, y: nd.y + (nd.h || 240) / 2 }]
+                : [{ x: nd.x, y: nd.y - 22 }, { x: nd.x, y: nd.y + 22 }, { x: nd.x - 22, y: nd.y }, { x: nd.x + 22, y: nd.y }];
+            for (var p = 0; p < ports.length; p++) {
+              var dist = Math.hypot(pt.x - ports[p].x, pt.y - ports[p].y);
+              if (dist < bestDist) { bestDist = dist; best = { x: Math.round(ports[p].x), y: Math.round(ports[p].y) }; }
+            }
+          }
+          return best;
+        },
+
+        alignSelected: function (axis) {
+          var obj = this.getSelectedObject();
+          if (!obj || !this.mSelected || this.mSelected.kind !== 'node') { App.toast('Pilih simbol terlebih dahulu untuk diratakan.'); return; }
+          var nodes = (this.ensureData().manual && this.ensureData().manual.nodes) || [];
+          var nearest = null, bestD = 9999;
+          nodes.forEach(function (nd) {
+            if (nd.id === obj.id) return;
+            var dVal = axis === 'x' ? Math.abs(nd.x - obj.x) : Math.abs(nd.y - obj.y);
+            if (dVal < bestD && dVal > 0) { bestD = dVal; nearest = nd; }
+          });
+          if (!nearest) { App.toast('Tidak ada simbol pembanding lain.'); return; }
+          this.pushUndo();
+          if (axis === 'x') obj.x = nearest.x;
+          else obj.y = nearest.y;
+          this.renderSvg(); this.saveState();
+          App.toast('Simbol diratakan sejajar ' + (axis === 'x' ? 'vertikal (X)' : 'horizontal (Y)') + ' dengan ' + (nearest.label || 'simbol terdekat') + '.');
+        },
+
+        rotateSelected: function () {
+          var obj = this.getSelectedObject();
+          if (!obj || !this.mSelected || this.mSelected.kind !== 'node') { App.toast('Pilih simbol untuk diputar 90°.'); return; }
+          this.pushUndo();
+          obj.rot = ((Number(obj.rot) || 0) + 90) % 360;
+          this.renderPropsPanel(); this.renderSvg(); this.saveState();
+        },
+
+        fitZoom: function () {
+          var scroller = document.querySelector('#sld-modal .sld-canvas-scroll');
+          if (!scroller) return;
+          var cw = Math.max(300, scroller.clientWidth - 40);
+          var ch = Math.max(240, scroller.clientHeight - 40);
+          var z = Math.min(cw / 1122, ch / 793);
+          this.zoom = Math.max(0.45, Math.min(1.6, Math.round(z * 100) / 100));
+          if ($('sld-sheet-frame')) $('sld-sheet-frame').style.transform = 'scale(' + this.zoom + ')';
+        },
+
+        svgPointFromEvent: function (e, allowSnapPort) {
           var svgEl = $('sld-svg');
           if (!svgEl) return null;
           var rect = svgEl.getBoundingClientRect();
           var x = (e.clientX - rect.left) * (1122 / rect.width);
           var y = (e.clientY - rect.top) * (793 / rect.height);
-          return { x: Math.max(30, Math.min(826, this.snap(x))), y: Math.max(30, Math.min(760, this.snap(y))) };
+          var raw = { x: Math.max(30, Math.min(826, x)), y: Math.max(30, Math.min(760, y)) };
+          if (allowSnapPort) {
+            var sp = this.findSnapPort(raw);
+            if (sp) return { x: sp.x, y: sp.y, snapped: true };
+          }
+          return { x: Math.max(30, Math.min(826, this.snap(x))), y: Math.max(30, Math.min(760, this.snap(y))), snapped: false };
+        },
+
+        buildScheduleHtml: function (d, p) {
+          var a = this.computeAudit(d);
+          var isMono = d.colorMode === 'mono';
+          var hdrBg = isMono ? '#000000' : '#1B365D';
+          var subBg = isMono ? '#f5f5f5' : '#f1f5f9';
+          var rowsHtml = a.rows.map(function (r) {
+            var stCol = isMono ? '#000000' : (r.status === 'FAIL' ? '#dc2626' : (r.status === 'WARN' ? '#b45309' : '#15803d'));
+            var note = r.issues.length ? r.issues.join('; ') : 'Sesuai PUIL';
+            return '<tr style="background:' + (r.isSub ? '#fafafa' : '#ffffff') + ';">' +
+              '<td style="text-align:center;font-weight:800;">' + esc(r.code) + '</td>' +
+              '<td style="padding-left:' + (r.isSub ? '16px' : '6px') + ';font-weight:' + (r.isSub ? '500' : '700') + ';">' + (r.isSub ? '&lfloor; ' : '') + esc(r.name) + '</td>' +
+              '<td>' + esc(r.load) + '</td>' +
+              '<td style="text-align:center;font-weight:700;">' + esc(r.phase) + '</td>' +
+              '<td style="text-align:center;">' + esc(r.prot + ' ' + r.rating) + '</td>' +
+              '<td>' + esc(r.cable) + '</td>' +
+              '<td style="text-align:right;">' + r.len + ' m</td>' +
+              '<td style="text-align:right;">' + Math.round(r.va).toLocaleString('id-ID') + '</td>' +
+              '<td style="text-align:right;">' + r.amp.toFixed(1) + ' A</td>' +
+              '<td style="text-align:right;">' + (r.kha ? r.kha + ' A' : '-') + '</td>' +
+              '<td style="text-align:right;">' + (r.mm2 ? r.dv.toFixed(2) + '%' : '-') + '</td>' +
+              '<td style="text-align:center;font-weight:800;color:' + stCol + ';">' + r.status + '</td>' +
+              '<td style="font-size:8.5px;">' + esc(note) + '</td>' +
+            '</tr>';
+          }).join('');
+          var unbNote = d.phase === '3 Phase'
+            ? ('Fasa R: <strong>' + Math.round(a.vaR).toLocaleString('id-ID') + ' VA</strong> &nbsp;|&nbsp; Fasa S: <strong>' + Math.round(a.vaS).toLocaleString('id-ID') + ' VA</strong> &nbsp;|&nbsp; Fasa T: <strong>' + Math.round(a.vaT).toLocaleString('id-ID') + ' VA</strong> &nbsp;|&nbsp; Unbalance: <strong>' + a.unbalance.toFixed(1) + '%</strong>')
+            : ('Sistem 1 Phase 220V');
+          return '<div class="sld-page" style="box-sizing:border-box;padding:10mm;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;font-family:Segoe UI,Arial,sans-serif;color:#0f172a;background:#fff;page-break-before:always;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid ' + hdrBg + ';padding-bottom:6px;margin-bottom:8px;">' +
+              '<div><div style="font-size:14px;font-weight:800;color:' + hdrBg + ';">PANEL SCHEDULE &amp; AUDIT KELAYAKAN PUIL 2011/2020 (SNI 0225)</div>' +
+              '<div style="font-size:10px;color:#334155;">' + esc(d.company || '') + ' &bull; Proyek: ' + esc(d.project || '') + ' &bull; Panel: ' + esc(d.busbar || '') + '</div></div>' +
+              '<div style="text-align:right;font-size:9.5px;"><strong>No. Dok:</strong> ' + esc(d.docno || '') + '<br/><strong>Sistem:</strong> ' + esc(d.phase) + ' / ' + esc(d.power || '') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;background:' + subBg + ';border:1px solid #cbd5e1;border-radius:4px;padding:6px 10px;margin-bottom:8px;font-size:10px;">' +
+              '<div>Total Daya: <strong>' + Math.round(a.totVa).toLocaleString('id-ID') + ' VA</strong> &nbsp;|&nbsp; Est. Arus: <strong>' + a.estAmp.toFixed(1) + ' A</strong> &nbsp;|&nbsp; ' + unbNote + '</div>' +
+              '<div>Hasil Audit: <strong>' + a.ok + ' OK</strong>, <strong>' + a.warn + ' Peringatan</strong>, <strong>' + a.fail + ' Kritis</strong></div>' +
+            '</div>' +
+            '<table style="width:100%;border-collapse:collapse;font-size:9.5px;">' +
+              '<thead><tr style="background:' + hdrBg + ';color:#fff;">' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Grup</th>' +
+                '<th style="padding:5px 6px;border:1px solid #94a3b8;text-align:left;">Nama Jalur / Beban</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;text-align:left;">Jenis</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Fasa</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Proteksi</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;text-align:left;">Kabel</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Pjg</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">VA</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Arus</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">KHA Cu</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">&Delta;V%</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;">Status</th>' +
+                '<th style="padding:5px 4px;border:1px solid #94a3b8;text-align:left;">Catatan PUIL</th>' +
+              '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+            '<div style="margin-top:8px;font-size:8.5px;color:#475569;display:flex;justify-content:space-between;">' +
+              '<span>Parameter: Konduktor Tembaga (&gamma; = 56 m/&Omega;&middot;mm&sup2;), cos &phi; = 0.85, batas &Delta;V penerangan &le; 3% &amp; tenaga &le; 5% (PUIL 2011/2020).</span>' +
+              '<span>Digambar: ' + esc(d.drawn || '-') + ' &nbsp;|&nbsp; Diperiksa: ' + esc(d.checked || '-') + '</span>' +
+            '</div>' +
+          '</div>';
         },
 
         buildPrintHtml: function () {
           var d = this.ensureData();
           var p = this.getPaper(d);
           var svg = this.buildSvgMarkup(true);
+          var page2 = (d.includeSchedule && d.branches && d.branches.length) ? this.buildScheduleHtml(d, p) : '';
           return '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + esc(d.title || 'SLD') + ' (' + esc(p.code) + ')</title>' +
-            '<style>@page{size:' + p.cssSize + ';margin:0;}html,body{margin:0;padding:0;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;background:#fff;overflow:hidden;}svg{display:block;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;}</style>' +
-            '</head><body>' + svg + '</body></html>';
+            '<style>@page{size:' + p.cssSize + ';margin:0;}html,body{margin:0;padding:0;background:#fff;}td,th{border:1px solid #cbd5e1;padding:4px 5px;}.sld-page-svg{width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;overflow:hidden;}.sld-page-svg svg{display:block;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;}</style>' +
+            '</head><body><div class="sld-page-svg">' + svg + '</div>' + page2 + '</body></html>';
+        },
+
+        exportPng: function () {
+          var d = this.ensureData();
+          var p = this.getPaper(d);
+          var svgStr = this.buildSvgMarkup(true);
+          var blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement('canvas');
+            canvas.width = 3366; canvas.height = 2379;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            var a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = (d.docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '_' + p.code + '_HD.png';
+            a.click();
+            App.toast('Gambar SLD PNG HD (3366x2379 px) diunduh.');
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); App.toast('Gagal merender PNG HD.'); };
+          img.src = url;
+        },
+
+        saveProjectJson: function () {
+          var d = this.ensureData();
+          var payload = JSON.stringify({ format: 'megger-sld-v1', exportedAt: new Date().toISOString(), sldData: d }, null, 2);
+          var blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = (d.docno || 'Proyek-SLD').replace(/[\\/:*?"<>|]+/g, '_') + '.sld.json';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          App.toast('Proyek SLD (.sld.json) disimpan.');
+        },
+
+        openProjectJson: function (file) {
+          if (!file) return;
+          var self = this;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result || '{}'));
+              var loaded = parsed.sldData || parsed;
+              if (!loaded || (typeof loaded !== 'object') || (!Array.isArray(loaded.branches) && !loaded.manual)) {
+                App.toast('File tidak valid. Gunakan file .sld.json dari MeggerReport Pro.');
+                return;
+              }
+              self.data = loaded;
+              self.ensureData();
+              self.syncInputs();
+              self.setMode(self.data.mode || 'simple');
+              self.saveState();
+              if (typeof DocView !== 'undefined' && DocView.render) DocView.render();
+              App.toast('Proyek SLD berhasil dibuka: ' + file.name);
+            } catch (err) {
+              App.toast('Gagal membaca file SLD: ' + err.message);
+            }
+          };
+          reader.readAsText(file);
         },
 
         exportSvg: function () {
@@ -6345,6 +6874,10 @@
             App.toast('Kanvas manual dikosongkan.');
           });
           if ($('sldm-chk-grid')) $('sldm-chk-grid').addEventListener('change', function (e) { self.showGrid = e.target.checked; self.renderSvg(); });
+          if ($('sldm-chk-snap')) $('sldm-chk-snap').addEventListener('change', function (e) { self.snapPort = e.target.checked; self.mSnapPt = null; self.renderSvg(); });
+          if ($('btn-sldm-align-x')) $('btn-sldm-align-x').addEventListener('click', function () { self.alignSelected('x'); });
+          if ($('btn-sldm-align-y')) $('btn-sldm-align-y').addEventListener('click', function () { self.alignSelected('y'); });
+          if ($('btn-sldm-rot')) $('btn-sldm-rot').addEventListener('click', function () { self.rotateSelected(); });
           if ($('btn-sldm-del')) $('btn-sldm-del').addEventListener('click', function () { self.deleteSelected(); });
           if ($('btn-sldm-dup')) $('btn-sldm-dup').addEventListener('click', function () { self.duplicateSelected(); });
 
@@ -6368,18 +6901,35 @@
             $('sldm-props-body').addEventListener('change', onProp);
           }
 
-          // Interactive SVG Canvas Events (Mode Manual)
+          // Interactive SVG Canvas Events (Mode Manual + Pan + Ctrl-Wheel Zoom)
+          var scroller = document.querySelector('#sld-modal .sld-canvas-scroll');
+          if (scroller) {
+            scroller.addEventListener('wheel', function (e) {
+              if (!e.ctrlKey) return;
+              e.preventDefault();
+              var delta = e.deltaY < 0 ? 0.1 : -0.1;
+              self.zoom = Math.max(0.45, Math.min(2.0, Math.round((self.zoom + delta) * 100) / 100));
+              if ($('sld-sheet-frame')) $('sld-sheet-frame').style.transform = 'scale(' + self.zoom + ')';
+            }, { passive: false });
+          }
           var frame = $('sld-sheet-frame');
           if (frame) {
             frame.addEventListener('mousedown', function (e) {
               var d = self.ensureData();
+              if ((self.mTool === 'pan' && d.mode === 'manual') || e.button === 1) {
+                if (scroller) {
+                  e.preventDefault();
+                  self.mPanning = { sx: e.clientX, sy: e.clientY, sl: scroller.scrollLeft, st: scroller.scrollTop };
+                }
+                return;
+              }
               if (d.mode !== 'manual') return;
-              var pt = self.svgPointFromEvent(e);
+              var pt = self.svgPointFromEvent(e, self.mTool === 'wire');
               if (!pt) return;
               if (self.mTool === 'wire') {
                 if (!self.mWireStart) {
-                  self.mWireStart = pt;
-                  self.mMousePt = pt;
+                  self.mWireStart = { x: pt.x, y: pt.y };
+                  self.mMousePt = { x: pt.x, y: pt.y };
                   self.renderSvg();
                 } else {
                   self.pushUndo();
@@ -6391,7 +6941,7 @@
                     label: ($('sldm-wire-label') && $('sldm-wire-label').value) || '',
                     ticks: Number(($('sldm-wire-ticks') && $('sldm-wire-ticks').value) || 0)
                   });
-                  self.mWireStart = null; self.mMousePt = null;
+                  self.mWireStart = null; self.mMousePt = null; self.mSnapPt = null;
                   self.renderSvg(); self.saveState();
                 }
                 return;
@@ -6430,9 +6980,17 @@
                 self.mSelected = null; self.renderPropsPanel(); self.renderSvg();
               }
             });
+            window.addEventListener('mousemove', function (e) {
+              if (self.mPanning && scroller) {
+                scroller.scrollLeft = self.mPanning.sl - (e.clientX - self.mPanning.sx);
+                scroller.scrollTop = self.mPanning.st - (e.clientY - self.mPanning.sy);
+                return;
+              }
+            });
             frame.addEventListener('mousemove', function (e) {
-              if (self.ensureData().mode !== 'manual') return;
-              var pt = self.svgPointFromEvent(e);
+              if (self.mPanning || self.ensureData().mode !== 'manual') return;
+              var isWire = self.mTool === 'wire';
+              var pt = self.svgPointFromEvent(e, isWire);
               if (!pt) return;
               if (self.mDragging) {
                 var obj = self.getSelectedObject();
@@ -6441,12 +6999,20 @@
                   obj.y = self.snap(pt.y - self.mDragging.offY);
                   self.renderSvg();
                 }
-              } else if (self.mTool === 'wire' && self.mWireStart) {
-                self.mMousePt = pt;
-                self.renderSvg();
+              } else if (isWire) {
+                var nextSnap = pt.snapped ? { x: pt.x, y: pt.y } : null;
+                var snapChanged = JSON.stringify(nextSnap) !== JSON.stringify(self.mSnapPt);
+                self.mSnapPt = nextSnap;
+                if (self.mWireStart) {
+                  self.mMousePt = { x: pt.x, y: pt.y };
+                  self.renderSvg();
+                } else if (snapChanged) {
+                  self.renderSvg();
+                }
               }
             });
             window.addEventListener('mouseup', function () {
+              if (self.mPanning) self.mPanning = null;
               if (self.mDragging) { self.mDragging = null; self.saveState(); }
             });
           }
@@ -6479,12 +7045,20 @@
           var checks = [
             ['sld-chk-kwh', 'showKwh'], ['sld-chk-spd', 'showSpd'], ['sld-chk-meter', 'showMeter'],
             ['sld-chk-ground', 'showGround'], ['sld-chk-legend', 'showLegend'],
-            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock']
+            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock'],
+            ['sld-chk-sig', 'showSig'], ['sld-chk-schedule', 'includeSchedule'], ['sld-chk-attach-pdf', 'attachToPdf']
           ];
           checks.forEach(function (c) {
             var el = $(c[0]);
             if (!el) return;
-            el.addEventListener('change', function (e) { self.ensureData()[c[1]] = e.target.checked; self.renderSvg(); self.saveState(); });
+            el.addEventListener('change', function (e) {
+              self.ensureData()[c[1]] = e.target.checked;
+              self.renderSvg(); self.saveState();
+              if (c[1] === 'attachToPdf' && typeof DocView !== 'undefined' && DocView.render) {
+                DocView.render();
+                App.toast(e.target.checked ? 'SLD dilampirkan otomatis di PDF Laporan Megger.' : 'Lampiran SLD dilepas dari PDF Laporan Megger.');
+              }
+            });
           });
           if ($('btn-sld-add-branch')) $('btn-sld-add-branch').addEventListener('click', function () {
             var d = self.ensureData();
@@ -6492,9 +7066,9 @@
             d.branches.push({
               name: 'Jalur Baru ' + idx, prot: 'MCB', rating: '16A/1P',
               phase: d.phase === '3 Phase' ? ['R', 'S', 'T'][(idx - 1) % 3] : 'R',
-              cable: 'NYM 3x2.5 mm²', va: 1500, load: 'Stop Kontak', subs: []
+              cable: 'NYM 3x2.5 mm²', len: 15, va: 1500, load: 'Stop Kontak', subs: []
             });
-            self.renderBranchEditor(); self.renderSvg(); self.saveState();
+            self.renderBranchEditor(); self.renderPuilBanner(); self.renderSvg(); self.saveState();
           });
           if ($('sld-branches-list')) {
             var onBranchEdit = function (e, isChange) {
@@ -6502,7 +7076,7 @@
               if (!f || isNaN(i)) return;
               var d = self.ensureData();
               if (!d.branches[i]) return;
-              var val = f === 'va' ? Number(e.target.value) : e.target.value;
+              var val = (f === 'va' || f === 'len') ? Number(e.target.value) : e.target.value;
               if (e.target.dataset.sub === '1') {
                 var j = Number(e.target.dataset.j);
                 if (!Array.isArray(d.branches[i].subs) || !d.branches[i].subs[j]) return;
@@ -6510,8 +7084,8 @@
               } else {
                 d.branches[i][f] = val;
               }
-              if (isChange && f === 'phase') self.renderBranchEditor();
-              self.renderSvg(); self.saveState();
+              if (isChange && (f === 'phase' || f === 'prot' || f === 'load' || f === 'rating' || f === 'cable' || f === 'len' || f === 'va')) self.renderBranchEditor();
+              self.renderPuilBanner(); self.renderSvg(); self.saveState();
             };
             $('sld-branches-list').addEventListener('input', function (e) { onBranchEdit(e, false); });
             $('sld-branches-list').addEventListener('change', function (e) { onBranchEdit(e, true); });
@@ -6530,28 +7104,45 @@
                   name: 'Sub-Grup ' + (i + 1) + '.' + sIdx,
                   prot: 'MCB', rating: '10A/1P',
                   phase: d.phase === '3 Phase' ? ['R', 'S', 'T'][(sIdx - 1) % 3] : 'R',
-                  cable: 'NYM 3x1.5 mm²', va: 600,
+                  cable: 'NYM 3x1.5 mm²', len: 10, va: 600,
                   load: sIdx % 2 === 1 ? 'Saklar Tunggal' : 'Stop Kontak Arde'
                 });
               } else if (act === 'del-sub' && d.branches[i] && Array.isArray(d.branches[i].subs)) {
                 var j = Number(btn.dataset.j);
                 if (!isNaN(j)) d.branches[i].subs.splice(j, 1);
               }
-              self.renderBranchEditor(); self.renderSvg(); self.saveState();
+              self.renderBranchEditor(); self.renderPuilBanner(); self.renderSvg(); self.saveState();
             });
           }
-          if ($('btn-sld-blank')) $('btn-sld-blank').addEventListener('click', function () { self.ensureData().branches = []; self.syncInputs(); self.saveState(); App.toast('Kanvas SLD dikosongkan. Siap dibangun dari 0.'); });
+          if ($('sld-preset-select')) $('sld-preset-select').addEventListener('change', function (e) {
+            if (!e.target.value) return;
+            self.applyPreset(e.target.value);
+            e.target.value = '';
+          });
           if ($('btn-sld-import')) $('btn-sld-import').addEventListener('click', function () { self.importFromMegger(); });
-          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; var cm = cur.colorMode || 'color'; self.data = self.sample3P(); self.data.orientation = orient; self.data.paperSize = paper; self.data.colorMode = cm; self.syncInputs(); self.saveState(); });
-          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; var cm = cur.colorMode || 'color'; self.data = self.sample1P(); self.data.orientation = orient; self.data.paperSize = paper; self.data.colorMode = cm; self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-save-json')) $('btn-sld-save-json').addEventListener('click', function () { self.saveProjectJson(); });
+          if ($('btn-sld-open-json') && $('sld-file-open')) {
+            $('btn-sld-open-json').addEventListener('click', function () { $('sld-file-open').value = ''; $('sld-file-open').click(); });
+            $('sld-file-open').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) self.openProjectJson(e.target.files[0]); });
+          }
+          if ($('btn-sld-png')) $('btn-sld-png').addEventListener('click', function () { self.exportPng(); });
           if ($('btn-sld-svg')) $('btn-sld-svg').addEventListener('click', function () { self.exportSvg(); });
           if ($('btn-sld-print')) $('btn-sld-print').addEventListener('click', function () { self.runExport('print'); });
           if ($('btn-sld-pdf')) $('btn-sld-pdf').addEventListener('click', function () { self.runExport('pdf'); });
-          if ($('btn-sld-close')) $('btn-sld-close').addEventListener('click', function () { self.closeModal(); });
-          if ($('sld-modal')) $('sld-modal').addEventListener('click', function (e) { if (e.target === $('sld-modal')) self.closeModal(); });
+          if ($('btn-sld-close')) $('btn-sld-close').addEventListener('click', function () {
+            self.closeModal();
+            if (self.ensureData().attachToPdf && typeof DocView !== 'undefined' && DocView.render) DocView.render();
+          });
+          if ($('sld-modal')) $('sld-modal').addEventListener('click', function (e) {
+            if (e.target === $('sld-modal')) {
+              self.closeModal();
+              if (self.ensureData().attachToPdf && typeof DocView !== 'undefined' && DocView.render) DocView.render();
+            }
+          });
+          if ($('btn-sld-zoom-fit')) $('btn-sld-zoom-fit').addEventListener('click', function () { self.fitZoom(); });
           document.querySelectorAll('#sld-modal .sld-zoom-btn').forEach(function (b) {
             b.addEventListener('click', function () {
-              self.zoom = Number(b.dataset.z) || 0.85;
+              self.zoom = Number(b.dataset.z) || 0.95;
               if ($('sld-sheet-frame')) $('sld-sheet-frame').style.transform = 'scale(' + self.zoom + ')';
             });
           });
@@ -7223,7 +7814,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.19',
+        APP_VERSION: '1.3.20',
         _updating: false,
 
         checkForUpdate: async function (manual) {
