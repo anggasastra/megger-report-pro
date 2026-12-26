@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.10",
-    "fileName":  "patch-v1.3.10.html",
-    "sha256":  "4d504101ea5d90b61d31dc58d9c420dd38cbdd2d03a766403ddead6ef2cd2b25",
-    "notes":  "Tambah opsi checklist Data Grounding Test (Earth Resistance) di Form Utama \u0026 PDF A4",
-    "publishedAt":  "2026-12-27T01:05:17.4868818+08:00"
+    "version":  "1.3.11",
+    "fileName":  "patch-v1.3.11.html",
+    "sha256":  "9b8c5f92ab70d4be60f5beb0d8fa56562ecbb48f5e534a9e8f8ab6ad0a2383c7",
+    "notes":  "Pemisahan 1 form per pengujian (Tegangan/Fasa, Arus Beban, ELCB), pembersihan teks panduan di form cetak, dan penambahan Berkas Panduan Lengkap terpisah",
+    "publishedAt":  "2026-12-27T01:33:02.3290011+08:00"
 }

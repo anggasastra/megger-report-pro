@@ -2692,11 +2692,11 @@
 
   <!-- ==================== MODAL 6: PAKET FORM LAPANGAN (CETAK / PDF) ==================== -->
   <div id="fieldform-modal" class="modal-backdrop no-print" style="z-index:1120;">
-    <div class="modal-box" style="max-width:580px;width:95vw;">
+    <div class="modal-box" style="max-width:610px;width:95vw;max-height:92vh;overflow-y:auto;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <div>
           <div style="font-size:15px;font-weight:800;color:var(--navy);">Paket Form Lapangan (Pra-Pengujian)</div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Cetak atau simpan PDF berkas lapangan yang dibawa teknisi sebelum pengujian.</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">1 form untuk 1 jenis pengujian (tampilan cetak bersih) + berkas panduan terpisah.</div>
         </div>
         <button type="button" id="btn-ff-close" class="btn btn-outline btn-sm">Tutup</button>
       </div>
@@ -2712,7 +2712,7 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="ff-extra-rows">Jumlah Baris Tabel Pengukuran</label>
+              <label class="field-label" for="ff-extra-rows">Jumlah Baris Tabel Pengukuran Megger</label>
               <select id="ff-extra-rows" class="select-ctrl">
                 <option value="10">10 baris kosong</option>
                 <option value="12" selected>12 baris kosong (Rekomendasi)</option>
@@ -2723,18 +2723,43 @@
         </div>
 
         <div class="settings-group" style="padding:10px 12px;">
-          <label class="field-label" style="margin-bottom:6px;">Pilih Berkas yang Disertakan dalam Paket</label>
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:7px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <label class="field-label" style="margin:0;">Pilih Berkas yang Disertakan</label>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button type="button" id="btn-ff-preset-slo" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10.5px;">SLO Baru</button>
+              <button type="button" id="btn-ff-preset-slf" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10.5px;">SLF / K3 Lengkap</button>
+              <button type="button" id="btn-ff-preset-guide" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10.5px;">Hanya Panduan</button>
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
             <input type="checkbox" id="ff-inc-megger" checked style="margin-top:2px;" />
-            <span><strong>1. Form Catatan Lapangan Megger Test (2 Halaman)</strong><br/><span style="font-size:11px;color:#64748b;">Hal. 1: Identitas, Kalibrasi Alat, K3, Langkah Uji, Standar PUIL 2011, Pemulihan (MCB Utama dulu), TTD. Hal. 2: Tabel sub-kolom pair (otomatis memuat grouping dari Langkah 1).</span></span>
+            <span><strong>1. Form Uji Megger — Tahanan Isolasi (2 Hal.)</strong><br/><span style="font-size:11px;color:#64748b;">Hal. 1: Identitas, K3, Pemulihan, Kesimpulan &amp; TTD. Hal. 2: Tabel pengukuran pair kosong.</span></span>
           </label>
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:7px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
             <input type="checkbox" id="ff-inc-ground" checked style="margin-top:2px;" />
-            <span><strong>2. Form Uji Grounding (Earth Tester) &amp; Continuity (1 Halaman)</strong><br/><span style="font-size:11px;color:#64748b;">Tabel ukur tahanan pentanahan (&le; 2 &Omega; / &le; 5 &Omega;), kontinuitas PE, dan checklist pemeriksaan visual panel.</span></span>
+            <span><strong>2. Form Uji Grounding &amp; Continuity (1 Hal.)</strong><br/><span style="font-size:11px;color:#64748b;">Tabel ukur tahanan pentanahan (Earth Tester), kontinuitas PE, &amp; pemeriksaan visual panel.</span></span>
           </label>
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;">
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
+            <input type="checkbox" id="ff-inc-voltage" style="margin-top:2px;" />
+            <span><strong>3. Form Uji Tegangan &amp; Urutan Fasa (1 Hal.)</strong> <span style="font-size:10px;color:#0369a1;font-weight:700;">[Opsional / SLF &amp; K3]</span><br/><span style="font-size:11px;color:#64748b;">Pengukuran tegangan kerja (L-L, L-N, N-PE) serta urutan fasa 3-fasa / polaritas 1-fasa.</span></span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
+            <input type="checkbox" id="ff-inc-load" style="margin-top:2px;" />
+            <span><strong>4. Form Uji Arus Beban — Tang Ampere (1 Hal.)</strong> <span style="font-size:10px;color:#0369a1;font-weight:700;">[Opsional / SLF &amp; K3]</span><br/><span style="font-size:11px;color:#64748b;">Pengukuran arus beban fasa &amp; netral per panel/outgoing serta keseimbangan beban (unbalance).</span></span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
+            <input type="checkbox" id="ff-inc-elcb" style="margin-top:2px;" />
+            <span><strong>5. Form Uji Trip ELCB / RCCB / RCBO (1 Hal.)</strong> <span style="font-size:10px;color:#0369a1;font-weight:700;">[Opsional / SLF &amp; K3]</span><br/><span style="font-size:11px;color:#64748b;">Uji fungsi tombol Test (T) dan/atau waktu trip (ms) proteksi arus bocor per panel/jalur.</span></span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
             <input type="checkbox" id="ff-inc-checklist" checked style="margin-top:2px;" />
-            <span><strong>3. Checklist Kelengkapan Berkas &amp; Foto SLO / SLF (1 Halaman)</strong><br/><span style="font-size:11px;color:#64748b;">Daftar periksa dokumen wajib SLO (Permen ESDM 12/2021) &amp; SLF (PP 16/2021) serta 6 titik foto wajib lapangan.</span></span>
+            <span><strong>6. Checklist Kelengkapan Berkas &amp; Foto SLO / SLF (1 Hal.)</strong><br/><span style="font-size:11px;color:#64748b;">Daftar periksa dokumen wajib SLO &amp; SLF serta 8 titik dokumentasi foto lapangan.</span></span>
+          </label>
+          <div style="border-top:1px dashed #cbd5e1;margin:6px 0;"></div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;">
+            <input type="checkbox" id="ff-inc-guide" style="margin-top:2px;" />
+            <span><strong>7. Panduan Lengkap Pengisian &amp; Pengujian Form (2 Hal. Terpisah)</strong> <span style="font-size:10px;color:#047857;font-weight:700;">[Cetak 1&times; Simpan di Map]</span><br/><span style="font-size:11px;color:#64748b;">Tutorial lengkap Form Utama (Aplikasi) &amp; SOP/Standar PUIL semua Form 1&ndash;5, dipisah agar form cetak tetap bersih.</span></span>
           </label>
         </div>
 
@@ -4479,16 +4504,34 @@
           $('fieldform-modal').classList.add('open');
         },
 
+        applyPreset: function (preset) {
+          var setChk = function (id, val) { if ($(id)) $(id).checked = !!val; };
+          if (preset === 'slo') {
+            setChk('ff-inc-megger', true); setChk('ff-inc-ground', true);
+            setChk('ff-inc-voltage', false); setChk('ff-inc-load', false); setChk('ff-inc-elcb', false);
+            setChk('ff-inc-checklist', true); setChk('ff-inc-guide', false);
+          } else if (preset === 'slf') {
+            setChk('ff-inc-megger', true); setChk('ff-inc-ground', true);
+            setChk('ff-inc-voltage', true); setChk('ff-inc-load', true); setChk('ff-inc-elcb', true);
+            setChk('ff-inc-checklist', true); setChk('ff-inc-guide', false);
+          } else if (preset === 'guide') {
+            setChk('ff-inc-megger', false); setChk('ff-inc-ground', false);
+            setChk('ff-inc-voltage', false); setChk('ff-inc-load', false); setChk('ff-inc-elcb', false);
+            setChk('ff-inc-checklist', false); setChk('ff-inc-guide', true);
+          }
+          this.updateSummary();
+        },
+
         updateSummary: function () {
           var cfg = Store.settings || Store.loadSettings();
-          var phase = $('ff-phase') ? $('ff-phase').value : Store.state.phaseType;
-          var rowsCount = $('ff-extra-rows') ? $('ff-extra-rows').value : '12';
+          var opts = this.getOptions();
           var calTxt = (cfg.meterCalNo || cfg.meterCalExp) ? ((cfg.meterCalNo || '') + (cfg.meterCalExp ? ' s.d. ' + cfg.meterCalExp : '')) : 'Kosong (siap tulis tangan)';
+          var totalHal = (opts.incMegger ? 2 : 0) + (opts.incGround ? 1 : 0) + (opts.incVoltage ? 1 : 0) + (opts.incLoad ? 1 : 0) + (opts.incElcb ? 1 : 0) + (opts.incChecklist ? 1 : 0) + (opts.incGuide ? 2 : 0);
           var box = $('ff-summary-note');
           if (box) {
-            box.innerHTML = '<strong>Format Form Lapangan Kosong (Siap Tulis Tangan):</strong><br/>' +
-              '&bull; Sistem: <strong>' + esc(phase) + '</strong> &nbsp;|&nbsp; Tabel pengukuran: <strong>' + esc(rowsCount) + ' baris kosong</strong> (tanpa contoh)<br/>' +
-              '&bull; Alat Ukur Default: <strong>' + esc(cfg.meterBrand + ' ' + cfg.meterModel) + '</strong> (SN: ' + esc(cfg.meterSn || '-') + ', Kalibrasi: ' + esc(calTxt) + ')';
+            box.innerHTML = '<strong>Ringkasan Paket Cetak (' + totalHal + ' Halaman A4):</strong><br/>' +
+              '&bull; Sistem: <strong>' + esc(opts.phase) + '</strong> &nbsp;|&nbsp; Tabel Megger: <strong>' + esc(opts.extraRows) + ' baris kosong</strong><br/>' +
+              '&bull; Alat Megger Default: <strong>' + esc(cfg.meterBrand + ' ' + cfg.meterModel) + '</strong> (SN: ' + esc(cfg.meterSn || '-') + ', Kalibrasi: ' + esc(calTxt) + ')';
           }
         },
 
@@ -4537,18 +4580,15 @@
 
           var rawPages = [];
 
-          // === 1. FORM CATATAN LAPANGAN MEGGER TEST (2 HALAMAN — KOSONG SIAP TULIS TANGAN) ===
+          // === 1. FORM CATATAN LAPANGAN MEGGER TEST (2 HALAMAN — BERSIH TANPA TEKS PANDUAN) ===
           if (opts.incMegger) {
-            var step4Txt = is3P
-              ? '<strong>Ukur semua pair:</strong> Antar-fasa (R&ndash;S, S&ndash;T, T&ndash;R), Fasa&ndash;Netral (R&ndash;N, S&ndash;N, T&ndash;N), &amp; ke PE (R&ndash;PE, S&ndash;PE, T&ndash;PE, N&ndash;PE).'
-              : '<strong>Ukur semua pair:</strong> Fasa&ndash;Netral (L&ndash;N), Fasa&ndash;Tanah (L&ndash;PE), &amp; Netral&ndash;Tanah (N&ndash;PE).';
-            var restoreMotor = is3P ? ' (termasuk <strong>urutan fasa &amp; arah putaran motor 3-fasa</strong>)' : '';
+            var restoreMotor = is3P ? ' (termasuk urutan fasa &amp; arah putaran motor)' : '';
 
             rawPages.push({
               cls: 'ff-portrait',
-              foot: 'Form Catatan Lapangan Megger Test (' + phase + ')',
+              foot: 'Form Uji Megger — Tahanan Isolasi (' + phase + ')',
               body:
-                makeKop('FORM LAPANGAN MEGGER TEST', 'Insulation Resistance Test &bull; ' + (is3P ? '3 Phase (380/220 V)' : '1 Phase (220 V)'), 'LEMBAR 1: SOP &amp; IDENTITAS') +
+                makeKop('FORM UJI MEGGER (TAHANAN ISOLASI)', 'Insulation Resistance Test &bull; ' + (is3P ? '3 Phase (380/220 V)' : '1 Phase (220 V)'), 'FORM 1 — LEMBAR 1: IDENTITAS &amp; K3') +
                 makeSec('A', 'IDENTITAS LOKASI, PANEL &amp; ALAT UKUR') +
                 '<table class="ff-tbl">' +
                   '<tr><td class="lbl" style="width:17%;">Proyek / Lokasi</td><td style="width:37%;">&nbsp;</td><td class="lbl" style="width:16%;">Tanggal / Jam</td><td style="width:30%;">....................... &nbsp;|&nbsp; ....... s.d. .......</td></tr>' +
@@ -4561,73 +4601,51 @@
                   '<tr><td class="lbl" style="width:17%;">Jenis Bangunan</td><td colspan="3"><span class="ff-chk">&#9744;</span> Rumah Tinggal &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Kantor / Ruko &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Hotel / Villa &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Gudang / Industri &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Lainnya: .......................</td></tr>' +
                   '<tr><td class="lbl">Tegangan Nominal</td><td style="width:33%;"><strong>' + (is3P ? '380/220 V (3 Phase)' : '220 V (1 Phase)') + '</strong></td><td class="lbl" style="width:16%;">MCB Utama</td><td style="width:34%;">.......................................... A</td></tr>' +
                   '<tr><td class="lbl">Daya Terpasang</td><td>............................................ VA</td><td class="lbl">Daya Terpakai</td><td>.......................................... VA</td></tr>' +
-                  '<tr><td class="lbl">Kondisi Panel</td><td><span class="ff-chk">&#9744;</span> Baik &nbsp;<span class="ff-chk">&#9744;</span> Berdebu &nbsp;<span class="ff-chk">&#9744;</span> Lembap &nbsp;<span class="ff-chk">&#9744;</span> Hangus</td><td class="lbl">Kabel &amp; Terminasi</td><td><span class="ff-chk">&#9744;</span> Baik &nbsp;<span class="ff-chk">&#9744;</span> Longgar &nbsp;<span class="ff-chk">&#9744;</span> Terkelupas &nbsp;<span class="ff-chk">&#9744;</span> Panas</td></tr>' +
-                  '<tr><td class="lbl">Pentanahan (PE)</td><td colspan="3"><span class="ff-chk">&#9744;</span> Ada &amp; Terukur: ............. &Omega; &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Ada (belum diukur) &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Tidak ada' + (is3P ? ' &nbsp;|&nbsp; Beban 3-Fasa: <span class="ff-chk">&#9744;</span> Tdk ada &nbsp;<span class="ff-chk">&#9744;</span> Dilepas sblm tes' : '') + '</td></tr>' +
+                  '<tr><td class="lbl">Tegangan Uji DC</td><td><span class="ff-chk">&#9744;</span> 250 V &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> 500 V &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> 1000 V</td><td class="lbl">Kabel &amp; Terminasi</td><td><span class="ff-chk">&#9744;</span> Baik &nbsp;<span class="ff-chk">&#9744;</span> Longgar &nbsp;<span class="ff-chk">&#9744;</span> Terkelupas &nbsp;<span class="ff-chk">&#9744;</span> Panas</td></tr>' +
+                  '<tr><td class="lbl">Kondisi Panel</td><td><span class="ff-chk">&#9744;</span> Baik &nbsp;<span class="ff-chk">&#9744;</span> Berdebu &nbsp;<span class="ff-chk">&#9744;</span> Lembap &nbsp;<span class="ff-chk">&#9744;</span> Hangus</td><td class="lbl">Pentanahan (PE)</td><td><span class="ff-chk">&#9744;</span> Ada: ......... &Omega; &nbsp;<span class="ff-chk">&#9744;</span> Ada (blm ukur) &nbsp;<span class="ff-chk">&#9744;</span> Tdk ada</td></tr>' +
                 '</table>' +
-                makeSec('C', 'CHECKLIST KESELAMATAN KERJA (K3) — WAJIB SEBELUM PENGUJIAN') +
+                makeSec('C', 'VERIFIKASI KESELAMATAN KERJA (K3) PRA-PENGUJIAN') +
                 '<div class="ff-card-warn">' +
                   '<div class="ff-k3-grid">' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>1. APD Lengkap:</strong> Sepatu safety isolasi, sarung tangan isolasi, kacamata safety, helm/rompi proyek.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>2. Area Kerja Aman:</strong> Area kering, pencahayaan cukup, bebas genangan air, pasang batas/rambu area uji.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>3. Isolasi Sumber &amp; LOTO:</strong> Matikan MCB cabang lalu MCB utama (OFF); pasang gembok/tag LOTO di panel.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>4. Verifikasi 0 Volt:</strong> Buktikan 0 V pada seluruh terminal (' + (is3P ? 'R/S/T/N/PE' : 'L/N/PE') + ') dengan <em>voltage tester</em>.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>5. Cabut Semua Beban:</strong> Cabut perangkat dari stop kontak (lampu, AC, pompa); matikan saklar saja tidak cukup.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>6. Lepas Elektronik &amp; SPD:</strong> Lepas driver LED, UPS, inverter, PLC, dimmer, sensor, &amp; modul SPD/arrester.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>7. Cek Alat &amp; Kalibrasi:</strong> Cek baterai Megger, kondisi kabel probe (tidak lecet), &amp; masa berlaku kalibrasi.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>8. Aba-Aba &amp; Segel PLN:</strong> Beri peringatan lisan sebelum tekan TEST; dilarang membuka segel kWh meter PLN.</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>1. APD Lengkap</strong> (sepatu, sarung tangan isolasi, kacamata, helm/rompi)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>2. Area Kerja Aman</strong> (kering, terang, bebas genangan, terpasang rambu)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>3. Isolasi Sumber &amp; LOTO</strong> (MCB cabang &amp; utama OFF, pasang gembok/tag)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>4. Verifikasi 0 Volt</strong> di seluruh terminal (' + (is3P ? 'R/S/T/N/PE' : 'L/N/PE') + ')</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>5. Semua Beban Dicabut</strong> dari stop kontak (lampu, AC, pompa, dll.)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>6. Elektronik &amp; SPD Dilepas</strong> (driver LED, UPS, inverter, PLC, arrester)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>7. Kondisi Alat &amp; Probe OK</strong> (baterai, kabel probe, kalibrasi berlaku)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>8. Aba-Aba &amp; Segel PLN Utuh</strong> (peringatan lisan sebelum TEST)</div>' +
                   '</div>' +
-                  '<div class="ff-k3-foot"><span><strong>Konfirmasi K3 Petugas:</strong> <span class="ff-chk">&#9744;</span> Seluruh poin K3 telah diverifikasi &amp; dipenuhi</span><span>Paraf Petugas: ........................ &nbsp;|&nbsp; Jam: ............</span></div>' +
+                  '<div class="ff-k3-foot"><span><strong>Konfirmasi K3:</strong> <span class="ff-chk">&#9744;</span> Seluruh poin K3 dipenuhi</span><span>Paraf Petugas: ........................ &nbsp;|&nbsp; Jam: ............</span></div>' +
                 '</div>' +
-                '<div class="ff-grid2">' +
-                  '<div>' +
-                    makeSec('D', 'PROSEDUR PENGUJIAN RINGKAS') +
-                    '<ol class="ff-ol">' +
-                      '<li>Catat identitas panel, grouping, &amp; rating MCB sebelum pemadaman.</li>' +
-                      '<li>Matikan sumber, cabut beban, &amp; verifikasi <strong>0 V</strong> di seluruh terminal.</li>' +
-                      '<li>' + step4Txt + '</li>' +
-                      '<li>Pilih tegangan (<span class="ff-chk">&#9744;</span> 250 V <span class="ff-chk">&#9744;</span> 500 V <span class="ff-chk">&#9744;</span> 1000 V DC), tahan <strong>60 dtk</strong>, catat nilai stabil.</li>' +
-                      '<li>Lakukan <strong>discharge &ge; 5 detik</strong> tiap selesai titik ukur sebelum lepas probe.</li>' +
-                    '</ol>' +
-                  '</div>' +
-                  '<div>' +
-                    makeSec('E', 'STANDAR PUIL 2011 / IEC 60364-6') +
-                    '<table class="ff-tbl ff-std-tbl">' +
-                      '<tr><th style="width:34%;">Tegangan Uji</th><th style="width:31%;">Min. PUIL 2011</th><th style="width:35%;">Peruntukan</th></tr>' +
-                      '<tr><td><strong>250 V DC</strong></td><td class="ff-pass">&ge; 0,50 M&Omega;</td><td>SELV / Kontrol</td></tr>' +
-                      '<tr><td><strong>500 V DC</strong></td><td class="ff-pass">&ge; 1,0 M&Omega;</td><td>Sirkit &le; 500 V</td></tr>' +
-                      '<tr><td><strong>1000 V DC</strong></td><td class="ff-pass">&ge; 1,0 M&Omega;</td><td>Feeder / &gt; 500 V</td></tr>' +
-                    '</table>' +
-                    '<div class="ff-note-danger">Nilai ukur &lt; minimum <strong>wajib dicatat apa adanya</strong> (tidak boleh dinaikkan) &amp; menjadi temuan perbaikan sebelum operasi.</div>' +
-                  '</div>' +
-                '</div>' +
-                makeSec('F', 'ALUR PEMULIHAN INSTALASI (URUTAN AMAN BERTAHAP)') +
+                makeSec('D', 'VERIFIKASI PEMULIHAN INSTALASI PASCA-PENGUJIAN') +
                 '<div class="ff-card-info">' +
                   '<div class="ff-k3-grid">' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>1. Pastikan Discharge &amp; Lepas Probe:</strong> Seluruh sirkit telah di-discharge (&ge; 5 dtk) dan probe Megger dilepas.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>2. Cek Kerapian Panel:</strong> Pastikan tidak ada obeng/jumper tertinggal di panel; pasang kembali cover pelindung busbar.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>3. Pasang Kembali Beban &amp; SPD:</strong> Sambungkan kembali SPD/arrester, driver LED, UPS, inverter, &amp; stop kontak semula.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>4. Lepas LOTO &amp; ON Bertahap:</strong> Lepas tag LOTO, <strong>ON-kan MCB Utama dulu</strong>, lalu MCB grouping satu per satu.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>5. Verifikasi Tegangan &amp; Fungsi:</strong> Cek tegangan normal (' + (is3P ? '380/220 V' : '220 V') + ') &amp; uji fungsi beban' + restoreMotor + '.</div>' +
-                    '<div><span class="ff-chk">&#9744;</span> <strong>6. Kunci Panel &amp; Serah Terima:</strong> Pastikan pintu panel tertutup rapat/terkunci &amp; serahkan instalasi normal ke PJ Lokasi.</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>1. Discharge &ge; 5 dtk</strong> selesai &amp; semua probe Megger dilepas</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>2. Kerapian Panel</strong> dicek &amp; cover pelindung busbar terpasang</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>3. Beban &amp; SPD</strong> disambungkan kembali ke kondisi semula</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>4. LOTO Dilepas &amp; ON Bertahap</strong> (MCB Utama dulu, lalu cabang)</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>5. Tegangan &amp; Beban Normal</strong> (' + (is3P ? '380/220 V' : '220 V') + ')' + restoreMotor + '</div>' +
+                    '<div><span class="ff-chk">&#9744;</span> <strong>6. Panel Terkunci</strong> &amp; serah terima instalasi ke PJ Lokasi</div>' +
                   '</div>' +
-                  '<div style="display:flex;justify-content:space-between;margin-top:3px;padding-top:3px;border-top:1px dashed #7dd3fc;"><span>Status Pemulihan: <span class="ff-chk">&#9744;</span> Normal &nbsp;<span class="ff-chk">&#9744;</span> Ada Jalur Tetap OFF (Tidak Lulus)</span><span>Jam Pemulihan: ............. &nbsp;|&nbsp; Paraf PJ: ........................</span></div>' +
+                  '<div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px;border-top:1px dashed #7dd3fc;"><span>Status Pemulihan: <span class="ff-chk">&#9744;</span> Normal &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Ada Jalur Tetap OFF</span><span>Jam: ............. &nbsp;|&nbsp; Paraf PJ: ........................</span></div>' +
                 '</div>' +
-                makeSec('G', 'KESIMPULAN LAPANGAN, TEMUAN &amp; TANDA TANGAN') +
-                '<div class="ff-box" style="margin-bottom:5px;">' +
-                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-pass">LULUS</span> Seluruh titik ukur memenuhi nilai minimum PUIL 2011; instalasi laik dioperasikan.</div>' +
-                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-warn">LULUS BERSYARAT</span> Nilai isolasi &ge; minimum, hanya ada temuan fisik/administratif minor (label, debu, perapian).</div>' +
-                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-fail">TIDAK LULUS</span> Ada titik ukur &lt; minimum PUIL 2011 / kondisi berbahaya; jalur terkait <strong>dilarang dioperasikan</strong> sebelum diperbaiki.</div>' +
-                  '<div class="ff-write-line"><strong>Catatan Temuan:</strong></div>' +
-                  '<div class="ff-write-line"><strong>Rekomendasi / Tindak Lanjut:</strong></div>' +
+                makeSec('E', 'KESIMPULAN LAPANGAN, TEMUAN &amp; TANDA TANGAN') +
+                '<div class="ff-box" style="margin-bottom:8px;">' +
+                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-pass">LULUS</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-warn">LULUS BERSYARAT</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-fail">TIDAK LULUS</span></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"><strong>Catatan Temuan:</strong></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"><strong>Rekomendasi / Tindak Lanjut:</strong></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"></div>' +
                 '</div>' +
                 '<table class="ff-sig-tbl"><tr>' +
-                  '<td><div class="ff-sig-role">Petugas Penguji</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
-                  '<td><div class="ff-sig-role">Penanggung Jawab Lokasi</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
-                  '<td><div class="ff-sig-role">Saksi / Pengawas (Bila Ada)</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Petugas Penguji</div><div class="ff-sig-space" style="height:48px;"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Penanggung Jawab Lokasi</div><div class="ff-sig-space" style="height:48px;"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Saksi / Pengawas (Bila Ada)</div><div class="ff-sig-space" style="height:48px;"></div><div class="ff-sig-name">( ................................ )</div></td>' +
                 '</tr></table>'
             });
 
-            // Halaman 2: Tabel Pengukuran Sub-Kolom Pair (100% KOSONG, TANPA CONTOH)
+            // Halaman 2: Tabel Pengukuran Sub-Kolom Pair (100% KOSONG & BERSIH)
             var rowsHtml = '';
             for (var r = 0; r < totalRows; r++) {
               var rowCls = (r % 2 === 1) ? ' class="ff-alt"' : '';
@@ -4649,9 +4667,9 @@
 
             rawPages.push({
               cls: is3P ? 'ff-landscape' : 'ff-portrait',
-              foot: 'Tabel Pengukuran Megger Test (' + phase + ')',
+              foot: 'Form Uji Megger — Tabel Pengukuran (' + phase + ')',
               body: is3P
-                ? makeKop('TABEL PENGUKURAN MEGGER — 3 PHASE', 'Proyek: .................................................. &bull; Panel: ........................ &bull; Tgl: ........................', 'LEMBAR 2: DATA UKUR 10 PAIR') +
+                ? makeKop('TABEL PENGUKURAN MEGGER — 3 PHASE', 'Proyek: .................................................. &bull; Panel: ........................ &bull; Tgl: ........................', 'FORM 1 — LEMBAR 2: DATA UKUR 10 PAIR') +
                   '<table class="ff-tbl ff-data-tbl ff-data-3p">' +
                     '<thead>' +
                       '<tr>' +
@@ -4673,9 +4691,8 @@
                       '</tr>' +
                     '</thead>' +
                     '<tbody>' + rowsHtml + '</tbody>' +
-                  '</table>' +
-                  '<div class="ff-footnote"><strong>Petunjuk Pengisian:</strong> Catat nilai stabil detik ke-60. Tulis satuan (<strong>k&Omega; / M&Omega; / G&Omega; / OL</strong>) pada kolom Satuan. Jalur dengan nilai &lt; minimum PUIL 2011 wajib ditandai <strong>TIDAK LULUS</strong>.</div>'
-                : makeKop('TABEL PENGUKURAN MEGGER — 1 PHASE', 'Proyek: .......................................... &bull; Panel: .................... &bull; Tgl: ....................', 'LEMBAR 2: DATA UKUR 3 PAIR') +
+                  '</table>'
+                : makeKop('TABEL PENGUKURAN MEGGER — 1 PHASE', 'Proyek: .......................................... &bull; Panel: .................... &bull; Tgl: ....................', 'FORM 1 — LEMBAR 2: DATA UKUR 3 PAIR') +
                   '<table class="ff-tbl ff-data-tbl ff-data-1p">' +
                     '<thead>' +
                       '<tr>' +
@@ -4693,8 +4710,7 @@
                       '</tr>' +
                     '</thead>' +
                     '<tbody>' + rowsHtml + '</tbody>' +
-                  '</table>' +
-                  '<div class="ff-footnote"><strong>Petunjuk Pengisian:</strong> Catat nilai stabil detik ke-60. Tulis satuan (<strong>k&Omega; / M&Omega; / G&Omega; / OL</strong>) pada kolom Satuan. Nilai &lt; 1,0 M&Omega; (@ 500 V DC) wajib ditandai <strong>TIDAK LULUS</strong>.</div>'
+                  '</table>'
             });
           }
 
@@ -4745,13 +4761,144 @@
             });
           }
 
-          // === 3. CHECKLIST KELENGKAPAN BERKAS & FOTO SLO / SLF ===
+          // === 3. FORM UJI TEGANGAN & URUTAN FASA (1 HALAMAN — BERSIH) ===
+          if (opts.incVoltage) {
+            var vRows = '';
+            for (var vi = 1; vi <= 8; vi++) {
+              if (is3P) {
+                vRows += '<tr' + (vi % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + vi + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> L &nbsp;<span class="ff-chk">&#9744;</span> T</td></tr>';
+              } else {
+                vRows += '<tr' + (vi % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + vi + '</td><td></td><td></td><td></td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Lulus &nbsp;<span class="ff-chk">&#9744;</span> Tdk</td><td></td></tr>';
+              }
+            }
+            var seqRows = '';
+            for (var si = 1; si <= 5; si++) {
+              if (is3P) {
+                seqRows += '<tr' + (si % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + si + '</td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> R-S-T (CW) &nbsp;<span class="ff-chk">&#9744;</span> Terbalik</td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Normal &nbsp;<span class="ff-chk">&#9744;</span> Perbaikan</td><td></td></tr>';
+              } else {
+                seqRows += '<tr' + (si % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + si + '</td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Benar &nbsp;<span class="ff-chk">&#9744;</span> Terbalik</td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Ada &nbsp;<span class="ff-chk">&#9744;</span> Tdk</td><td></td></tr>';
+              }
+            }
+            rawPages.push({
+              cls: 'ff-portrait',
+              foot: 'Form Uji Tegangan & Urutan Fasa (' + phase + ')',
+              body:
+                makeKop('FORM UJI TEGANGAN &amp; URUTAN FASA', 'Pengukuran Tegangan Kerja AC &amp; ' + (is3P ? 'Urutan Fasa (Phase Sequence)' : 'Polaritas Stop Kontak') + ' &bull; ' + phase, 'FORM 3: TEGANGAN &amp; FASA') +
+                '<table class="ff-tbl" style="margin-bottom:6px;">' +
+                  '<tr><td class="lbl" style="width:17%;">Proyek / Lokasi</td><td style="width:37%;">&nbsp;</td><td class="lbl" style="width:16%;">Tanggal / Jam</td><td style="width:30%;">....................... &nbsp;|&nbsp; ....... s.d. .......</td></tr>' +
+                  '<tr><td class="lbl">Alat Multimeter</td><td>Merek/Tipe: ...................... SN: ................</td><td class="lbl">Kalibrasi s.d.</td><td>No: ................. s.d. .................</td></tr>' +
+                  (is3P ? '<tr><td class="lbl">Phase Sequence</td><td>Merek/Tipe: ...................... SN: ................</td><td class="lbl">Sumber Listrik</td><td><span class="ff-chk">&#9744;</span> PLN &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Genset &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Trafo</td></tr>' : '<tr><td class="lbl">Sumber Listrik</td><td colspan="3"><span class="ff-chk">&#9744;</span> PLN &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Genset &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Inverter/UPS &nbsp;|&nbsp; Frekuensi Nominal: 50 Hz</td></tr>') +
+                '</table>' +
+                makeSec('A', 'HASIL PENGUKURAN TEGANGAN KERJA (VOLT AC)') +
+                (is3P
+                  ? '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:6px;"><thead>' +
+                      '<tr><th rowspan="2" style="width:4.5%;">No</th><th rowspan="2" style="width:23.5%;">Panel / Titik Ukur</th><th colspan="3" class="th-grp-blue">Antar Fasa (V)</th><th colspan="3" class="th-grp-slate">Fasa &ndash; Netral (V)</th><th rowspan="2" style="width:8%;">N&ndash;PE (V)</th><th rowspan="2" style="width:11%;">Status</th></tr>' +
+                      '<tr><th class="th-sub-blue" style="width:8.5%;">R&ndash;S</th><th class="th-sub-blue" style="width:8.5%;">S&ndash;T</th><th class="th-sub-blue" style="width:8.5%;">T&ndash;R</th><th class="th-sub-slate" style="width:9%;">R&ndash;N</th><th class="th-sub-slate" style="width:9%;">S&ndash;N</th><th class="th-sub-slate" style="width:9.5%;">T&ndash;N</th></tr>' +
+                    '</thead><tbody>' + vRows + '</tbody></table>'
+                  : '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:6px;"><thead>' +
+                      '<tr><th style="width:5%;">No</th><th style="width:25%;">Panel / Titik Ukur</th><th style="width:10%;">L&ndash;N (V)</th><th style="width:10%;">L&ndash;PE (V)</th><th style="width:10%;">N&ndash;PE (V)</th><th style="width:9%;">Frek. (Hz)</th><th style="width:16%;">Status</th><th style="width:15%;">Keterangan</th></tr>' +
+                    '</thead><tbody>' + vRows + '</tbody></table>') +
+                makeSec('B', is3P ? 'PEMERIKSAAN URUTAN FASA (PHASE SEQUENCE)' : 'VERIFIKASI POLARITAS STOP KONTAK') +
+                (is3P
+                  ? '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:6px;"><thead><tr><th style="width:5%;">No</th><th style="width:24%;">Panel / Incoming / Motor</th><th style="width:25%;">Urutan Fasa Terukur</th><th style="width:11%;">Frek. (Hz)</th><th style="width:21%;">Status</th><th style="width:14%;">Keterangan</th></tr></thead><tbody>' + seqRows + '</tbody></table>'
+                  : '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:6px;"><thead><tr><th style="width:5%;">No</th><th style="width:30%;">Lokasi / Stop Kontak</th><th style="width:22%;">Polaritas L&ndash;N</th><th style="width:18%;">Koneksi PE</th><th style="width:25%;">Keterangan</th></tr></thead><tbody>' + seqRows + '</tbody></table>') +
+                makeSec('C', 'KESIMPULAN &amp; TANDA TANGAN') +
+                '<div class="ff-box" style="margin-bottom:6px;">' +
+                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-pass">LULUS</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-warn">LULUS BERSYARAT</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-fail">TIDAK LULUS</span></div>' +
+                  '<div class="ff-write-line" style="min-height:20px;"><strong>Catatan Temuan / Tindak Lanjut:</strong></div>' +
+                  '<div class="ff-write-line" style="min-height:20px;"></div>' +
+                '</div>' +
+                '<table class="ff-sig-tbl"><tr>' +
+                  '<td><div class="ff-sig-role">Petugas Penguji</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Penanggung Jawab Lokasi</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Saksi / Pengawas</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                '</tr></table>'
+            });
+          }
+
+          // === 4. FORM UJI ARUS BEBAN — TANG AMPERE (1 HALAMAN — BERSIH) ===
+          if (opts.incLoad) {
+            var lRows = '';
+            for (var li = 1; li <= 12; li++) {
+              if (is3P) {
+                lRows += '<tr' + (li % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + li + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> OK &nbsp;<span class="ff-chk">&#9744;</span> Tdk</td></tr>';
+              } else {
+                lRows += '<tr' + (li % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + li + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> OK &nbsp;<span class="ff-chk">&#9744;</span> Tdk</td></tr>';
+              }
+            }
+            rawPages.push({
+              cls: 'ff-portrait',
+              foot: 'Form Uji Arus Beban — Tang Ampere (' + phase + ')',
+              body:
+                makeKop('FORM UJI ARUS BEBAN (TANG AMPERE)', 'Pengukuran Arus Beban Aktual &amp; Keseimbangan Fasa (Clamp Meter) &bull; ' + phase, 'FORM 4: ARUS BEBAN') +
+                '<table class="ff-tbl" style="margin-bottom:6px;">' +
+                  '<tr><td class="lbl" style="width:17%;">Proyek / Lokasi</td><td style="width:37%;">&nbsp;</td><td class="lbl" style="width:16%;">Tanggal / Jam</td><td style="width:30%;">....................... &nbsp;|&nbsp; ....... s.d. .......</td></tr>' +
+                  '<tr><td class="lbl">Alat Tang Ampere</td><td>Merek/Tipe: ...................... SN: ................</td><td class="lbl">Kalibrasi s.d.</td><td>No: ................. s.d. .................</td></tr>' +
+                  '<tr><td class="lbl">Kondisi Beban</td><td colspan="3"><span class="ff-chk">&#9744;</span> Beban Normal &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Beban Puncak &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Beban Parsial (&plusmn; ........ %) &nbsp;|&nbsp; Daya Kontrak PLN: .................. VA</td></tr>' +
+                '</table>' +
+                makeSec('A', 'HASIL PENGUKURAN ARUS BEBAN PANEL &amp; OUTGOING (AMPERE)') +
+                (is3P
+                  ? '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:8px;"><thead>' +
+                      '<tr><th style="width:4.5%;">No</th><th style="width:26.5%;">Panel / Jalur Outgoing</th><th style="width:8%;">MCB (A)</th><th style="width:9%;">I-R (A)</th><th style="width:9%;">I-S (A)</th><th style="width:9%;">I-T (A)</th><th style="width:9%;">I-N (A)</th><th style="width:10%;">Unbal. (%)</th><th style="width:15%;">Status</th></tr>' +
+                    '</thead><tbody>' + lRows + '</tbody></table>'
+                  : '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:8px;"><thead>' +
+                      '<tr><th style="width:5%;">No</th><th style="width:29%;">Panel / Jalur Outgoing</th><th style="width:9%;">MCB (A)</th><th style="width:10%;">I-L (A)</th><th style="width:10%;">I-N (A)</th><th style="width:12%;">Daya (VA)</th><th style="width:10%;">Beban (%)</th><th style="width:15%;">Status</th></tr>' +
+                    '</thead><tbody>' + lRows + '</tbody></table>') +
+                makeSec('B', 'KESIMPULAN &amp; TANDA TANGAN') +
+                '<div class="ff-box" style="margin-bottom:8px;">' +
+                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-pass">SEIMBANG / NORMAL</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-warn">PERLU PENYEIMBANGAN</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-fail">OVERLOAD / BAHAYA</span></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"><strong>Catatan Temuan / Tindak Lanjut:</strong></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"></div>' +
+                '</div>' +
+                '<table class="ff-sig-tbl"><tr>' +
+                  '<td><div class="ff-sig-role">Petugas Penguji</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Penanggung Jawab Lokasi</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Saksi / Pengawas</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                '</tr></table>'
+            });
+          }
+
+          // === 5. FORM UJI TRIP ELCB / RCCB / RCBO (1 HALAMAN — BERSIH) ===
+          if (opts.incElcb) {
+            var eRows = '';
+            for (var ei = 1; ei <= 11; ei++) {
+              eRows += '<tr' + (ei % 2 === 0 ? ' class="ff-alt"' : '') + '><td style="text-align:center;font-weight:700;color:#475569;">' + ei + '</td><td></td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Trip &nbsp;<span class="ff-chk">&#9744;</span> Tdk</td><td></td><td></td><td style="text-align:center;"><span class="ff-chk">&#9744;</span> Lulus &nbsp;<span class="ff-chk">&#9744;</span> Gagal</td></tr>';
+            }
+            rawPages.push({
+              cls: 'ff-portrait',
+              foot: 'Form Uji Trip ELCB / RCCB / RCBO',
+              body:
+                makeKop('FORM UJI TRIP ELCB / RCCB / RCBO', 'Pengujian Fungsi Proteksi Arus Bocor (GPAS) &bull; PUIL 2011 / PUIL 2020', 'FORM 5: UJI ELCB / RCCB') +
+                '<table class="ff-tbl" style="margin-bottom:6px;">' +
+                  '<tr><td class="lbl" style="width:17%;">Proyek / Lokasi</td><td style="width:37%;">&nbsp;</td><td class="lbl" style="width:16%;">Tanggal / Jam</td><td style="width:30%;">....................... &nbsp;|&nbsp; ....... s.d. .......</td></tr>' +
+                  '<tr><td class="lbl">Metode Uji</td><td><span class="ff-chk">&#9744;</span> Tombol Test (T) &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> ELCB Tester</td><td class="lbl">Kalibrasi s.d.</td><td>No: ................. s.d. .................</td></tr>' +
+                  '<tr><td class="lbl">Alat ELCB Tester</td><td>Merek/Tipe: ...................... SN: ................</td><td class="lbl">Koordinasi Beban</td><td><span class="ff-chk">&#9744;</span> PJ Lokasi sudah diberitahu sebelum uji</td></tr>' +
+                '</table>' +
+                makeSec('A', 'HASIL PENGUJIAN TRIP ELCB / RCCB / RCBO PER PANEL / JALUR') +
+                '<table class="ff-tbl ff-data-tbl ff-data-1p" style="margin-bottom:8px;"><thead>' +
+                  '<tr><th style="width:4.5%;">No</th><th style="width:24.5%;">Panel / Jalur / Area</th><th style="width:10%;">Tipe<br/>(ELCB/RCBO)</th><th style="width:11%;">Rating<br/>(In / I&Delta;n)</th><th style="width:14%;">Uji Tombol T</th><th style="width:10%;">Trip 1&times;I&Delta;n<br/>(ms)</th><th style="width:10%;">Trip 5&times;I&Delta;n<br/>(ms)</th><th style="width:16%;">Status</th></tr>' +
+                '</thead><tbody>' + eRows + '</tbody></table>' +
+                makeSec('B', 'KESIMPULAN &amp; TANDA TANGAN') +
+                '<div class="ff-box" style="margin-bottom:8px;">' +
+                  '<div class="ff-res-row"><span class="ff-chk">&#9744;</span> <span class="ff-tag-pass">LULUS</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-fail">TIDAK LULUS (UNIT RUSAK / WAJIB GANTI)</span> &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> <span class="ff-tag-warn">TIDAK TERPASANG ELCB</span></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"><strong>Catatan Temuan / Tindak Lanjut:</strong></div>' +
+                  '<div class="ff-write-line" style="min-height:22px;"></div>' +
+                '</div>' +
+                '<table class="ff-sig-tbl"><tr>' +
+                  '<td><div class="ff-sig-role">Petugas Penguji</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Penanggung Jawab Lokasi</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                  '<td><div class="ff-sig-role">Saksi / Pengawas</div><div class="ff-sig-space"></div><div class="ff-sig-name">( ................................ )</div></td>' +
+                '</tr></table>'
+            });
+          }
+
+          // === 6. CHECKLIST KELENGKAPAN BERKAS & FOTO SLO / SLF ===
           if (opts.incChecklist) {
             rawPages.push({
               cls: 'ff-portrait',
               foot: 'Checklist Kelengkapan Berkas & Foto SLO / SLF',
               body:
-                makeKop('CHECKLIST BERKAS &amp; FOTO SLO / SLF', 'Daftar Periksa Dokumen Lapangan &amp; Administrasi Pengujian Instalasi Listrik', 'CHECKLIST KELENGKAPAN') +
+                makeKop('CHECKLIST BERKAS &amp; FOTO SLO / SLF', 'Daftar Periksa Dokumen Lapangan &amp; Administrasi Pengujian Instalasi Listrik', 'FORM 6: CHECKLIST BERKAS') +
                 '<table class="ff-tbl" style="margin-bottom:6px;">' +
                   '<tr><td class="lbl" style="width:17%;">Proyek / Lokasi</td><td style="width:45%;">&nbsp;</td><td class="lbl" style="width:15%;">Kebutuhan</td><td style="width:23%;"><span class="ff-chk">&#9744;</span> SLO &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> SLF &nbsp;&nbsp;<span class="ff-chk">&#9744;</span> Internal</td></tr>' +
                 '</table>' +
@@ -4786,6 +4933,94 @@
                   '<div><span class="ff-chk">&#9744;</span> Foto kotak kontak, saklar &amp; fitting lampu</div>' +
                 '</div>' +
                 '<div class="ff-box" style="min-height:66px;"><strong>Catatan Kekurangan Berkas / Follow-Up Klien:</strong><div class="ff-write-line" style="margin-top:16px;"></div><div class="ff-write-line" style="margin-top:16px;"></div></div>'
+            });
+          }
+
+          // === 7. PANDUAN LENGKAP PENGISIAN & PENGUJIAN FORM (2 HALAMAN TERPISAH) ===
+          if (opts.incGuide) {
+            rawPages.push({
+              cls: 'ff-portrait',
+              foot: 'Panduan Lengkap Pengisian & Pengujian Form (Hal. 1/2)',
+              body:
+                makeKop('PANDUAN PENGISIAN &amp; PENGUJIAN FORM', 'Referensi SOP Lapangan &amp; Aplikasi MeggerReport Pro &bull; Cetak 1&times; untuk Map Teknisi', 'PANDUAN LENGKAP — HAL. 1/2') +
+                makeSec('1', 'PANDUAN FORM UTAMA (APLIKASI MEGGERREPORT PRO)') +
+                '<div class="ff-box" style="margin-bottom:6px;">' +
+                  '<ol class="ff-ol" style="border:none;padding:0 0 0 16px;">' +
+                    '<li><strong>Pengaturan Awal (Menu Pengaturan):</strong> Isi Kop Perusahaan, Logo, Merek/Tipe/SN Megger, dan Nomor &amp; Masa Berlaku Kalibrasi sekali saja (tersimpan otomatis).</li>' +
+                    '<li><strong>Tab 1 (Identitas &amp; Berita Acara):</strong> Isi Nomor Surat (atau klik <em>+ Nomor Baru</em>), lokasi, daya/MCB, sistem 1 Phase / 3 Phase, kondisi visual, serta nama &amp; tanda tangan Penguji/Saksi.</li>' +
+                    '<li><strong>Tab 2 (Uji Megger &amp; Opsional Grounding):</strong> Input nilai hasil ukur lapangan per jalur sesuai satuan (<code>k&Omega;/M&Omega;/G&Omega;/OL</code>). Centang <strong>Sertakan Data Grounding Test</strong> hanya jika pengujian pembumian dilakukan.</li>' +
+                    '<li><strong>Tab 3 (Lampiran Foto) &amp; Export PDF A4:</strong> Unggah dokumentasi foto lapangan beserta keterangan, cek pratinjau A4 di kanan, lalu klik <strong>Export PDF A4</strong>. Simpan file proyek (<code>.json</code>) ke Arsip bila sewaktu-waktu perlu revisi.</li>' +
+                  '</ol>' +
+                '</div>' +
+                makeSec('2', 'PANDUAN FORM 1 — UJI MEGGER (TAHANAN ISOLASI — LISTRIK OFF)') +
+                '<div class="ff-grid2" style="margin-bottom:6px;">' +
+                  '<div>' +
+                    '<ol class="ff-ol">' +
+                      '<li>Catat identitas panel, grouping, &amp; rating MCB sebelum pemadaman.</li>' +
+                      '<li>Matikan MCB cabang &rarr; MCB utama, pasang LOTO, cabut beban &amp; elektronik/SPD, lalu buktikan <strong>0 V</strong> di semua terminal.</li>' +
+                      '<li>Ukur semua pair: <strong>3 Phase (10 pair)</strong> R-S, S-T, T-R, R-N, S-N, T-N, R-PE, S-PE, T-PE, N-PE; <strong>1 Phase (3 pair)</strong> L-N, L-PE, N-PE.</li>' +
+                      '<li>Pilih tegangan DC sesuai tabel, tahan tombol TEST <strong>60 detik</strong>, catat nilai stabil beserta satuannya (<code>k&Omega; / M&Omega; / G&Omega; / OL</code>).</li>' +
+                      '<li>Lakukan <strong>discharge &ge; 5 detik</strong> tiap selesai titik ukur sebelum melepas probe.</li>' +
+                    '</ol>' +
+                  '</div>' +
+                  '<div>' +
+                    '<table class="ff-tbl ff-std-tbl">' +
+                      '<tr><th style="width:33%;">Tegangan Uji</th><th style="width:32%;">Min. PUIL 2011</th><th style="width:35%;">Peruntukan</th></tr>' +
+                      '<tr><td><strong>250 V DC</strong></td><td class="ff-pass">&ge; 0,50 M&Omega;</td><td>SELV / Kontrol</td></tr>' +
+                      '<tr><td><strong>500 V DC</strong></td><td class="ff-pass">&ge; 1,0 M&Omega;</td><td>Sirkit &le; 500 V</td></tr>' +
+                      '<tr><td><strong>1000 V DC</strong></td><td class="ff-pass">&ge; 1,0 M&Omega;</td><td>Feeder / &gt; 500 V</td></tr>' +
+                    '</table>' +
+                    '<div class="ff-note-danger">Nilai ukur &lt; minimum PUIL 2011 <strong>wajib dicatat apa adanya</strong> (dilarang dinaikkan) &amp; jalur terkait tidak boleh dioperasikan sebelum diperbaiki.</div>' +
+                  '</div>' +
+                '</div>' +
+                makeSec('3', 'PANDUAN FORM 2 — UJI GROUNDING (EARTH TESTER), CONTINUITY &amp; PENANGKAL PETIR') +
+                '<div class="ff-box">' +
+                  '<ul style="margin:0;padding-left:16px;font-size:7.6pt;line-height:1.4;">' +
+                    '<li><strong>Metode 3-Pole (Fall of Potential):</strong> Gunakan Earth Tester (bukan Megger). Lepas sementara klem bak kontrol (uji arde murni), tancapkan pasak bantu <strong>P (Potensial)</strong> &amp; <strong>C (Arus)</strong> segaris berjarak 5&ndash;10 m, lalu ukur nilai tahanan (&Omega;).</li>' +
+                    '<li><strong>Metode Clamp-On:</strong> Digunakan bila tidak ada tanah terbuka dan instalasi memiliki sistem multi-grounding (loop tertutup).</li>' +
+                    '<li><strong>Standar Nilai Tahanan Pembumian:</strong> Wajib <strong>&le; 5 &Omega;</strong> sesuai PUIL 2011 (target ideal untuk panel elektronik/server <strong>&le; 2 &Omega;</strong>).</li>' +
+                    '<li><strong>Grounding Penangkal Petir:</strong> Diukur pada bak kontrol penyalur petir memakai <strong>Earth Tester</strong> dengan standar <strong>&le; 5 &Omega;</strong> (wajib untuk SLF &amp; K3 Disnaker) + cek fisik down conductor &amp; klem sambungan.</li>' +
+                    '<li><strong>Uji Kontinuitas PE:</strong> Ukur hambatan dari busbar PE panel ke pin grounding stop kontak &amp; bodi logam panel memakai Ohmmeter/Continuity (&lt; 1 &Omega; / bunyi buzzer = Nyambung).</li>' +
+                  '</ul>' +
+                '</div>'
+            });
+
+            rawPages.push({
+              cls: 'ff-portrait',
+              foot: 'Panduan Lengkap Pengisian & Pengujian Form (Hal. 2/2)',
+              body:
+                makeKop('PANDUAN PENGISIAN &amp; PENGUJIAN FORM', 'Lanjutan: Pengujian Kondisi Bertegangan (Panel ON) &mdash; Tegangan, Beban &amp; ELCB', 'PANDUAN LENGKAP — HAL. 2/2') +
+                makeSec('4', 'PANDUAN FORM 3 — UJI TEGANGAN &amp; URUTAN FASA (LISTRIK ON)') +
+                '<div class="ff-box" style="margin-bottom:6px;">' +
+                  '<ul style="margin:0;padding-left:16px;font-size:7.6pt;line-height:1.4;">' +
+                    '<li><strong>Keselamatan (Panel ON):</strong> Wajib kenakan APD isolasi lengkap (sepatu safety, sarung tangan isolasi, kacamata) dan gunakan probe berpelindung ujung (CAT III/IV).</li>' +
+                    '<li><strong>Pengukuran Tegangan (Multimeter AC / V~):</strong> Ukur antar-fasa <strong>R-S, S-T, T-R</strong> (nominal 380 V; toleransi PLN +5% / &minus;10%, ideal 361&ndash;399 V), fasa-netral <strong>R-N, S-N, T-N</strong> (nominal 220 V, ideal 209&ndash;231 V), dan <strong>N-PE</strong> (ideal <strong>&lt; 2 V</strong>; bila &gt; 5 V indikasi grounding kurang baik atau netral melayang).</li>' +
+                    '<li><strong>Urutan Fasa (Phase Sequence Meter — 3 Phase):</strong> Tempelkan probe R (merah), S (kuning), T (hitam) ke incoming panel/motor. Pastikan arah putaran <strong>R-S-T (CW / searah jarum jam)</strong> agar motor/pompa 3 fasa tidak berputar terbalik.</li>' +
+                    '<li><strong>Polaritas 1 Phase:</strong> Pastikan fasa (L) berada pada sisi semestinya, netral (N) tidak tertukar dengan fasa, dan pin PE terhubung ke pembumian.</li>' +
+                  '</ul>' +
+                '</div>' +
+                makeSec('5', 'PANDUAN FORM 4 — UJI ARUS BEBAN / TANG AMPERE (LISTRIK ON)') +
+                '<div class="ff-box" style="margin-bottom:6px;">' +
+                  '<ul style="margin:0;padding-left:16px;font-size:7.6pt;line-height:1.4;">' +
+                    '<li><strong>Aturan Wajib Tang Ampere:</strong> Rahang clamp hanya boleh menjepit <strong>1 (satu) kabel konduktor</strong> saja per pengukuran. Menjepit 2 atau lebih kabel (misal L+N bersamaan) membuat medan magnet saling meniadakan sehingga layar terbaca ~0 A.</li>' +
+                    '<li><strong>Pengukuran &amp; Batas Aman:</strong> Nyalakan beban normal/puncak, ukur arus <strong>I-R, I-S, I-T, dan I-N</strong> di incoming panel &amp; tiap outgoing. Pastikan arus aktual <strong>&le; 80% rating MCB/MCCB</strong> (aman dari panas berlebih / overload).</li>' +
+                    '<li><strong>Keseimbangan Beban (Unbalance 3 Phase):</strong> Hitung selisih deviasi terbesar dari arus rata-rata: <code>Unbalance (%) = (|I_maks &minus; I_rata| / I_rata) &times; 100%</code>. Target ideal <strong>&le; 10%</strong> (maks. 15%). Jika timpang, pindahkan sebagian grup beban ke fasa yang lebih ringan.</li>' +
+                  '</ul>' +
+                '</div>' +
+                makeSec('6', 'PANDUAN FORM 5 — UJI TRIP ELCB / RCCB / RCBO (LISTRIK ON)') +
+                '<div class="ff-box" style="margin-bottom:6px;">' +
+                  '<ul style="margin:0;padding-left:16px;font-size:7.6pt;line-height:1.4;">' +
+                    '<li><strong>Koordinasi Sebelum Uji:</strong> Wajib beritahu PJ Lokasi/penghuni sebelum pengujian karena jalur terkait akan padam sesaat (amankan komputer, server, atau peralatan sensitif).</li>' +
+                    '<li><strong>Cara 1 &mdash; Uji Tombol Test (T) (Standar Rumah/Ruko):</strong> Pastikan ELCB posisi ON &amp; bertegangan, tekan tombol <strong>T</strong> di bodi ELCB. Tuas wajib langsung turun (trip) seketika. Naikkan kembali ke ON. Jika ditekan tidak trip, unit rusak/macet dan <strong>wajib diganti</strong>.</li>' +
+                    '<li><strong>Cara 2 &mdash; Uji ELCB Tester (Audit SLF / K3 Disnaker):</strong> Hubungkan tester ke stop kontak pada jalur yang dilindungi ELCB (atau probe L-N-PE di sisi beban), atur rating <code>I&Delta;n</code> sesuai bodi (misal 30 mA / 300 mA), lalu jalankan tes <strong>1&times;I&Delta;n</strong> (standar lulus <strong>&le; 300 ms</strong>) dan <strong>5&times;I&Delta;n</strong> (standar lulus <strong>&le; 40 ms</strong> untuk proteksi sentuh langsung 30 mA).</li>' +
+                  '</ul>' +
+                '</div>' +
+                makeSec('7', 'MATRIKS KEBUTUHAN FORM BERDASARKAN JENIS PROYEK') +
+                '<table class="ff-tbl">' +
+                  '<tr><th style="width:27%;">Jenis Proyek / Inspeksi</th><th style="width:38%;">Form Wajib Dibawa</th><th style="width:35%;">Form Opsional / Menyesuaikan</th></tr>' +
+                  '<tr><td><strong>SLO Instalasi Baru</strong><br/><span style="color:#64748b;">(Listrik PLN belum masuk)</span></td><td>Form 1 (Megger), Form 2 (Grounding &amp; Continuity), Form 6 (Checklist SLO)</td><td>Form 3, 4, 5 belum bisa diuji (listrik masih OFF)</td></tr>' +
+                  '<tr class="ff-alt"><td><strong>SLF / Riksa Uji K3 Disnaker</strong><br/><span style="color:#64748b;">(Gedung sudah beroperasi)</span></td><td>Form 1 (Megger), Form 2 (Grounding + Petir), Form 3 (Tegangan/Fasa), Form 4 (Beban), Form 5 (ELCB bila ada), Form 6 (Checklist)</td><td>Form 7 (Panduan) cukup cetak 1&times; &amp; simpan permanen di map teknisi</td></tr>' +
+                '</table>'
             });
           }
 
@@ -4865,17 +5100,21 @@
         getOptions: function () {
           return {
             phase: $('ff-phase') ? $('ff-phase').value : Store.state.phaseType,
-            extraRows: $('ff-extra-rows') ? $('ff-extra-rows').value : '10',
+            extraRows: $('ff-extra-rows') ? $('ff-extra-rows').value : '12',
             incMegger: $('ff-inc-megger') ? $('ff-inc-megger').checked : true,
             incGround: $('ff-inc-ground') ? $('ff-inc-ground').checked : true,
+            incVoltage: $('ff-inc-voltage') ? $('ff-inc-voltage').checked : false,
+            incLoad: $('ff-inc-load') ? $('ff-inc-load').checked : false,
+            incElcb: $('ff-inc-elcb') ? $('ff-inc-elcb').checked : false,
             incChecklist: $('ff-inc-checklist') ? $('ff-inc-checklist').checked : true,
+            incGuide: $('ff-inc-guide') ? $('ff-inc-guide').checked : false,
             neutralKop: $('ff-neutral-kop') ? $('ff-neutral-kop').checked : false
           };
         },
 
         runExport: async function (mode) {
           var opts = this.getOptions();
-          if (!opts.incMegger && !opts.incGround && !opts.incChecklist) {
+          if (!opts.incMegger && !opts.incGround && !opts.incVoltage && !opts.incLoad && !opts.incElcb && !opts.incChecklist && !opts.incGuide) {
             App.toast('Pilih minimal satu berkas form lapangan terlebih dahulu.');
             return;
           }
@@ -4921,7 +5160,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.10',
+        APP_VERSION: '1.3.11',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -6228,7 +6467,12 @@
           // Field Forms Modal Events (Pra-Pengujian)
           if ($('btn-open-fieldform')) $('btn-open-fieldform').addEventListener('click', function () { FieldForms.openModal(); });
           if ($('btn-ff-close')) $('btn-ff-close').addEventListener('click', function () { $('fieldform-modal').classList.remove('open'); });
-          if ($('ff-phase')) $('ff-phase').addEventListener('change', function () { FieldForms.updateSummary(); });
+          ['ff-phase', 'ff-extra-rows', 'ff-inc-megger', 'ff-inc-ground', 'ff-inc-voltage', 'ff-inc-load', 'ff-inc-elcb', 'ff-inc-checklist', 'ff-inc-guide'].forEach(function (fid) {
+            if ($(fid)) $(fid).addEventListener('change', function () { FieldForms.updateSummary(); });
+          });
+          if ($('btn-ff-preset-slo')) $('btn-ff-preset-slo').addEventListener('click', function () { FieldForms.applyPreset('slo'); });
+          if ($('btn-ff-preset-slf')) $('btn-ff-preset-slf').addEventListener('click', function () { FieldForms.applyPreset('slf'); });
+          if ($('btn-ff-preset-guide')) $('btn-ff-preset-guide').addEventListener('click', function () { FieldForms.applyPreset('guide'); });
           if ($('btn-ff-print')) $('btn-ff-print').addEventListener('click', function () { FieldForms.runExport('print'); });
           if ($('btn-ff-pdf')) $('btn-ff-pdf').addEventListener('click', function () { FieldForms.runExport('pdf'); });
           if ($('fieldform-modal')) $('fieldform-modal').addEventListener('click', function (e) { if (e.target === $('fieldform-modal')) $('fieldform-modal').classList.remove('open'); });
