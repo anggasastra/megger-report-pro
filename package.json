@@ -1,0 +1,61 @@
+{
+  "name": "megger-report-pro",
+  "productName": "MeggerReport Pro",
+  "version": "1.3.5",
+  "description": "Aplikasi Laporan Hasil Test Megger & Berita Acara",
+  "main": "main.js",
+  "author": "MeggerReport Pro",
+  "otaRepo": {
+    "owner": "anggasastra",
+    "repo": "megger-report-pro",
+    "branch": "main",
+    "path": "ota/latest.json"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "release:patch": "powershell -ExecutionPolicy Bypass -File ./publish-ota.ps1 -Mode Patch",
+    "release:full": "powershell -ExecutionPolicy Bypass -File ./publish-ota.ps1 -Mode Full"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.trihastatunggalindo.meggerreport",
+    "productName": "MeggerReport Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "shortcutName": "MeggerReport Pro"
+    }
+  }
+}
