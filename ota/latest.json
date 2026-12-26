@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.17",
-    "fileName":  "patch-v1.3.17.html",
-    "sha256":  "9a8ad0cf8bb1deaae3fd1de0b5921f0de0489fbc362a7dbdf8a2c3d1fd28bc2c",
-    "notes":  "SLD Mode Simple mendukung sub-cabang distribusi (cabang pada cabang), simbol standar IEC 60617 lengkap (saklar tunggal/ganda/triple/tukar, stop kontak arde/ganda, pompa, heater), dan pilihan warna Hitam Polos (CAD) vs Berwarna",
-    "publishedAt":  "2026-12-27T03:14:09.6736731+08:00"
+    "version":  "1.3.18",
+    "fileName":  "patch-v1.3.18.html",
+    "sha256":  "690c7b29c6ed20a023bf102a02fd8ba212d866f5048f58ab71fc30badadc66ec",
+    "notes":  "Perbesar ukuran teks dan simbol pada Legenda, Rekap Beban, dan Etiket SLD agar jauh lebih jelas dibaca",
+    "publishedAt":  "2026-12-27T03:18:58.6862653+08:00"
 }

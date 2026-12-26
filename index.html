@@ -5657,50 +5657,50 @@
           var rx = 836, rw = 264, svg = '';
           var self = this;
           if (d.showLegend) {
-            svg += '<rect x="' + rx + '" y="22" width="' + rw + '" height="346" fill="#fbfdff" stroke="#1B365D" stroke-width="1.3"/>';
-            svg += '<rect x="' + rx + '" y="22" width="' + rw + '" height="22" fill="#1B365D"/>';
-            svg += '<text x="' + (rx + 9) + '" y="36.5" font-size="8.8" font-weight="800" fill="#ffffff">LEGENDA &amp; SIMBOL KELISTRIKAN</text>';
+            svg += '<rect x="' + rx + '" y="22" width="' + rw + '" height="364" fill="#fbfdff" stroke="#1B365D" stroke-width="1.4"/>';
+            svg += '<rect x="' + rx + '" y="22" width="' + rw + '" height="24" fill="#1B365D"/>';
+            svg += '<text x="' + (rx + 9) + '" y="38" font-size="10.4" font-weight="800" fill="#ffffff">LEGENDA &amp; SIMBOL KELISTRIKAN</text>';
             var legItems = [
               ['mcb', 'MCB', 'Pemutus Cabang'],
               ['mccb', 'MCCB/ACB', 'Pemutus Utama'],
-              ['elcb', 'ELCB/RCBO', 'Proteksi Bocor'],
+              ['elcb', 'ELCB/RCBO', 'Bocor Arus'],
               ['contactor', 'Kontaktor', 'Saklar Magnet'],
               ['spd', 'SPD 40kA', 'Surge Arrester'],
-              ['kwh', 'kWh Meter', 'Pengukur Energi'],
+              ['kwh', 'kWh Meter', 'Meter Energi'],
               ['ground', 'Grounding', 'Pembumian PE'],
-              ['subpanel', 'Sub-Panel', 'Panel Distribusi'],
-              ['lamp', 'Lampu', 'Penerangan IEC'],
-              ['sw-single', 'Saklar 1/2/3', 'S1/S2/S3/Tukar'],
+              ['subpanel', 'Sub-Panel', 'Panel Bagi'],
+              ['lamp', 'Lampu', 'Penerangan'],
+              ['sw-single', 'Saklar 1/2/3', 'S1/S2/S3/S6'],
               ['socket', 'Stop Kontak', 'Kotak Kontak'],
-              ['socket-pe', 'Stop Kontak PE', 'Berarde / Ganda'],
-              ['ac', 'Unit AC', 'Pendingin HVAC'],
-              ['motor', 'Motor / Pompa', 'Beban Induktif']
+              ['socket-pe', 'Kontak PE', 'Arde / Ganda'],
+              ['ac', 'Unit AC', 'Pendingin AC'],
+              ['motor', 'Motor/Pompa', 'Beban Induktif']
             ];
             legItems.forEach(function (it, idx) {
               var colIdx = idx % 2;
               var rowIdx = Math.floor(idx / 2);
-              var lx = rx + 6 + colIdx * 129;
-              var ly = 58 + rowIdx * 40;
-              svg += '<g transform="translate(' + (lx + 18) + ',' + ly + ') scale(0.55)">' + self.drawSymbolCore(it[0], '#1B365D') + '</g>';
-              svg += '<text x="' + (lx + 38) + '" y="' + (ly - 2) + '" font-size="7.9" font-weight="800" fill="#1B365D">' + it[1] + '</text>';
-              svg += '<text x="' + (lx + 38) + '" y="' + (ly + 8) + '" font-size="7.1" fill="#475569">' + it[2] + '</text>';
+              var lx = rx + 5 + colIdx * 130;
+              var ly = 64 + rowIdx * 40.5;
+              svg += '<g transform="translate(' + (lx + 15) + ',' + ly + ') scale(0.62)">' + self.drawSymbolCore(it[0], '#1B365D') + '</g>';
+              svg += '<text x="' + (lx + 33) + '" y="' + (ly - 2) + '" font-size="10.2" font-weight="800" fill="#1B365D">' + it[1] + '</text>';
+              svg += '<text x="' + (lx + 33) + '" y="' + (ly + 10) + '" font-size="8.7" font-weight="600" fill="#334155">' + it[2] + '</text>';
             });
-            svg += '<line x1="' + (rx + 8) + '" y1="332" x2="' + (rx + rw - 8) + '" y2="332" stroke="#cbd5e1" stroke-width="0.9"/>';
-            svg += '<text x="' + (rx + 10) + '" y="345" font-size="7.4" font-weight="800" fill="#1B365D">FASA:</text>';
-            svg += '<circle cx="' + (rx + 46) + '" cy="342" r="3.5" fill="#dc2626"/><text x="' + (rx + 53) + '" y="345" font-size="7.3" font-weight="700" fill="#334155">R</text>';
-            svg += '<circle cx="' + (rx + 70) + '" cy="342" r="3.5" fill="#d97706"/><text x="' + (rx + 77) + '" y="345" font-size="7.3" font-weight="700" fill="#334155">S</text>';
-            svg += '<circle cx="' + (rx + 94) + '" cy="342" r="3.5" fill="#0f172a"/><text x="' + (rx + 101) + '" y="345" font-size="7.3" font-weight="700" fill="#334155">T</text>';
-            svg += '<circle cx="' + (rx + 118) + '" cy="342" r="3.5" fill="#2563eb"/><text x="' + (rx + 125) + '" y="345" font-size="7.3" font-weight="700" fill="#334155">N</text>';
-            svg += '<circle cx="' + (rx + 142) + '" cy="342" r="3.5" fill="#15803d"/><text x="' + (rx + 149) + '" y="345" font-size="7.3" font-weight="700" fill="#334155">PE</text>';
-            svg += '<text x="' + (rx + 170) + '" y="345" font-size="7.2" font-weight="700" fill="#334155">/// = Inti Kabel</text>';
-            svg += '<text x="' + (rx + 10) + '" y="360" font-size="7" font-style="italic" fill="#64748b">Standar: IEC 60617 &amp; PUIL 2011 / 2020 (SNI 0225)</text>';
+            svg += '<line x1="' + (rx + 8) + '" y1="338" x2="' + (rx + rw - 8) + '" y2="338" stroke="#cbd5e1" stroke-width="1"/>';
+            svg += '<text x="' + (rx + 8) + '" y="356" font-size="9" font-weight="800" fill="#1B365D">FASA:</text>';
+            svg += '<circle cx="' + (rx + 46) + '" cy="353" r="4" fill="#dc2626"/><text x="' + (rx + 53) + '" y="356" font-size="8.8" font-weight="800" fill="#1e293b">R</text>';
+            svg += '<circle cx="' + (rx + 71) + '" cy="353" r="4" fill="#d97706"/><text x="' + (rx + 78) + '" y="356" font-size="8.8" font-weight="800" fill="#1e293b">S</text>';
+            svg += '<circle cx="' + (rx + 96) + '" cy="353" r="4" fill="#0f172a"/><text x="' + (rx + 103) + '" y="356" font-size="8.8" font-weight="800" fill="#1e293b">T</text>';
+            svg += '<circle cx="' + (rx + 121) + '" cy="353" r="4" fill="#2563eb"/><text x="' + (rx + 128) + '" y="356" font-size="8.8" font-weight="800" fill="#1e293b">N</text>';
+            svg += '<circle cx="' + (rx + 147) + '" cy="353" r="4" fill="#15803d"/><text x="' + (rx + 154) + '" y="356" font-size="8.8" font-weight="800" fill="#1e293b">PE</text>';
+            svg += '<text x="' + (rx + 178) + '" y="356" font-size="8.6" font-weight="800" fill="#1e293b">/// = Inti</text>';
+            svg += '<text x="' + (rx + 8) + '" y="375" font-size="8.5" font-weight="600" font-style="italic" fill="#475569">Standar: IEC 60617 &amp; PUIL 2011/2020 (SNI 0225)</text>';
           }
 
           if (d.showSummary) {
-            var sy = 372, sh = 148;
-            svg += '<rect x="' + rx + '" y="' + sy + '" width="' + rw + '" height="' + sh + '" fill="#ffffff" stroke="#1B365D" stroke-width="1.3"/>';
-            svg += '<rect x="' + rx + '" y="' + sy + '" width="' + rw + '" height="20" fill="#1B365D"/>';
-            svg += '<text x="' + (rx + 9) + '" y="' + (sy + 13.5) + '" font-size="8.6" font-weight="800" fill="#ffffff">REKAP BEBAN &amp; KESEIMBANGAN FASA</text>';
+            var sy = 390, sh = 136;
+            svg += '<rect x="' + rx + '" y="' + sy + '" width="' + rw + '" height="' + sh + '" fill="#ffffff" stroke="#1B365D" stroke-width="1.4"/>';
+            svg += '<rect x="' + rx + '" y="' + sy + '" width="' + rw + '" height="21" fill="#1B365D"/>';
+            svg += '<text x="' + (rx + 9) + '" y="' + (sy + 14.5) + '" font-size="9.5" font-weight="800" fill="#ffffff">REKAP BEBAN &amp; KESEIMBANGAN FASA</text>';
             var rows = [
               ['Jumlah Jalur / Item', summaryStats.countText],
               ['Total Daya Terpasang', Math.round(summaryStats.totVa).toLocaleString('id-ID') + ' VA'],
@@ -5710,46 +5710,46 @@
               ['Beban Fasa T (Hitam)', Math.round(summaryStats.vaT).toLocaleString('id-ID') + ' VA']
             ];
             rows.forEach(function (rwItem, idx) {
-              var ry = sy + 36 + idx * 18.5;
-              svg += '<text x="' + (rx + 9) + '" y="' + ry + '" font-size="8" font-weight="700" fill="#334155">' + rwItem[0] + '</text>';
-              svg += '<text x="' + (rx + rw - 9) + '" y="' + ry + '" text-anchor="end" font-size="8.3" font-weight="800" fill="#1B365D">' + rwItem[1] + '</text>';
-              svg += '<line x1="' + (rx + 7) + '" y1="' + (ry + 4.5) + '" x2="' + (rx + rw - 7) + '" y2="' + (ry + 4.5) + '" stroke="#e2e8f0" stroke-width="0.7"/>';
+              var ry = sy + 36 + idx * 17.2;
+              svg += '<text x="' + (rx + 9) + '" y="' + ry + '" font-size="9" font-weight="700" fill="#1e293b">' + rwItem[0] + '</text>';
+              svg += '<text x="' + (rx + rw - 9) + '" y="' + ry + '" text-anchor="end" font-size="9.3" font-weight="800" fill="#1B365D">' + rwItem[1] + '</text>';
+              svg += '<line x1="' + (rx + 7) + '" y1="' + (ry + 4) + '" x2="' + (rx + rw - 7) + '" y2="' + (ry + 4) + '" stroke="#e2e8f0" stroke-width="0.7"/>';
             });
           }
 
           if (d.showTitleblock) {
-            var ty = 524, th = 247;
+            var ty = 530, th = 241;
             var logoData = (Store.state && Store.state.customLogo) || (Store.settings && Store.settings.companyLogo) || '';
             svg += '<rect x="' + rx + '" y="' + ty + '" width="' + rw + '" height="' + th + '" fill="#ffffff" stroke="#1B365D" stroke-width="1.6"/>';
-            svg += '<rect x="' + rx + '" y="' + ty + '" width="' + rw + '" height="46" fill="#eff6ff" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<rect x="' + rx + '" y="' + ty + '" width="' + rw + '" height="44" fill="#eff6ff" stroke="#1B365D" stroke-width="1"/>';
             if (logoData && logoData.indexOf('data:image') === 0) {
-              svg += '<image href="' + logoData + '" x="' + (rx + 7) + '" y="' + (ty + 5) + '" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>';
+              svg += '<image href="' + logoData + '" x="' + (rx + 7) + '" y="' + (ty + 4) + '" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>';
             }
-            svg += '<text x="' + (rx + (logoData ? 49 : 10)) + '" y="' + (ty + 21) + '" font-size="9.8" font-weight="800" fill="#1B365D">' + esc(String(d.company || '').toUpperCase().slice(0, 26)) + '</text>';
-            svg += '<text x="' + (rx + (logoData ? 49 : 10)) + '" y="' + (ty + 34) + '" font-size="7.3" font-weight="700" fill="#0369a1">ELECTRICAL INSTALLATION DRAWING</text>';
+            svg += '<text x="' + (rx + (logoData ? 49 : 10)) + '" y="' + (ty + 21) + '" font-size="10.4" font-weight="800" fill="#1B365D">' + esc(String(d.company || '').toUpperCase().slice(0, 24)) + '</text>';
+            svg += '<text x="' + (rx + (logoData ? 49 : 10)) + '" y="' + (ty + 34) + '" font-size="8" font-weight="700" fill="#0369a1">ELECTRICAL INSTALLATION DRAWING</text>';
 
-            svg += '<line x1="' + rx + '" y1="' + (ty + 86) + '" x2="' + (rx + rw) + '" y2="' + (ty + 86) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 58) + '" font-size="7.3" font-weight="700" fill="#64748b">PROYEK / LOKASI:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 74) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.project || '').slice(0, 34)) + '</text>';
+            svg += '<line x1="' + rx + '" y1="' + (ty + 84) + '" x2="' + (rx + rw) + '" y2="' + (ty + 84) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 57) + '" font-size="8.2" font-weight="700" fill="#475569">PROYEK / LOKASI:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 74) + '" font-size="9.8" font-weight="800" fill="#0f172a">' + esc(String(d.project || '').slice(0, 32)) + '</text>';
 
-            svg += '<line x1="' + rx + '" y1="' + (ty + 132) + '" x2="' + (rx + rw) + '" y2="' + (ty + 132) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 99) + '" font-size="7.3" font-weight="700" fill="#64748b">JUDUL GAMBAR:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 117) + '" font-size="10.8" font-weight="800" fill="#1B365D">' + esc(String(d.title || '').slice(0, 28)) + '</text>';
+            svg += '<line x1="' + rx + '" y1="' + (ty + 128) + '" x2="' + (rx + rw) + '" y2="' + (ty + 128) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 97) + '" font-size="8.2" font-weight="700" fill="#475569">JUDUL GAMBAR:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 116) + '" font-size="11.2" font-weight="800" fill="#1B365D">' + esc(String(d.title || '').slice(0, 26)) + '</text>';
 
-            svg += '<line x1="' + rx + '" y1="' + (ty + 170) + '" x2="' + (rx + rw) + '" y2="' + (ty + 170) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 144) + '" font-size="7.3" font-weight="700" fill="#64748b">NOMOR GAMBAR:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 160) + '" font-size="8.8" font-weight="800" fill="#0f172a">' + esc(String(d.docno || '').slice(0, 32)) + '</text>';
+            svg += '<line x1="' + rx + '" y1="' + (ty + 165) + '" x2="' + (rx + rw) + '" y2="' + (ty + 165) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 141) + '" font-size="8.2" font-weight="700" fill="#475569">NOMOR GAMBAR:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 157) + '" font-size="9.4" font-weight="800" fill="#0f172a">' + esc(String(d.docno || '').slice(0, 30)) + '</text>';
 
-            svg += '<line x1="' + rx + '" y1="' + (ty + 208) + '" x2="' + (rx + rw) + '" y2="' + (ty + 208) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<line x1="' + (rx + rw / 2) + '" y1="' + (ty + 170) + '" x2="' + (rx + rw / 2) + '" y2="' + (ty + th) + '" stroke="#1B365D" stroke-width="1"/>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 183) + '" font-size="7.2" font-weight="700" fill="#64748b">DIGAMBAR OLEH:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 198) + '" font-size="8.4" font-weight="800" fill="#0f172a">' + esc(String(d.drawn || '').slice(0, 18)) + '</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 183) + '" font-size="7.2" font-weight="700" fill="#64748b">DIPERIKSA:</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 198) + '" font-size="8.4" font-weight="800" fill="#0f172a">' + esc(String(d.checked || '').slice(0, 18)) + '</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 221) + '" font-size="7.2" font-weight="700" fill="#64748b">REVISI / SKALA:</text>';
-            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 236) + '" font-size="8.4" font-weight="800" fill="#0f172a">' + esc(String(d.rev || '').slice(0, 18)) + '</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 221) + '" font-size="7.2" font-weight="700" fill="#64748b">SISTEM / KERTAS:</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 236) + '" font-size="8.4" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / ' + esc(this.getPaper(d).code) + '</text>';
+            svg += '<line x1="' + rx + '" y1="' + (ty + 203) + '" x2="' + (rx + rw) + '" y2="' + (ty + 203) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<line x1="' + (rx + rw / 2) + '" y1="' + (ty + 165) + '" x2="' + (rx + rw / 2) + '" y2="' + (ty + th) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 178) + '" font-size="8" font-weight="700" fill="#475569">DIGAMBAR OLEH:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 194) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.drawn || '').slice(0, 16)) + '</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 178) + '" font-size="8" font-weight="700" fill="#475569">DIPERIKSA:</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 194) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.checked || '').slice(0, 16)) + '</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 216) + '" font-size="8" font-weight="700" fill="#475569">REVISI / SKALA:</text>';
+            svg += '<text x="' + (rx + 8) + '" y="' + (ty + 232) + '" font-size="9.2" font-weight="800" fill="#0f172a">' + esc(String(d.rev || '').slice(0, 16)) + '</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 216) + '" font-size="8" font-weight="700" fill="#475569">SISTEM / KERTAS:</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 232) + '" font-size="9.2" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / ' + esc(this.getPaper(d).code) + '</text>';
           }
           return svg;
         },
@@ -6165,7 +6165,7 @@
           var diagPart = (d.mode === 'manual') ? this.buildManualDiagramSvg(d, isExport) : this.buildSimpleDiagramSvg(d);
           var rightPart = this.buildRightColumnSvg(d, { countText: countText, totVa: totVa, estAmp: estAmp, vaR: vaR, vaS: vaS, vaT: vaT });
           diagPart = this.scaleSvgFonts(diagPart, paper.textScale);
-          rightPart = this.scaleSvgFonts(rightPart, Math.min(1.14, Math.max(0.95, paper.textScale * 0.94)));
+          rightPart = this.scaleSvgFonts(rightPart, Math.min(1.18, Math.max(1.0, paper.textScale * 0.98)));
           if (isMono) {
             diagPart = this.toMonoSvg(diagPart, isExport);
             rightPart = this.toMonoSvg(rightPart, isExport);
@@ -7223,7 +7223,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.17',
+        APP_VERSION: '1.3.18',
         _updating: false,
 
         checkForUpdate: async function (manual) {
