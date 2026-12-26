@@ -2125,6 +2125,41 @@
 
           <div class="form-card">
             <div class="card-head">
+              <h3 class="card-title">C2. Data Grounding Test (Opsional)</h3>
+              <span class="count-pill" id="grounding-status-pill" style="display:none;">Aktif</span>
+            </div>
+            <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:9px;margin:0;">
+              <input type="checkbox" id="inp-includeGrounding" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
+              <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Sertakan Data Pengujian Grounding (Earth Resistance Test)</span>
+            </label>
+            <div id="grounding-fields-wrap" class="hidden" style="display:none;flex-direction:column;gap:9px;margin-top:4px;padding-top:8px;border-top:1px dashed #cbd5e1;">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="inp-groundingMeter">Alat Ukur Earth Tester</label>
+                  <input type="text" id="inp-groundingMeter" class="input-ctrl" placeholder="Contoh: Kyoritsu 4105A" />
+                </div>
+                <div>
+                  <label class="field-label" for="inp-groundingMethod">Metode Pengujian</label>
+                  <select id="inp-groundingMethod" class="select-ctrl">
+                    <option value="3-Pole (Fall of Potential)">3-Pole (Fall of Potential)</option>
+                    <option value="Clamp-On Earth Tester">Clamp-On Earth Tester</option>
+                    <option value="2-Pole (Simplified)">2-Pole (Simplified)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                  <label class="field-label" style="margin:0;">Titik Pengukuran Grounding (&Omega;)</label>
+                  <button type="button" id="btn-add-grounding-row" class="btn btn-outline btn-xs">+ Tambah Titik</button>
+                </div>
+                <div id="grounding-rows-box" style="display:flex;flex-direction:column;gap:6px;"></div>
+                <div class="field-hint" style="margin-top:5px;">Standar umum PUIL 2011 / Permenaker 2/1989: &le; 5 &Omega; (atau &le; 2 &Omega; untuk panel elektronik/server sensitif).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="card-head">
               <h3 class="card-title">D. Kesimpulan Akhir</h3>
               <button type="button" class="link-action" id="btn-auto-evaluate-bottom">Isi Otomatis dari Nilai</button>
             </div>
@@ -2273,7 +2308,7 @@
                   <td style="text-align:center;font-weight:700;vertical-align:top;">:</td>
                   <td style="font-weight:600;line-height:1.45;">
                     1. Form Hasil Tes Megger (<span id="doc-ba-lampiran-megger">001/TES-MEGGER/MEP/XII/2026</span>)<br />
-                    2. Foto Dokumentasi Test
+                    2. Foto Dokumentasi Test<span id="doc-ba-lampiran-ground" style="display:none;"><br />3. Hasil Pengujian Tahanan Pentanahan (Grounding)</span>
                   </td>
                 </tr>
               </table>
@@ -3213,6 +3248,13 @@
             kondisiKabel: 'Baik',
             groundingPE: 'Baik (terpasang & terukur)',
             installNote: '',
+            includeGrounding: false,
+            groundingMeter: 'Kyoritsu 4105A',
+            groundingMethod: '3-Pole (Fall of Potential)',
+            groundingItems: [
+              { point: 'Grounding Panel Utama (MDP)', value: '', limit: '5' },
+              { point: 'Grounding Penangkal Petir (Bak Kontrol)', value: '', limit: '5' }
+            ],
             inspectorName: prevInsp,
             witnessName: '',
             floorStart: '1',
@@ -3826,7 +3868,43 @@
             ? '<td style="font-weight:700;background:#f8fafc;">No. Tes Megger</td><td style="font-weight:800;color:#1B365D;">' + esc(meggerNum) + '</td>'
             : '<td style="background:#f8fafc;"></td><td></td>';
 
+          var groundingHtml = '';
+          if (s.includeGrounding) {
+            var gItems = Array.isArray(s.groundingItems) && s.groundingItems.length ? s.groundingItems : [{ point: 'Grounding Panel Utama (MDP)', value: '', limit: '5' }];
+            var gRowsHtml = gItems.map(function (it, idx) {
+              var rawV = String((it && it.value) || '').trim();
+              var lim = parseFloat((it && it.limit) || '5') || 5;
+              var numV = parseFloat(rawV.replace(',', '.'));
+              var stHtml = '<span style="color:#64748b;">-</span>';
+              if (rawV && !isNaN(numV)) {
+                stHtml = numV <= lim
+                  ? '<span style="color:#059669;font-weight:800;">LULUS</span>'
+                  : '<span style="color:#dc2626;font-weight:800;">TIDAK LULUS</span>';
+              }
+              return '<tr>' +
+                '<td style="text-align:center;font-weight:700;">' + (idx + 1) + '</td>' +
+                '<td style="font-weight:600;">' + esc((it && it.point) || '-') + '</td>' +
+                '<td style="text-align:center;font-weight:800;color:#1B365D;">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
+                '<td style="text-align:center;">&le; ' + esc(String(lim)) + ' &Omega;</td>' +
+                '<td style="text-align:center;">' + stHtml + '</td>' +
+              '</tr>';
+            }).join('');
+            groundingHtml =
+              '<div class="doc-section-title" style="margin-top:8px;">Hasil Pengujian Tahanan Pentanahan (Grounding Test)</div>' +
+              '<table class="doc-table" style="font-size:9.5pt;margin-bottom:8px;">' +
+                '<tr><td colspan="5" style="background:#f8fafc;padding:4px 7px;font-size:9pt;"><strong>Alat Ukur:</strong> ' + esc(s.groundingMeter || '-') + ' &nbsp;&bull;&nbsp; <strong>Metode:</strong> ' + esc(s.groundingMethod || '-') + '</td></tr>' +
+                '<thead><tr style="background:#1B365D;color:#ffffff;">' +
+                  '<th style="width:7%;padding:4px;">No</th>' +
+                  '<th style="width:43%;padding:4px;text-align:left;">Titik Pengukuran Grounding</th>' +
+                  '<th style="width:18%;padding:4px;">Hasil (&Omega;)</th>' +
+                  '<th style="width:16%;padding:4px;">Standar PUIL</th>' +
+                  '<th style="width:16%;padding:4px;">Status</th>' +
+                '</tr></thead><tbody>' + gRowsHtml + '</tbody>' +
+              '</table>';
+          }
+
           var closingHtml =
+            groundingHtml +
             '<div class="doc-section-title">Keterangan / Kesimpulan</div>' +
             '<table class="doc-table" style="font-size:10pt;margin-bottom:8px;"><tr><td style="padding:6px 8px;">' +
               '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:5px;">' +
@@ -4096,6 +4174,7 @@
           // Sheet 1 Fields
           $('doc-ba-number').textContent = baNum;
           $('doc-ba-lampiran-megger').textContent = meggerNum;
+          if ($('doc-ba-lampiran-ground')) $('doc-ba-lampiran-ground').style.display = s.includeGrounding ? 'inline' : 'none';
           $('doc-ba-location').innerHTML = locHtml;
           var baMetaParts = [];
           if ((s.panelCode || '').trim()) baMetaParts.push('Panel/SLD: <strong>' + esc(s.panelCode.trim()) + '</strong>');
@@ -4842,7 +4921,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.9',
+        APP_VERSION: '1.3.10',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -5753,14 +5832,87 @@
           $('inp-kondisiKabel').value = s.kondisiKabel || 'Baik';
           $('inp-groundingPE').value = s.groundingPE || 'Baik (terpasang & terukur)';
           $('inp-installNote').value = s.installNote || '';
+          if ($('inp-includeGrounding')) $('inp-includeGrounding').checked = !!s.includeGrounding;
+          if ($('inp-groundingMeter')) $('inp-groundingMeter').value = s.groundingMeter || 'Kyoritsu 4105A';
+          if ($('inp-groundingMethod')) $('inp-groundingMethod').value = s.groundingMethod || '3-Pole (Fall of Potential)';
 
           this.renderLogos();
           this.renderInstallOptions();
+          this.renderGroundingEditor();
           this.renderSignaturePreviews();
           EditorView.renderCheckboxes();
           EditorView.renderGroups();
           EditorView.renderPhotos();
           DocView.render();
+        },
+
+        renderGroundingEditor: function () {
+          var s = Store.state;
+          var on = !!s.includeGrounding;
+          var wrap = $('grounding-fields-wrap');
+          var pill = $('grounding-status-pill');
+          if (wrap) { wrap.classList.toggle('hidden', !on); wrap.style.display = on ? 'flex' : 'none'; }
+          if (pill) { pill.style.display = on ? 'inline-block' : 'none'; }
+          var box = $('grounding-rows-box');
+          if (!box) return;
+          if (!Array.isArray(s.groundingItems) || !s.groundingItems.length) {
+            s.groundingItems = [
+              { point: 'Grounding Panel Utama (MDP)', value: '', limit: '5' },
+              { point: 'Grounding Penangkal Petir (Bak Kontrol)', value: '', limit: '5' }
+            ];
+          }
+          box.innerHTML = s.groundingItems.map(function (it, idx) {
+            var rawV = String((it && it.value) || '').trim();
+            var lim = parseFloat((it && it.limit) || '5') || 5;
+            var numV = parseFloat(rawV.replace(',', '.'));
+            var badge = '';
+            if (rawV && !isNaN(numV)) {
+              badge = numV <= lim
+                ? '<span style="font-size:10px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 6px;border-radius:4px;">LULUS</span>'
+                : '<span style="font-size:10px;font-weight:800;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:2px 6px;border-radius:4px;">GAGAL</span>';
+            }
+            return '<div style="display:grid;grid-template-columns:1fr 78px 68px auto;gap:5px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:5px 6px;">' +
+              '<input type="text" class="input-ctrl grd-pt" data-idx="' + idx + '" value="' + esc(it.point || '') + '" placeholder="Titik ukur grounding" style="padding:5px 7px;font-size:11.5px;" />' +
+              '<input type="text" class="input-ctrl grd-val" data-idx="' + idx + '" value="' + esc(it.value || '') + '" placeholder="Ohm" style="padding:5px 6px;font-size:11.5px;text-align:center;" />' +
+              '<select class="select-ctrl grd-lim" data-idx="' + idx + '" style="padding:5px 4px;font-size:11px;">' +
+                '<option value="5"' + (String(it.limit || '5') === '5' ? ' selected' : '') + '>&le;5&Omega;</option>' +
+                '<option value="2"' + (String(it.limit) === '2' ? ' selected' : '') + '>&le;2&Omega;</option>' +
+              '</select>' +
+              '<div style="display:flex;align-items:center;gap:4px;">' + badge +
+                '<button type="button" class="btn btn-danger btn-xs grd-del" data-idx="' + idx + '" title="Hapus titik" style="padding:3px 6px;">&times;</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          box.querySelectorAll('.grd-pt').forEach(function (inp) {
+            inp.addEventListener('input', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.groundingItems[i]) Store.state.groundingItems[i].point = e.target.value;
+              DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.grd-val').forEach(function (inp) {
+            inp.addEventListener('input', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.groundingItems[i]) Store.state.groundingItems[i].value = e.target.value;
+              DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.grd-lim').forEach(function (sel) {
+            sel.addEventListener('change', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.groundingItems[i]) Store.state.groundingItems[i].limit = e.target.value;
+              App.renderGroundingEditor(); DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.grd-del').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var i = +btn.getAttribute('data-idx');
+              if (Store.state.groundingItems.length > 1) {
+                Store.state.groundingItems.splice(i, 1);
+                App.renderGroundingEditor(); DocView.scheduleRender('megger'); Store.saveDraft();
+              }
+            });
+          });
         },
 
         setZoom: function (mode) {
@@ -6225,14 +6377,31 @@
             'inp-floorStart': 'floorStart', 'inp-floorEnd': 'floorEnd', 'inp-conclusionNote': 'conclusionNote',
             'inp-mcbUtama': 'mcbUtama', 'inp-dayaTerpasang': 'dayaTerpasang', 'inp-dayaTerpakai': 'dayaTerpakai',
             'inp-kondisiPanel': 'kondisiPanel', 'inp-kondisiKabel': 'kondisiKabel', 'inp-groundingPE': 'groundingPE',
-            'inp-installNote': 'installNote'
+            'inp-installNote': 'installNote', 'inp-groundingMeter': 'groundingMeter', 'inp-groundingMethod': 'groundingMethod'
           };
           var meggerOnlyFields = {
             'inp-floorStart': true, 'inp-floorEnd': true, 'inp-conclusionNote': true,
             'inp-mcbUtama': true, 'inp-dayaTerpasang': true, 'inp-dayaTerpakai': true,
             'inp-kondisiPanel': true, 'inp-kondisiKabel': true, 'inp-groundingPE': true,
-            'inp-installNote': true
+            'inp-installNote': true, 'inp-groundingMeter': true, 'inp-groundingMethod': true
           };
+          if ($('inp-includeGrounding')) {
+            $('inp-includeGrounding').addEventListener('change', function (e) {
+              Store.state.includeGrounding = !!e.target.checked;
+              self.renderGroundingEditor();
+              DocView.render();
+              Store.saveDraft();
+            });
+          }
+          if ($('btn-add-grounding-row')) {
+            $('btn-add-grounding-row').addEventListener('click', function () {
+              if (!Array.isArray(Store.state.groundingItems)) Store.state.groundingItems = [];
+              Store.state.groundingItems.push({ point: 'Titik Grounding #' + (Store.state.groundingItems.length + 1), value: '', limit: '5' });
+              self.renderGroundingEditor();
+              DocView.scheduleRender('megger');
+              Store.saveDraft();
+            });
+          }
           Object.keys(fieldMap).forEach(function (id) {
             var el = $(id);
             var isSelect = el.tagName === 'SELECT';

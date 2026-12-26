@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.9",
-    "fileName":  "patch-v1.3.9.html",
-    "sha256":  "cd86139dd0037952b06526064fe81dc9a92d0fb9badd35f0e34f076701255f34",
-    "notes":  "Rapikan toolbar atas (dock terpadu + tombol ikon), kop surat lebih rapat \u0026 besar, dropdown Form Lapangan persegi penuh",
-    "publishedAt":  "2026-12-27T00:59:16.3431338+08:00"
+    "version":  "1.3.10",
+    "fileName":  "patch-v1.3.10.html",
+    "sha256":  "4d504101ea5d90b61d31dc58d9c420dd38cbdd2d03a766403ddead6ef2cd2b25",
+    "notes":  "Tambah opsi checklist Data Grounding Test (Earth Resistance) di Form Utama \u0026 PDF A4",
+    "publishedAt":  "2026-12-27T01:05:17.4868818+08:00"
 }
