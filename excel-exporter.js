@@ -90,8 +90,8 @@ function addKopSurat(ws, wb, cfg, colCount, logoDataUrl) {
   if (img) {
     const imgId = wb.addImage({ buffer: img.buffer, extension: img.extension });
     ws.addImage(imgId, {
-      tl: { col: 0.12, row: 0.15 },
-      ext: { width: 64, height: 64 }
+      tl: { col: 0.08, row: 0.04 },
+      ext: { width: 84, height: 84 }
     });
   }
 

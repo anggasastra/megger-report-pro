@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.13",
-    "fileName":  "patch-v1.3.13.html",
-    "sha256":  "db7e523ffe720d440cdacd2a801ce63519b2f19087d76bbaf0acbc50ee397c28",
-    "notes":  "Menambahkan Export Laporan Excel (.xlsx) murni via exceljs lengkap dengan kop surat, logo, multi-sheet, tanda tangan, dan print setup A4",
-    "publishedAt":  "2026-12-27T01:43:15.4413836+08:00"
+    "version":  "1.3.14",
+    "fileName":  "patch-v1.3.14.html",
+    "sha256":  "5cc4c28ba7d8380a7d0566d616967653d079fe0b5b8ee8e1f845859c9e83820f",
+    "notes":  "Menu bertingkat minimalis, kop logo sejajar, identitas 100% universal, pengaturan rapi, statusbar docked di bawah, dan Single Line Diagram (SLD) Builder dari 0",
+    "publishedAt":  "2026-12-27T02:16:11.6773744+08:00"
 }

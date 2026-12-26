@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0"
 title Build Installer Windows - MeggerReport Pro
 color 1F
 

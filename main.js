@@ -149,7 +149,7 @@ app.whenReady().then(() => {
       if (!html) return { ok: false, error: 'Konten HTML kosong.' };
       const fileName = String((opts && opts.fileName) || 'Form-Lapangan-Megger.pdf').replace(/[\\/:*?"<>|]/g, '-');
       const save = await dialog.showSaveDialog(win, {
-        title: 'Simpan PDF Form Lapangan',
+        title: String((opts && opts.dialogTitle) || 'Simpan PDF'),
         defaultPath: fileName,
         filters: [{ name: 'PDF', extensions: ['pdf'] }]
       });

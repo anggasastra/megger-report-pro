@@ -271,17 +271,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Dropdown Menu Popover */
+    /* Dropdown Menu Popover + Nested Submenu */
     .dropdown-wrap { position: relative; display: inline-flex; }
     .dropdown-menu {
       position: absolute;
-      top: calc(100% + 5px);
+      top: calc(100% + 6px);
       right: 0;
-      min-width: 225px;
+      min-width: 196px;
       background: var(--surface);
       border: 1px solid var(--border-ui);
-      border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      border-radius: 11px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15);
       padding: 5px;
       display: none;
       flex-direction: column;
@@ -294,8 +294,8 @@
       background: transparent;
       width: 100%;
       text-align: left;
-      padding: 7px 9px;
-      border-radius: 6px;
+      padding: 7.5px 9px;
+      border-radius: 7px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-sub);
@@ -305,11 +305,33 @@
       justify-content: space-between;
       gap: 10px;
       font-family: inherit;
+      white-space: nowrap;
     }
     .menu-item-left { display: inline-flex; align-items: center; gap: 8px; }
     .menu-item:hover { background: #f1f5f9; color: var(--navy); }
     .menu-item.danger { color: #be123c; }
     .menu-item.danger:hover { background: var(--crimson-bg); color: #9f1239; }
+    .menu-sub-wrap { position: relative; width: 100%; }
+    .menu-sub-arrow { font-size: 10px; color: #94a3b8; font-weight: 800; }
+    .menu-submenu {
+      position: absolute;
+      top: -5px;
+      right: calc(100% + 6px);
+      min-width: 235px;
+      background: var(--surface);
+      border: 1px solid var(--border-ui);
+      border-radius: 11px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 90;
+    }
+    .menu-sub-wrap:hover > .menu-submenu,
+    .menu-sub-wrap.sub-open > .menu-submenu { display: flex; }
+    .menu-sub-wrap:hover > .menu-item,
+    .menu-sub-wrap.sub-open > .menu-item { background: #f1f5f9; color: var(--navy); }
     .menu-kbd {
       font-size: 10px;
       font-weight: 700;
@@ -1082,44 +1104,48 @@
       gap: 8px;
     }
     .modal-tabs {
-      display: flex;
-      gap: 4px;
-      padding: 8px 18px 0 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 18px;
       border-bottom: 1px solid var(--border-hairline);
-      background: #f8fafc;
-      overflow-x: auto;
+      background: #f1f5f9;
     }
     .modal-tab-btn {
-      padding: 8px 12px;
+      padding: 7.5px 10px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       background: transparent;
       border: 1px solid transparent;
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
+      border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
+      text-align: center;
+      transition: background .14s ease, color .14s ease, box-shadow .14s ease;
     }
-    .modal-tab-btn:hover { color: var(--text-main); }
+    .modal-tab-btn:hover { color: var(--navy); background: rgba(255,255,255,0.65); }
     .modal-tab-btn.active {
-      background: var(--surface);
+      background: #ffffff;
       color: var(--navy);
-      border-color: var(--border-hairline);
+      border-color: var(--border-ui);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
     .modal-body {
       padding: 16px 18px;
       overflow-y: auto;
       flex: 1;
+      min-height: 410px;
+      background: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .modal-foot {
       padding: 11px 18px;
       border-top: 1px solid var(--border-hairline);
-      background: #f8fafc;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1127,12 +1153,14 @@
     }
 
     .settings-group {
-      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      border: 1px solid var(--border-ui);
       border-radius: 10px;
-      padding: 12px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     .settings-group-title {
       font-size: 11.5px;
@@ -1528,38 +1556,23 @@
       padding: 9px 14px;
     }
 
-    /* ===== FLOATING STATUS HUD CARD (NON-BAR STYLE) ===== */
+    /* ===== DOCKED PREVIEW FOOTER STATUS STRIP (NON-FLOATING) ===== */
     .app-statusbar {
-      position: fixed;
-      right: 18px;
-      bottom: 14px;
-      z-index: 36;
-      min-width: 248px;
-      max-width: 310px;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.36);
-      border-radius: 13px;
-      padding: 8px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.06);
-      user-select: none;
-      opacity: 0.93;
-      transition: opacity .16s ease, transform .16s ease, box-shadow .16s ease;
-    }
-    .app-statusbar:hover {
-      opacity: 1;
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.26), 0 3px 8px rgba(15, 23, 42, 0.08);
-    }
-    .sb-row {
+      flex-shrink: 0;
+      height: 30px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-hairline);
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      user-select: none;
+    }
+    .sb-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
     }
     .sb-item {
@@ -1569,31 +1582,28 @@
       white-space: nowrap;
       min-width: 0;
     }
+    .sb-sep {
+      width: 1px;
+      height: 13px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
     .sb-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20);
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.20);
       flex-shrink: 0;
     }
     .sb-save-text {
       color: #047857;
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 700;
-    }
-    .sb-doc-strip {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 4.5px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
     .sb-mono {
       font-family: Consolas, 'Courier New', monospace;
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 700;
       color: #0f294a;
       font-variant-numeric: tabular-nums;
@@ -1605,14 +1615,15 @@
       color: #64748b;
       font-size: 10.5px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .sb-btn {
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
       border-radius: 9999px;
-      padding: 2px 8px;
-      font-size: 10px;
+      padding: 1.5px 7.5px;
+      font-size: 9.8px;
       font-weight: 700;
       font-family: inherit;
       display: inline-flex;
@@ -1627,19 +1638,19 @@
       border-color: #93c5fd;
     }
     .sb-ota-dot {
-      width: 5.5px;
-      height: 5.5px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #2563eb;
     }
     .sb-ver {
       font-family: Consolas, 'Courier New', monospace;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 700;
       color: #334155;
       background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 1.5px 6px;
+      border-radius: 4px;
     }
     /* ===== REFINED TOP TOOLBAR (CLEAN DOCK + ICON UTILITIES) ===== */
     .top-toolbar {
@@ -1750,11 +1761,81 @@
       border-color: var(--brand-blue);
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
     }
+    /* ===== SINGLE LINE DIAGRAM (SLD) BUILDER MODAL ===== */
+    #sld-modal .sld-modal-box {
+      width: 96vw; max-width: 1520px; height: 93vh; max-height: 94vh;
+      padding: 0; overflow: hidden; display: flex; flex-direction: column;
+      border-radius: 12px; background: #eef2f7;
+    }
+    #sld-modal .sld-topbar {
+      flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    #sld-modal .sld-brand { display: flex; align-items: center; gap: 10px; }
+    #sld-modal .sld-badge-ico {
+      width: 34px; height: 34px; border-radius: 8px; background: #1B365D; color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11.5px; letter-spacing: .04em;
+    }
+    #sld-modal .sld-workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+    #sld-modal .sld-sidebar {
+      width: 380px; flex-shrink: 0; background: #f8fafc; border-right: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    #sld-modal .sld-sidebar-head {
+      padding: 9px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    }
+    #sld-modal .sld-sidebar-body {
+      flex: 1; overflow-y: auto; padding: 11px; display: flex; flex-direction: column; gap: 10px;
+    }
+    #sld-modal .sld-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 7px;
+    }
+    #sld-modal .sld-card-title {
+      font-size: 11.5px; font-weight: 800; color: #1B365D; margin: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;
+    }
+    #sld-modal .sld-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    #sld-modal .sld-g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    #sld-modal label.sld-lbl { display: block; font-size: 10.5px; font-weight: 700; color: #475569; margin-bottom: 2.5px; }
+    #sld-modal input[type="text"], #sld-modal input[type="number"], #sld-modal select {
+      width: 100%; padding: 5.5px 8px; border: 1px solid #cbd5e1; border-radius: 5px;
+      font-size: 11.5px; font-family: inherit; color: #0f172a; background: #ffffff;
+    }
+    #sld-modal input:focus, #sld-modal select:focus {
+      outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.12);
+    }
+    #sld-modal .sld-chk {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #334155; cursor: pointer;
+    }
+    #sld-modal .sld-chk input { width: 14px; height: 14px; accent-color: #1B365D; margin: 0; }
+    #sld-modal .sld-branch-item {
+      border: 1px solid #cbd5e1; border-left: 3.5px solid #1B365D; border-radius: 7px;
+      padding: 8px 9px; background: #fbfdff; display: flex; flex-direction: column; gap: 6px;
+    }
+    #sld-modal .sld-branch-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    #sld-modal .sld-branch-badge {
+      font-size: 10px; font-weight: 800; color: #ffffff; background: #1B365D;
+      padding: 1.5px 6px; border-radius: 4px;
+    }
+    #sld-modal .sld-preview-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #dbe3ee; }
+    #sld-modal .sld-preview-bar {
+      height: 38px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    #sld-modal .sld-preview-scroll {
+      flex: 1; overflow: auto; padding: 16px; display: flex; justify-content: center; align-items: flex-start;
+    }
+    #sld-modal .sld-sheet-frame {
+      background: #ffffff; box-shadow: 0 12px 32px rgba(15,23,42,0.18);
+      transform-origin: top center; transition: transform .14s ease;
+    }
+    #sld-modal .sld-sheet-frame svg { display: block; width: 1122px; height: 793px; }
     @media (max-width: 1080px) {
       .top-toolbar { flex-wrap: wrap; }
-    }
-    @media (max-width: 820px) {
-      .app-statusbar { right: 10px; bottom: 10px; min-width: 210px; padding: 6px 9px; }
+      #sld-modal .sld-sidebar { width: 320px; }
     }
     @media print {
       .step-nav, .app-statusbar { display: none !important; }
@@ -1804,40 +1885,77 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="dropdown-menu" id="file-dropdown-menu">
-          <button type="button" class="menu-item" id="btn-open-fieldform">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>Paket Form Lapangan</span>
-          </button>
-          <button type="button" class="menu-item" id="btn-open-archive">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2Z"/></svg>Riwayat &amp; Arsip <span class="count-pill" id="archive-count-pill" style="margin-left:4px;">0</span></span>
-            <span class="menu-kbd">Ctrl+H</span>
-          </button>
+          <div class="menu-sub-wrap">
+            <button type="button" class="menu-item menu-sub-trigger">
+              <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>Form &amp; Arsip</span>
+              <span class="menu-sub-arrow">&#9666;</span>
+            </button>
+            <div class="menu-submenu">
+              <button type="button" class="menu-item" id="btn-open-sld">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="9"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="7" y1="9" x2="7" y2="16"/><line x1="17" y1="9" x2="17" y2="16"/><rect x="4.5" y="16" width="5" height="5" rx="1"/><rect x="14.5" y="16" width="5" height="5" rx="1"/></svg>Single Line Diagram (SLD)</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-open-fieldform">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>Paket Form Lapangan</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-open-archive">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2Z"/></svg>Riwayat &amp; Arsip <span class="count-pill" id="archive-count-pill" style="margin-left:3px;">0</span></span>
+                <span class="menu-kbd">Ctrl+H</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-sub-wrap">
+            <button type="button" class="menu-item menu-sub-trigger">
+              <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Proyek (.json)</span>
+              <span class="menu-sub-arrow">&#9666;</span>
+            </button>
+            <div class="menu-submenu">
+              <button type="button" class="menu-item" id="btn-project-open">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Buka Proyek (.json)</span>
+                <span class="menu-kbd">Ctrl+O</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-project-save">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Simpan Proyek (.json)</span>
+                <span class="menu-kbd">Ctrl+S</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-sub-wrap">
+            <button type="button" class="menu-item menu-sub-trigger">
+              <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export Data</span>
+              <span class="menu-sub-arrow">&#9666;</span>
+            </button>
+            <div class="menu-submenu">
+              <button type="button" class="menu-item" id="btn-export-excel">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Export Laporan Excel (.xlsx)</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-export-csv">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>Export Tabel Polos (.csv)</span>
+              </button>
+            </div>
+          </div>
+
           <div class="menu-sep"></div>
-          <button type="button" class="menu-item" id="btn-project-open">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Buka Proyek (.json)</span>
-            <span class="menu-kbd">Ctrl+O</span>
-          </button>
-          <button type="button" class="menu-item" id="btn-project-save">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Simpan Proyek (.json)</span>
-            <span class="menu-kbd">Ctrl+S</span>
-          </button>
-          <button type="button" class="menu-item" id="btn-export-excel">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Export Laporan Excel (.xlsx)</span>
-          </button>
-          <button type="button" class="menu-item" id="btn-export-csv">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>Export Tabel Polos (.csv)</span>
-          </button>
+          <div class="menu-sub-wrap">
+            <button type="button" class="menu-item menu-sub-trigger">
+              <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Alat &amp; Reset</span>
+              <span class="menu-sub-arrow">&#9666;</span>
+            </button>
+            <div class="menu-submenu">
+              <button type="button" class="menu-item" id="btn-auto-eval-menu">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Auto-Evaluasi Kategori &amp; Lulus</span>
+              </button>
+              <button type="button" class="menu-item" id="btn-demo-data">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Muat Contoh Data (Demo)</span>
+              </button>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-item danger" id="btn-reset-open">
+                <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Kosongkan / Reset Form</span>
+              </button>
+            </div>
+          </div>
           <input type="file" id="inp-project-file-fallback" accept=".json,application/json" class="hidden" />
-          <div class="menu-sep"></div>
-          <button type="button" class="menu-item" id="btn-auto-eval-menu">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Auto-Evaluasi Kategori &amp; Lulus</span>
-          </button>
-          <button type="button" class="menu-item" id="btn-demo-data">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Muat Contoh Data (Demo)</span>
-          </button>
-          <div class="menu-sep"></div>
-          <button type="button" class="menu-item danger" id="btn-reset-open">
-            <span class="menu-item-left"><svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Kosongkan / Reset Form</span>
-          </button>
         </div>
       </div>
 
@@ -2021,7 +2139,7 @@
             </div>
             <div class="progress-track"><div id="bar-points-progress" class="progress-fill" style="width:0%;"></div></div>
             <div class="meter-summary-bar">
-              <span id="lbl-active-meter" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Alat: Kyoritsu 3005A (SN: W0361755)</span>
+              <span id="lbl-active-meter" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Alat: Kyoritsu 3005A (SN: -)</span>
               <button type="button" class="link-action" data-action="open-settings-tab" data-val="2">Ubah Alat</button>
             </div>
           </div>
@@ -2259,13 +2377,13 @@
           <!-- LEMBAR 1: BERITA ACARA -->
           <section id="a4-sheet-1" class="a4-page">
             <div>
-              <div style="border-bottom:3px double #0066FF;padding-bottom:6px;margin-bottom:11px;display:flex;align-items:center;gap:13px;">
-                <div class="logo-slot" style="width:114px;min-height:74px;flex-shrink:0;"></div>
-                <div style="display:flex;flex-direction:column;justify-content:center;gap:1.5px;min-width:0;flex:1;">
-                  <div id="doc-kop-company" style="font-size:17.5pt;font-weight:800;color:#F23805;letter-spacing:0.35px;line-height:1.06;">CV. TRI HASTA TUNGGALINDO</div>
-                  <div id="doc-kop-tagline" style="font-size:10.3pt;font-weight:800;color:#0066FF;line-height:1.12;">KONTRAKTOR MEP, PERDAGANGAN UMUM, INSTALATIR LISTRIK &amp; AUTOMATION</div>
-                  <div id="doc-kop-address" style="font-size:10pt;color:#334155;line-height:1.15;margin-top:1px;">Jl. Danau Toba No. 29, Desa Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214</div>
-                  <div id="doc-kop-contact" style="font-size:10pt;color:#334155;line-height:1.15;">Telp/WA <b style="color:#1B365D;">0812-3645-4525 / +62 818-0558-0462</b> &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">cv.trihastatunggalindo@gmail.com</b> &bull; trihastatunggalindo@yahoo.com</div>
+              <div style="border-bottom:3px double #1B365D;padding-bottom:6px;margin-bottom:11px;display:flex;align-items:stretch;gap:12px;">
+                <div class="logo-slot" style="width:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1px;min-width:0;flex:1;">
+                  <div id="doc-kop-company" style="font-size:17.5pt;font-weight:800;color:#1B365D;letter-spacing:0.35px;line-height:1.04;">NAMA PERUSAHAAN ANDA</div>
+                  <div id="doc-kop-tagline" style="font-size:10.3pt;font-weight:800;color:#0369a1;line-height:1.1;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</div>
+                  <div id="doc-kop-address" style="font-size:10pt;color:#334155;line-height:1.12;margin-top:1px;">Alamat Lengkap Perusahaan Anda</div>
+                  <div id="doc-kop-contact" style="font-size:10pt;color:#334155;line-height:1.12;">Telp/WA <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">email@perusahaan.com</b></div>
                 </div>
               </div>
 
@@ -2312,7 +2430,7 @@
 
               <div style="font-size:11pt;line-height:1.55;text-align:justify;margin:10px 0;">
                 <p style="margin:0 0 8px 0;">
-                  Pada hari ini, <strong id="doc-ba-day">Senin</strong> tanggal <strong id="doc-ba-date">14</strong> bulan <strong id="doc-ba-month">Desember</strong> tahun <strong id="doc-ba-year">2026</strong>, bertempat di <strong id="doc-ba-loc-inline">........................................</strong>, telah dilaksanakan pengujian tahanan isolasi (<em>Insulation Resistance / Megger Test</em>) untuk pekerjaan <strong>ELEKTRIKAL</strong> oleh tim teknis <strong id="doc-ba-company-inline">CV. TRI HASTA TUNGGALINDO</strong> menggunakan alat ukur standar sesuai spesifikasi.
+                  Pada hari ini, <strong id="doc-ba-day">Senin</strong> tanggal <strong id="doc-ba-date">14</strong> bulan <strong id="doc-ba-month">Desember</strong> tahun <strong id="doc-ba-year">2026</strong>, bertempat di <strong id="doc-ba-loc-inline">........................................</strong>, telah dilaksanakan pengujian tahanan isolasi (<em>Insulation Resistance / Megger Test</em>) untuk pekerjaan <strong>ELEKTRIKAL</strong> oleh tim teknis <strong id="doc-ba-company-inline">NAMA PERUSAHAAN ANDA</strong> menggunakan alat ukur standar sesuai spesifikasi.
                 </p>
                 <p style="margin:0;">
                   Pengujian dilakukan pada titik-titik jalur dan grouping instalasi terlampir guna memastikan nilai tahanan isolasi penghantar memenuhi persyaratan keselamatan instalasi listrik sesuai standar PUIL 2011 / IEC 60364-6.
@@ -2336,7 +2454,7 @@
                     <td id="doc-meter-brand" style="font-weight:800;padding:5px;">Kyoritsu</td>
                     <td id="doc-meter-model" style="font-weight:800;padding:5px;">3005A</td>
                     <td id="doc-meter-cap" style="font-weight:800;padding:5px;">1000 M&Omega;</td>
-                    <td id="doc-meter-sn" style="font-weight:800;padding:5px;">W0361755</td>
+                    <td id="doc-meter-sn" style="font-weight:800;padding:5px;">-</td>
                     <td id="doc-meter-dur" style="font-weight:800;color:#1B365D;padding:5px;">1 mnt</td>
                     <td id="doc-meter-cal" style="font-weight:700;padding:5px;font-size:9pt;">-</td>
                   </tr>
@@ -2360,7 +2478,7 @@
               <table class="doc-table" style="font-size:10pt;text-align:center;">
                 <thead>
                   <tr>
-                    <th style="width:50%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">CV. TRI HASTA TUNGGALINDO</strong></th>
+                    <th style="width:50%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">NAMA PERUSAHAAN ANDA</strong></th>
                     <th style="width:50%;padding:6px;">Mengetahui &amp; Menyetujui,<br /><strong>Pengawas Lapangan / Klien</strong></th>
                   </tr>
                 </thead>
@@ -2371,7 +2489,7 @@
                   </tr>
                   <tr>
                     <td style="padding:6px;">
-                      <div id="doc-ba-inspector" style="font-weight:800;text-decoration:underline;">I Putu Angga Sastrawan</div>
+                      <div id="doc-ba-inspector" style="font-weight:800;text-decoration:underline;">( .................................................. )</div>
                       <div id="doc-ba-inspector-role" style="font-size:10pt;color:#475569;margin-top:2px;">Pemeriksa / Electrical Engineer</div>
                     </td>
                     <td style="padding:6px;">
@@ -2383,7 +2501,7 @@
               </table>
             </div>
             <div class="doc-footer">
-              <span id="doc-ba-footer-company">CV. TRI HASTA TUNGGALINDO — Berita Acara Pengujian Tahanan Isolasi (Megger Test)</span>
+              <span id="doc-ba-footer-company">NAMA PERUSAHAAN ANDA — Berita Acara Pengujian Tahanan Isolasi (Megger Test)</span>
               <span class="page-num-label">Halaman 1 dari 3</span>
             </div>
           </section>
@@ -2396,29 +2514,29 @@
 
         </div>
       </div>
+
+      <!-- DOCKED NON-FLOATING FOOTER STATUS STRIP -->
+      <footer class="app-statusbar no-print" role="status" aria-live="polite">
+        <div class="sb-group">
+          <span class="sb-item" title="Status penyimpanan otomatis draft">
+            <span class="sb-dot"></span>
+            <span id="save-status-text" class="sb-save-text">Siap</span>
+          </span>
+          <span class="sb-sep"></span>
+          <span class="sb-mono" id="toolbar-active-ba" title="Nomor Berita Acara aktif">001/BA-MEGGER/MEP/XII/2026</span>
+        </div>
+        <div class="sb-group">
+          <span class="sb-meta" id="sb-doc-meta">3 Fasa &bull; 3 Lembar A4</span>
+          <span class="sb-sep"></span>
+          <button type="button" id="sb-ota-btn" class="sb-btn" title="Klik untuk cek pembaruan online dari GitHub">
+            <span class="sb-ota-dot"></span>
+            <span>OTA</span>
+          </button>
+          <span class="sb-ver" id="sb-app-version">v1.3.14</span>
+        </div>
+      </footer>
     </main>
   </div>
-
-  <!-- FLOATING STATUS HUD CARD -->
-  <aside class="app-statusbar no-print" role="status" aria-live="polite">
-    <div class="sb-row">
-      <span class="sb-item" title="Status penyimpanan otomatis draft">
-        <span class="sb-dot"></span>
-        <span id="save-status-text" class="sb-save-text">Siap</span>
-      </span>
-      <span class="sb-item">
-        <button type="button" id="sb-ota-btn" class="sb-btn" title="Klik untuk cek pembaruan online dari GitHub">
-          <span class="sb-ota-dot"></span>
-          <span>OTA</span>
-        </button>
-        <span class="sb-ver" id="sb-app-version">v1.3.8</span>
-      </span>
-    </div>
-    <div class="sb-doc-strip">
-      <span class="sb-mono" id="toolbar-active-ba" title="Nomor Berita Acara aktif">001/BA-MEGGER/MEP/XII/2026</span>
-      <span class="sb-meta" id="sb-doc-meta">3 Fasa &bull; 3 Lembar A4</span>
-    </div>
-  </aside>
 
   <!-- ==================== MODAL 1: PENGATURAN APLIKASI (4 TAB) ==================== -->
   <div id="settings-modal" class="modal-backdrop no-print">
@@ -2449,8 +2567,8 @@
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button type="button" id="btn-settings-upload-logo" class="btn btn-navy btn-sm">Ganti Logo Perusahaan</button>
-                  <button type="button" id="btn-settings-reset-logo" class="btn btn-outline btn-sm">Gunakan Logo Standar THT</button>
+                  <button type="button" id="btn-settings-upload-logo" class="btn btn-navy btn-sm">Unggah Logo Perusahaan</button>
+                  <button type="button" id="btn-settings-reset-logo" class="btn btn-outline btn-sm">Gunakan Logo Standar</button>
                 </div>
                 <div class="field-hint">Logo otomatis tampil di Kop Berita Acara, Header Form Megger, dan Lampiran Foto.</div>
               </div>
@@ -2488,7 +2606,7 @@
               <div><label class="field-label" for="set-meterCap">Kapasitas Ukur</label><input type="text" id="set-meterCap" class="input-ctrl" placeholder="1000 MΩ" /></div>
             </div>
             <div class="grid-2">
-              <div><label class="field-label" for="set-meterSn">Nomor Seri (S/N)</label><input type="text" id="set-meterSn" class="input-ctrl" placeholder="W0361755" /></div>
+              <div><label class="field-label" for="set-meterSn">Nomor Seri (S/N)</label><input type="text" id="set-meterSn" class="input-ctrl" placeholder="Contoh: SN-123456" /></div>
               <div><label class="field-label" for="set-meterDur">Waktu Pengujian per Titik</label><input type="text" id="set-meterDur" class="input-ctrl" placeholder="1 mnt" /></div>
             </div>
             <div class="grid-2">
@@ -2568,9 +2686,9 @@
               <button type="button" id="btn-settings-check-update" class="btn btn-navy btn-sm">Cek Update Sekarang</button>
             </div>
             <div style="margin-top:8px;">
-              <label class="field-label" for="set-updateUrl">URL Sumber Update Online (latest.json) &mdash; Opsional</label>
-              <input type="text" id="set-updateUrl" class="input-ctrl" placeholder="Kosongkan untuk pakai folder lokal MeggerUpdate (atau isi https://.../latest.json)" />
-              <div class="field-hint">Kosong = cek otomatis dari folder lokal <code>MeggerUpdate</code>. Jika diisi URL, aplikasi cek online dulu lalu fallback ke lokal.</div>
+              <label class="field-label" for="set-updateUrl">URL Sumber Update Kustom (latest.json) &mdash; Opsional</label>
+              <input type="text" id="set-updateUrl" class="input-ctrl" placeholder="Kosongkan untuk otomatis pakai server OTA GitHub resmi" />
+              <div class="field-hint">Kosong = cek otomatis dari server OTA GitHub resmi aplikasi (fallback ke folder lokal <code>MeggerUpdate</code> jika offline).</div>
             </div>
           </div>
 
@@ -2599,15 +2717,15 @@
             <table class="kbd-table">
               <tr><td><strong>Ctrl + P</strong></td><td>Export Laporan ke PDF A4</td><td><strong>Ctrl + N</strong></td><td>Simpan &amp; Buat Nomor Baru</td></tr>
               <tr><td><strong>Ctrl + S</strong></td><td>Simpan Draft / Proyek</td><td><strong>Ctrl + O</strong></td><td>Buka File Proyek (.json)</td></tr>
-              <tr><td><strong>Ctrl + H</strong></td><td>Buka Riwayat &amp; Arsip</td><td><strong>Ctrl + B</strong></td><td>Mode Fokus Preview A4</td></tr>
-              <tr><td><strong>Ctrl + ,</strong></td><td>Buka Pengaturan Aplikasi</td><td><strong>Esc</strong></td><td>Tutup Jendela Dialog / Menu</td></tr>
+              <tr><td><strong>Ctrl + H</strong></td><td>Buka Riwayat &amp; Arsip</td><td><strong>Ctrl + ,</strong></td><td>Buka Pengaturan Aplikasi</td></tr>
+              <tr><td><strong>Esc</strong></td><td>Tutup Jendela Dialog / Menu</td><td></td><td></td></tr>
             </table>
           </div>
         </div>
       </div>
 
       <div class="modal-foot">
-        <button type="button" id="btn-settings-reset-defaults" class="btn btn-outline btn-sm">Kembalikan Standar CV. THT</button>
+        <button type="button" id="btn-settings-reset-defaults" class="btn btn-outline btn-sm">Reset ke Pengaturan Awal</button>
         <button type="button" id="btn-settings-save" class="btn btn-navy btn-sm">Simpan &amp; Terapkan Pengaturan</button>
       </div>
     </div>
@@ -2783,6 +2901,131 @@
     </div>
   </div>
 
+  <!-- SINGLE LINE DIAGRAM (SLD) BUILDER MODAL -->
+  <div id="sld-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal-box sld-modal-box">
+      <div class="sld-topbar">
+        <div class="sld-brand">
+          <div class="sld-badge-ico">SLD</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#1B365D;line-height:1.15;">Single Line Diagram (SLD) Builder</div>
+            <div style="font-size:10.5px;color:#64748b;">Bangun SLD dari 0 &bull; Standar IEC 60617 / PUIL &bull; Legenda, Rekap Fasa &amp; Etiket PDF Landscape</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <button type="button" id="btn-sld-svg" class="btn btn-outline btn-sm">Unduh SVG</button>
+          <button type="button" id="btn-sld-print" class="btn btn-outline btn-sm">Cetak SLD</button>
+          <button type="button" id="btn-sld-pdf" class="btn btn-navy btn-sm">Simpan PDF SLD (Landscape)</button>
+          <button type="button" id="btn-sld-close" class="btn btn-outline btn-sm" title="Tutup">&times; Tutup</button>
+        </div>
+      </div>
+      <div class="sld-workspace">
+        <aside class="sld-sidebar">
+          <div class="sld-sidebar-head">
+            <button type="button" id="btn-sld-blank" class="btn btn-outline btn-xs" title="Kosongkan cabang untuk mulai dari 0">Mulai dari 0</button>
+            <button type="button" id="btn-sld-import" class="btn btn-navy btn-xs" title="Tarik data lokasi, panel, &amp; group dari laporan Megger aktif">Tarik Data Megger</button>
+            <button type="button" id="btn-sld-3p" class="btn btn-outline btn-xs">Contoh 3P</button>
+            <button type="button" id="btn-sld-1p" class="btn btn-outline btn-xs">Contoh 1P</button>
+          </div>
+          <div class="sld-sidebar-body">
+            <div class="sld-card">
+              <h4 class="sld-card-title">A. Etiket Gambar Teknik (Title Block)</h4>
+              <div class="sld-g2">
+                <div><label class="sld-lbl">Nama Perusahaan</label><input type="text" id="sld-company" /></div>
+                <div><label class="sld-lbl">Proyek / Lokasi</label><input type="text" id="sld-project" /></div>
+              </div>
+              <div class="sld-g2">
+                <div><label class="sld-lbl">Judul Gambar</label><input type="text" id="sld-title" /></div>
+                <div><label class="sld-lbl">Nomor Gambar</label><input type="text" id="sld-docno" /></div>
+              </div>
+              <div class="sld-g3">
+                <div><label class="sld-lbl">Digambar Oleh</label><input type="text" id="sld-drawn" /></div>
+                <div><label class="sld-lbl">Diperiksa</label><input type="text" id="sld-checked" /></div>
+                <div><label class="sld-lbl">Revisi / Skala</label><input type="text" id="sld-rev" /></div>
+              </div>
+            </div>
+
+            <div class="sld-card">
+              <h4 class="sld-card-title">B. Sumber, Incoming &amp; Panel Utama</h4>
+              <div class="sld-g2">
+                <div>
+                  <label class="sld-lbl">Sumber Listrik</label>
+                  <select id="sld-source">
+                    <option value="PLN">PLN (Grid Utama)</option>
+                    <option value="PLN + Genset (ATS)">PLN + Genset (ATS/COS)</option>
+                    <option value="Trafo Distribusi">Trafo Distribusi 20kV/400V</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="sld-lbl">Sistem Instalasi</label>
+                  <select id="sld-phase">
+                    <option value="3 Phase">3 Phase (380/220 V)</option>
+                    <option value="1 Phase">1 Phase (220 V)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sld-g2">
+                <div><label class="sld-lbl">Daya Kontrak / Kapasitas</label><input type="text" id="sld-power" /></div>
+                <div><label class="sld-lbl">Kabel Incoming</label><input type="text" id="sld-inc-cable" /></div>
+              </div>
+              <div class="sld-g3">
+                <div>
+                  <label class="sld-lbl">Main Breaker</label>
+                  <select id="sld-main-type">
+                    <option value="MCCB">MCCB</option>
+                    <option value="MCB">MCB</option>
+                    <option value="ACB">ACB</option>
+                  </select>
+                </div>
+                <div><label class="sld-lbl">Rating (A/Pole)</label><input type="text" id="sld-main-rating" /></div>
+                <div><label class="sld-lbl">Breaking (kA)</label><input type="text" id="sld-main-ka" /></div>
+              </div>
+              <div class="sld-g2">
+                <div><label class="sld-lbl">Nama Panel / Busbar</label><input type="text" id="sld-busbar" /></div>
+                <div><label class="sld-lbl">Nilai Grounding PE</label><input type="text" id="sld-ground-val" /></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:9px;padding-top:2px;">
+                <label class="sld-chk"><input type="checkbox" id="sld-chk-kwh" checked /> kWh Meter</label>
+                <label class="sld-chk"><input type="checkbox" id="sld-chk-spd" checked /> SPD / Arrester</label>
+                <label class="sld-chk"><input type="checkbox" id="sld-chk-meter" checked /> Pilot Lamp &amp; V/A Meter</label>
+                <label class="sld-chk"><input type="checkbox" id="sld-chk-ground" checked /> Grounding PE</label>
+              </div>
+            </div>
+
+            <div class="sld-card">
+              <h4 class="sld-card-title">
+                <span>C. Cabang Outgoing / Sub-Panel (<span id="sld-branch-count">0</span>)</span>
+                <button type="button" id="btn-sld-add-branch" class="btn btn-navy btn-xs">+ Tambah Cabang</button>
+              </h4>
+              <div id="sld-branches-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+            </div>
+
+            <div class="sld-card">
+              <h4 class="sld-card-title">D. Kelengkapan Cetak PDF</h4>
+              <label class="sld-chk"><input type="checkbox" id="sld-chk-legend" checked /> Tampilkan Kotak Legenda &amp; Simbol</label>
+              <label class="sld-chk"><input type="checkbox" id="sld-chk-summary" checked /> Tampilkan Rekap Daya &amp; Keseimbangan Fasa</label>
+              <label class="sld-chk"><input type="checkbox" id="sld-chk-titleblock" checked /> Tampilkan Etiket Gambar Teknik (Title Block)</label>
+            </div>
+          </div>
+        </aside>
+        <div class="sld-preview-pane">
+          <div class="sld-preview-bar">
+            <div style="font-size:11.5px;font-weight:700;color:#1B365D;">Live Vector Preview (A4 Landscape &mdash; 297 &times; 210 mm)</div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="font-size:11px;color:#64748b;font-weight:700;">Zoom:</span>
+              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.70">70%</button>
+              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.85">85%</button>
+              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1">100%</button>
+            </div>
+          </div>
+          <div class="sld-preview-scroll">
+            <div class="sld-sheet-frame" id="sld-sheet-frame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast-banner" class="toast-banner no-print"></div>
 
@@ -2800,25 +3043,25 @@
       var PHOTO_MAX_ROWS = 20;
 
       var DEFAULT_SETTINGS = {
-        companyName: 'CV. TRI HASTA TUNGGALINDO',
-        companyTagline: 'KONTRAKTOR MEP, PERDAGANGAN UMUM, INSTALATIR LISTRIK & AUTOMATION',
-        companyAddress: 'Jl. Danau Toba No. 29, Desa Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214',
-        companyPhone: '0812-3645-4525 / +62 818-0558-0462',
-        companyEmail: 'cv.trihastatunggalindo@gmail.com \u2022 trihastatunggalindo@yahoo.com',
+        companyName: 'NAMA PERUSAHAAN ANDA',
+        companyTagline: 'KONTRAKTOR MEP, INSTALATIR LISTRIK & PENGUJIAN INSTALASI',
+        companyAddress: 'Alamat Lengkap Perusahaan Anda',
+        companyPhone: '08xx-xxxx-xxxx',
+        companyEmail: 'email@perusahaan.com',
         baCode: 'BA-MEGGER/MEP',
         meggerCode: 'TES-MEGGER/MEP',
         companyLogo: '',
         meterBrand: 'Kyoritsu',
         meterModel: '3005A',
         meterCap: '1000 M\u03a9',
-        meterSn: 'W0361755',
+        meterSn: '',
         meterDur: '1 mnt',
         meterCalNo: '',
         meterCalExp: '',
         meterPresets: [
-          { brand: 'Kyoritsu', model: '3005A', cap: '1000 M\u03a9', sn: 'W0361755', dur: '1 mnt', calNo: '', calExp: '' }
+          { brand: 'Kyoritsu', model: '3005A', cap: '1000 M\u03a9', sn: '', dur: '1 mnt', calNo: '', calExp: '' }
         ],
-        defaultInspector: 'I Putu Angga Sastrawan',
+        defaultInspector: '',
         inspectorRole: 'Pemeriksa / Electrical Engineer',
         witnessRole: 'Perwakilan Pemilik Proyek / Pengawas',
         defaultSigInspector: '',
@@ -2888,16 +3131,13 @@
           }
         },
         LOGO_SVG:
-          '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">' +
-            '<rect x="4" y="4" width="192" height="192" fill="#FFFFFF" stroke="#0066FF" stroke-width="8"/>' +
-            '<polygon points="100,24 176,154 24,154" fill="#F23805" stroke="#F23805" stroke-width="4" stroke-linejoin="round"/>' +
-            '<polygon points="100,52 122,90 100,103 78,90" fill="#FFFFFF"/>' +
-            '<polygon points="69,105 93,119 93,140 48,140" fill="#FFFFFF"/>' +
-            '<polygon points="131,105 152,140 107,140 107,119" fill="#FFFFFF"/>' +
-            '<line x1="100" y1="108" x2="100" y2="152" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>' +
-            '<line x1="100" y1="108" x2="64" y2="87" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>' +
-            '<line x1="100" y1="108" x2="136" y2="87" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>' +
-            '<text x="100" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11.2" fill="#F23805">CV. TRI HASTA TUNGGALINDO</text>' +
+          '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;max-height:70px;display:block;">' +
+            '<rect x="8" y="8" width="184" height="184" rx="32" fill="#1B365D"/>' +
+            '<path d="M 46 122 A 56 56 0 0 1 100 44" fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round"/>' +
+            '<path d="M 100 44 A 56 56 0 0 1 154 122" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="round"/>' +
+            '<polygon points="108,58 76,105 98,105 88,144 126,95 103,95" fill="#FACC15"/>' +
+            '<rect x="54" y="148" width="92" height="26" rx="8" fill="rgba(255,255,255,0.16)"/>' +
+            '<text x="100" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF">M\u03a9</text>' +
           '</svg>'
       };
 
@@ -3233,7 +3473,7 @@
         createDefault: function (seq) {
           var cfg = this.settings || this.loadSettings();
           var prevLogo = cfg.companyLogo || (this.state && this.state.customLogo) || '';
-          var prevInsp = cfg.defaultInspector || (this.state && this.state.inspectorName) || 'I Putu Angga Sastrawan';
+          var prevInsp = cfg.defaultInspector || (this.state && this.state.inspectorName) || '';
           var prevSigI = cfg.defaultSigInspector || (this.state && this.state.sigInspector) || '';
           var td = this.todayFields();
           var g3 = ['Panel MDP', 'Panel SDP Lt. 1'];
@@ -4168,7 +4408,7 @@
 
           var loc = (s.location || '').trim();
           var locHtml = loc ? esc(loc) : '<span style="color:#94a3b8;font-style:italic;">................................................................................</span>';
-          var insp = esc((s.inspectorName || '').trim() || cfg.defaultInspector || 'I Putu Angga Sastrawan');
+          var insp = esc((s.inspectorName || '').trim() || cfg.defaultInspector || '( .................................................. )');
           var wit = (s.witnessName || '').trim() ? '( ' + esc(s.witnessName.trim()) + ' )' : '( .................................................. )';
 
           // Dynamic Kop & Meter on Sheet 1
@@ -4186,7 +4426,7 @@
           $('doc-meter-brand').textContent = cfg.meterBrand || 'Kyoritsu';
           $('doc-meter-model').textContent = cfg.meterModel || '3005A';
           $('doc-meter-cap').textContent = cfg.meterCap || '1000 M\u03a9';
-          $('doc-meter-sn').textContent = cfg.meterSn || 'W0361755';
+          $('doc-meter-sn').textContent = cfg.meterSn || '-';
           $('doc-meter-dur').textContent = cfg.meterDur || '1 mnt';
           var calParts = [];
           if (cfg.meterCalNo) calParts.push(cfg.meterCalNo);
@@ -4262,7 +4502,7 @@
             inspRole: inspRole,
             witRole: witRole,
             locHtml: loc ? esc(loc) : '<span style="color:#94a3b8;font-style:italic;">................................................................................</span>',
-            insp: esc((s.inspectorName || '').trim() || cfg.defaultInspector || 'I Putu Angga Sastrawan'),
+            insp: esc((s.inspectorName || '').trim() || cfg.defaultInspector || '( .................................................. )'),
             wit: (s.witnessName || '').trim() ? '( ' + esc(s.witnessName.trim()) + ' )' : '( .................................................. )'
           };
         },
@@ -4518,6 +4758,615 @@
             window.print();
             setTimeout(function () { document.title = orig; }, 1000);
           }, 120);
+        }
+      };
+
+      /* 6A. SINGLE LINE DIAGRAM (SLD) BUILDER MODULE */
+      var SLDBuilder = {
+        data: null,
+        zoom: 0.85,
+        _bound: false,
+
+        sample3P: function () {
+          var cfg = Store.settings || {};
+          var st = Store.state || {};
+          return {
+            company: cfg.companyName || 'NAMA PERUSAHAAN ANDA',
+            project: st.location || 'Gedung Operasional Utama (LVMDP)',
+            title: 'SINGLE LINE DIAGRAM (SLD)',
+            docno: 'SLD-' + (Store.baNo ? Store.baNo() : '001/MEP/2026'),
+            drawn: st.inspectorName || cfg.defaultInspector || 'Electrical Engineer',
+            checked: st.witnessName || 'Pengawas / Klien',
+            rev: 'Rev. 00 / NTS',
+            source: 'PLN + Genset (ATS)',
+            phase: '3 Phase',
+            power: st.dayaTerpasang || '33.000 VA (380/220V)',
+            incCable: 'NYY 4x16 mm²',
+            mainType: 'MCCB',
+            mainRating: st.mcbUtama || '63A / 3P',
+            mainKa: '18 kA',
+            busbar: (st.panelCode ? ('PANEL ' + st.panelCode + ' — ') : 'PANEL UTAMA LVMDP — ') + 'Cu Busbar R-S-T-N-PE',
+            groundVal: 'PE ≤ 2 Ω',
+            showKwh: true, showSpd: true, showMeter: true, showGround: true,
+            showLegend: true, showSummary: true, showTitleblock: true,
+            branches: [
+              { name: 'SDP Lantai 1', prot: 'MCCB', rating: '32A/3P', phase: 'R-S-T', cable: 'NYY 4x6 mm²', va: 11000, load: 'Sub-Panel' },
+              { name: 'SDP Lantai 2', prot: 'MCB', rating: '25A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 8500, load: 'Sub-Panel' },
+              { name: 'Pompa Hydrant', prot: 'Kontaktor+TOR', rating: '20A/3P', phase: 'R-S-T', cable: 'NYY 4x4 mm²', va: 5500, load: 'Motor' },
+              { name: 'Stop Kontak Umum', prot: 'RCBO', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 2200, load: 'Stop Kontak' },
+              { name: 'Penerangan Lt. 1', prot: 'MCB', rating: '10A/1P', phase: 'S', cable: 'NYM 3x1.5 mm²', va: 1400, load: 'Penerangan' },
+              { name: 'AC Split Ruang', prot: 'ELCB/RCCB', rating: '20A/30mA', phase: 'T', cable: 'NYM 3x2.5 mm²', va: 2600, load: 'AC' }
+            ]
+          };
+        },
+
+        sample1P: function () {
+          var base = this.sample3P();
+          return Object.assign(base, {
+            project: (Store.state && Store.state.location) || 'Rumah Tinggal / Ruko 2 Lantai',
+            source: 'PLN',
+            phase: '1 Phase',
+            power: (Store.state && Store.state.dayaTerpasang) || '5.500 VA (220V)',
+            incCable: 'NYY 3x6 mm²',
+            mainType: 'MCB',
+            mainRating: (Store.state && Store.state.mcbUtama) || '25A / 1P',
+            mainKa: '6 kA',
+            busbar: 'PHB UTAMA — 1 Phase L-N-PE',
+            groundVal: 'PE ≤ 5 Ω',
+            showMeter: false,
+            branches: [
+              { name: 'Stop Kontak Lt. 1', prot: 'RCBO', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1800, load: 'Stop Kontak' },
+              { name: 'Penerangan Utama', prot: 'MCB', rating: '6A/1P', phase: 'R', cable: 'NYM 3x1.5 mm²', va: 650, load: 'Penerangan' },
+              { name: 'AC Kamar 1 & 2', prot: 'MCB', rating: '16A/1P', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1600, load: 'AC' },
+              { name: 'Pompa Air & Heater', prot: 'ELCB/RCCB', rating: '16A/30mA', phase: 'R', cable: 'NYM 3x2.5 mm²', va: 1200, load: 'Motor' }
+            ]
+          });
+        },
+
+        importFromMegger: function () {
+          var s = Store.state || {};
+          var cfg = Store.settings || {};
+          var is1P = s.phaseType === '1 Phase';
+          var grps = is1P ? (s.meggerGroups1P || []) : (s.meggerGroups3P || []);
+          var branches = grps.map(function (g, i) {
+            var nm = g.groupName || ('Jalur ' + (i + 1));
+            var low = nm.toLowerCase();
+            var load = 'Sub-Panel';
+            if (low.indexOf('lampu') > -1 || low.indexOf('penerangan') > -1) load = 'Penerangan';
+            else if (low.indexOf('stop') > -1 || low.indexOf('kontak') > -1) load = 'Stop Kontak';
+            else if (low.indexOf('ac') > -1 || low.indexOf('chiller') > -1) load = 'AC';
+            else if (low.indexOf('pompa') > -1 || low.indexOf('motor') > -1 || low.indexOf('hydrant') > -1) load = 'Motor';
+            else if (low.indexOf('spare') > -1 || low.indexOf('cadangan') > -1) load = 'Spare';
+            var cable = (g.cableType === 'Lainnya' && g.cableCustom) ? g.cableCustom : (g.cableType || (is1P ? 'NYM 3x2.5 mm²' : 'NYY 4x6 mm²'));
+            var isPanelOr3P = !is1P && (load === 'Sub-Panel' || load === 'Motor');
+            return {
+              name: nm,
+              prot: isPanelOr3P ? 'MCCB' : (load === 'Stop Kontak' ? 'RCBO' : 'MCB'),
+              rating: isPanelOr3P ? '32A/3P' : (load === 'Penerangan' ? '10A/1P' : '16A/1P'),
+              phase: is1P ? 'R' : (isPanelOr3P ? 'R-S-T' : ['R', 'S', 'T'][i % 3]),
+              cable: cable,
+              va: isPanelOr3P ? 6600 : (load === 'Penerangan' ? 1000 : 1800),
+              load: load
+            };
+          });
+          this.data = Object.assign(this.sample3P(), {
+            company: cfg.companyName || 'NAMA PERUSAHAAN ANDA',
+            project: s.location || 'Lokasi Proyek',
+            title: 'SINGLE LINE DIAGRAM (SLD)',
+            docno: 'SLD-' + (Store.baNo ? Store.baNo() : '001/MEP'),
+            drawn: s.inspectorName || cfg.defaultInspector || 'Electrical Engineer',
+            checked: s.witnessName || 'Pengawas / Klien',
+            source: 'PLN',
+            phase: is1P ? '1 Phase' : '3 Phase',
+            power: s.dayaTerpasang || (is1P ? '5.500 VA (220V)' : '33.000 VA (380/220V)'),
+            incCable: is1P ? 'NYY 3x6 mm²' : 'NYY 4x16 mm²',
+            mainType: is1P ? 'MCB' : 'MCCB',
+            mainRating: s.mcbUtama || (is1P ? '25A / 1P' : '63A / 3P'),
+            mainKa: is1P ? '6 kA' : '18 kA',
+            busbar: (s.panelCode ? ('PANEL ' + s.panelCode) : (is1P ? 'PHB UTAMA' : 'PANEL UTAMA LVMDP')) + (is1P ? ' — 1P L-N-PE' : ' — Cu Busbar R-S-T-N-PE'),
+            groundVal: (s.groundingValue ? (s.groundingValue + ' Ω') : 'PE ≤ 5 Ω'),
+            showMeter: !is1P,
+            branches: branches
+          });
+          this.saveState();
+          this.syncInputs();
+          App.toast('Data lokasi, panel & ' + branches.length + ' jalur berhasil ditarik dari laporan Megger.');
+        },
+
+        ensureData: function () {
+          if (Store.state && Store.state.sldData && typeof Store.state.sldData === 'object') {
+            this.data = Store.state.sldData;
+          } else if (!this.data) {
+            this.data = (Store.state && Store.state.phaseType === '1 Phase') ? this.sample1P() : this.sample3P();
+            if (Store.state) Store.state.sldData = this.data;
+          }
+          if (!Array.isArray(this.data.branches)) this.data.branches = [];
+          return this.data;
+        },
+
+        saveState: function () {
+          if (Store.state && this.data) {
+            Store.state.sldData = this.data;
+            Store.saveDraft();
+          }
+        },
+
+        openModal: function () {
+          this.ensureData();
+          this.syncInputs();
+          if ($('sld-sheet-frame')) $('sld-sheet-frame').style.transform = 'scale(' + this.zoom + ')';
+          $('sld-modal').classList.add('open');
+        },
+
+        closeModal: function () {
+          $('sld-modal').classList.remove('open');
+        },
+
+        phaseColor: function (p) {
+          if (p === 'R') return '#dc2626';
+          if (p === 'S') return '#d97706';
+          if (p === 'T') return '#0f172a';
+          return '#1B365D';
+        },
+
+        syncInputs: function () {
+          var d = this.ensureData();
+          var pairs = [
+            ['sld-company', 'company'], ['sld-project', 'project'], ['sld-title', 'title'],
+            ['sld-docno', 'docno'], ['sld-drawn', 'drawn'], ['sld-checked', 'checked'],
+            ['sld-rev', 'rev'], ['sld-source', 'source'], ['sld-phase', 'phase'],
+            ['sld-power', 'power'], ['sld-inc-cable', 'incCable'], ['sld-main-type', 'mainType'],
+            ['sld-main-rating', 'mainRating'], ['sld-main-ka', 'mainKa'], ['sld-busbar', 'busbar'],
+            ['sld-ground-val', 'groundVal']
+          ];
+          pairs.forEach(function (p) { if ($(p[0])) $(p[0]).value = d[p[1]] || ''; });
+          var checks = [
+            ['sld-chk-kwh', 'showKwh'], ['sld-chk-spd', 'showSpd'], ['sld-chk-meter', 'showMeter'],
+            ['sld-chk-ground', 'showGround'], ['sld-chk-legend', 'showLegend'],
+            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock']
+          ];
+          checks.forEach(function (c) { if ($(c[0])) $(c[0]).checked = !!d[c[1]]; });
+          this.renderBranchEditor();
+          this.renderSvg();
+        },
+
+        renderBranchEditor: function () {
+          var d = this.ensureData();
+          if ($('sld-branch-count')) $('sld-branch-count').textContent = d.branches.length;
+          var wrap = $('sld-branches-list');
+          if (!wrap) return;
+          if (!d.branches.length) {
+            wrap.innerHTML = '<div style="text-align:center;padding:13px;color:#64748b;font-size:11px;border:1px dashed #cbd5e1;border-radius:8px;">Belum ada cabang outgoing. Klik <strong>+ Tambah Cabang</strong> atau <strong>Tarik Data Megger</strong>.</div>';
+            return;
+          }
+          var self = this;
+          wrap.innerHTML = d.branches.map(function (b, i) {
+            var col = self.phaseColor(b.phase);
+            var loadOpts = ['Sub-Panel', 'Penerangan', 'Stop Kontak', 'AC', 'Motor', 'Spare'].map(function (o) {
+              return '<option value="' + o + '"' + (b.load === o ? ' selected' : '') + '>' + o + '</option>';
+            }).join('');
+            var protOpts = ['MCB', 'MCCB', 'ELCB/RCCB', 'RCBO', 'Kontaktor+TOR'].map(function (o) {
+              return '<option value="' + o + '"' + (b.prot === o ? ' selected' : '') + '>' + o + '</option>';
+            }).join('');
+            var phOpts = ['R-S-T', 'R', 'S', 'T'].map(function (o) {
+              return '<option value="' + o + '"' + (b.phase === o ? ' selected' : '') + '>' + o + '</option>';
+            }).join('');
+            return '<div class="sld-branch-item" style="border-left-color:' + col + ';">' +
+              '<div class="sld-branch-head">' +
+                '<span class="sld-branch-badge" style="background:' + col + ';">G' + (i + 1) + ' &bull; ' + esc(b.phase) + '</span>' +
+                '<div style="display:flex;gap:4px;">' +
+                  '<button type="button" class="btn btn-outline btn-xs" data-act="up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>&uarr;</button>' +
+                  '<button type="button" class="btn btn-outline btn-xs" data-act="dn" data-i="' + i + '"' + (i === d.branches.length - 1 ? ' disabled' : '') + '>&darr;</button>' +
+                  '<button type="button" class="btn btn-danger btn-xs" data-act="del" data-i="' + i + '">Hapus</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="sld-g2">' +
+                '<div><label class="sld-lbl">Nama Jalur / Panel</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" /></div>' +
+                '<div><label class="sld-lbl">Tipe Beban</label><select data-f="load" data-i="' + i + '">' + loadOpts + '</select></div>' +
+              '</div>' +
+              '<div class="sld-g3">' +
+                '<div><label class="sld-lbl">Proteksi</label><select data-f="prot" data-i="' + i + '">' + protOpts + '</select></div>' +
+                '<div><label class="sld-lbl">Rating</label><input type="text" data-f="rating" data-i="' + i + '" value="' + esc(b.rating) + '" /></div>' +
+                '<div><label class="sld-lbl">Fasa</label><select data-f="phase" data-i="' + i + '">' + phOpts + '</select></div>' +
+              '</div>' +
+              '<div class="sld-g2">' +
+                '<div><label class="sld-lbl">Jenis &amp; Ukuran Kabel</label><input type="text" data-f="cable" data-i="' + i + '" value="' + esc(b.cable) + '" /></div>' +
+                '<div><label class="sld-lbl">Daya Beban (VA)</label><input type="number" min="0" step="100" data-f="va" data-i="' + i + '" value="' + (Number(b.va) || 0) + '" /></div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        },
+
+        breakerSymbolSvg: function (x, y, type, color) {
+          var isElcb = /elcb|rccb|rcbo/i.test(type || '');
+          var isMccb = /mccb|acb/i.test(type || '');
+          var isCont = /kontaktor/i.test(type || '');
+          var out = '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 10) + '" stroke="' + color + '" stroke-width="2"/>';
+          out += '<circle cx="' + x + '" cy="' + (y + 10) + '" r="2.2" fill="' + color + '"/>';
+          out += '<line x1="' + x + '" y1="' + (y + 10) + '" x2="' + (x - 8) + '" y2="' + (y + 30) + '" stroke="' + color + '" stroke-width="2.2"/>';
+          out += '<line x1="' + (x - 3) + '" y1="' + (y + 8) + '" x2="' + (x + 3) + '" y2="' + (y + 14) + '" stroke="' + color + '" stroke-width="1.6"/>';
+          out += '<line x1="' + (x + 3) + '" y1="' + (y + 8) + '" x2="' + (x - 3) + '" y2="' + (y + 14) + '" stroke="' + color + '" stroke-width="1.6"/>';
+          if (isMccb) out += '<rect x="' + (x - 11) + '" y="' + (y + 6) + '" width="22" height="28" rx="2" fill="none" stroke="' + color + '" stroke-width="1.2" stroke-dasharray="3,2"/>';
+          if (isElcb) {
+            out += '<ellipse cx="' + x + '" cy="' + (y + 36) + '" rx="8" ry="3.5" fill="none" stroke="#0284c7" stroke-width="1.6"/>';
+            out += '<line x1="' + (x + 8) + '" y1="' + (y + 36) + '" x2="' + (x + 12) + '" y2="' + (y + 20) + '" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="2,2"/>';
+          }
+          if (isCont) {
+            out += '<rect x="' + (x - 7) + '" y="' + (y + 34) + '" width="14" height="9" fill="#fff" stroke="' + color + '" stroke-width="1.4"/>';
+            out += '<text x="' + x + '" y="' + (y + 41) + '" text-anchor="middle" font-size="7" font-weight="800" fill="' + color + '">KM</text>';
+          }
+          out += '<circle cx="' + x + '" cy="' + (y + 32) + '" r="2.2" fill="' + color + '"/>';
+          out += '<line x1="' + x + '" y1="' + (y + 32) + '" x2="' + x + '" y2="' + (y + 46) + '" stroke="' + color + '" stroke-width="2"/>';
+          return out;
+        },
+
+        loadIconSvg: function (x, y, loadType, color) {
+          if (loadType === 'Motor') {
+            return '<circle cx="' + x + '" cy="' + (y + 15) + '" r="14" fill="#fff" stroke="' + color + '" stroke-width="2"/>' +
+              '<text x="' + x + '" y="' + (y + 19) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + color + '">M</text>';
+          }
+          if (loadType === 'Sub-Panel') {
+            return '<rect x="' + (x - 18) + '" y="' + (y + 2) + '" width="36" height="24" rx="3" fill="#eff6ff" stroke="' + color + '" stroke-width="2"/>' +
+              '<line x1="' + (x - 18) + '" y1="' + (y + 26) + '" x2="' + (x + 18) + '" y2="' + (y + 2) + '" stroke="' + color + '" stroke-width="1.2"/>';
+          }
+          if (loadType === 'Penerangan' || loadType === 'Lampu') {
+            return '<circle cx="' + x + '" cy="' + (y + 14) + '" r="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>' +
+              '<line x1="' + (x - 7) + '" y1="' + (y + 7) + '" x2="' + (x + 7) + '" y2="' + (y + 21) + '" stroke="#d97706" stroke-width="1.6"/>' +
+              '<line x1="' + (x + 7) + '" y1="' + (y + 7) + '" x2="' + (x - 7) + '" y2="' + (y + 21) + '" stroke="#d97706" stroke-width="1.6"/>';
+          }
+          if (loadType === 'AC') {
+            return '<rect x="' + (x - 16) + '" y="' + (y + 3) + '" width="32" height="20" rx="3" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>' +
+              '<text x="' + x + '" y="' + (y + 16) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#0891b2">AC</text>';
+          }
+          if (loadType === 'Stop Kontak') {
+            return '<path d="M ' + (x - 10) + ' ' + (y + 14) + ' A 10 10 0 0 1 ' + (x + 10) + ' ' + (y + 14) + '" fill="none" stroke="' + color + '" stroke-width="2"/>' +
+              '<line x1="' + (x - 12) + '" y1="' + (y + 14) + '" x2="' + (x + 12) + '" y2="' + (y + 14) + '" stroke="' + color + '" stroke-width="2"/>' +
+              '<line x1="' + (x - 4) + '" y1="' + (y + 14) + '" x2="' + (x - 4) + '" y2="' + (y + 23) + '" stroke="' + color + '" stroke-width="2"/>' +
+              '<line x1="' + (x + 4) + '" y1="' + (y + 14) + '" x2="' + (x + 4) + '" y2="' + (y + 23) + '" stroke="' + color + '" stroke-width="2"/>';
+          }
+          return '<polygon points="' + x + ',' + (y + 22) + ' ' + (x - 8) + ',' + (y + 8) + ' ' + (x + 8) + ',' + (y + 8) + '" fill="' + color + '"/>';
+        },
+
+        buildSvgMarkup: function () {
+          var d = this.ensureData();
+          var W = 1122, H = 793, busY = 300, busX1 = 110, busX2 = 1012, cx = 561;
+          var is3P = d.phase === '3 Phase';
+          var totVa = 0, vaR = 0, vaS = 0, vaT = 0;
+          d.branches.forEach(function (b) {
+            var v = Number(b.va) || 0;
+            totVa += v;
+            if (b.phase === 'R-S-T') { vaR += v / 3; vaS += v / 3; vaT += v / 3; }
+            else if (b.phase === 'R') vaR += v;
+            else if (b.phase === 'S') vaS += v;
+            else if (b.phase === 'T') vaT += v;
+          });
+          var estAmp = is3P ? (totVa / (1.732 * 380)) : (totVa / 220);
+          var svg = '<svg id="sld-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" font-family="Segoe UI, Arial, sans-serif">';
+          svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+          svg += '<rect x="16" y="16" width="' + (W - 32) + '" height="' + (H - 32) + '" fill="none" stroke="#1B365D" stroke-width="2.2"/>';
+          svg += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="#1B365D" stroke-width="0.9"/>';
+          ['1', '2', '3', '4', '5', '6'].forEach(function (n, idx) {
+            var gx = 22 + ((W - 44) / 6) * (idx + 0.5);
+            svg += '<text x="' + gx + '" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">' + n + '</text>';
+          });
+          ['A', 'B', 'C', 'D'].forEach(function (ch, idx) {
+            var gy = 22 + ((H - 44) / 4) * (idx + 0.5);
+            svg += '<text x="31" y="' + gy + '" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">' + ch + '</text>';
+          });
+
+          var hasGenset = String(d.source || '').indexOf('Genset') > -1;
+          if (hasGenset) {
+            svg += '<rect x="' + (cx - 165) + '" y="48" width="120" height="36" rx="5" fill="#eff6ff" stroke="#1B365D" stroke-width="2"/>';
+            svg += '<text x="' + (cx - 105) + '" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B365D">SUMBER PLN</text>';
+            svg += '<text x="' + (cx - 105) + '" y="77" text-anchor="middle" font-size="8.5" font-weight="600" fill="#0369a1">' + esc(d.power) + '</text>';
+            svg += '<rect x="' + (cx + 45) + '" y="48" width="120" height="36" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>';
+            svg += '<text x="' + (cx + 105) + '" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">GENSET (G)</text>';
+            svg += '<text x="' + (cx + 105) + '" y="77" text-anchor="middle" font-size="8.5" font-weight="600" fill="#92400e">Cadangan / Standby</text>';
+            svg += '<polyline points="' + (cx - 105) + ',84 ' + (cx - 105) + ',102 ' + (cx - 24) + ',102" fill="none" stroke="#1B365D" stroke-width="2"/>';
+            svg += '<polyline points="' + (cx + 105) + ',84 ' + (cx + 105) + ',102 ' + (cx + 24) + ',102" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>';
+            svg += '<rect x="' + (cx - 28) + '" y="91" width="56" height="22" rx="4" fill="#1B365D"/>';
+            svg += '<text x="' + cx + '" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ATS/COS</text>';
+            svg += '<line x1="' + cx + '" y1="113" x2="' + cx + '" y2="' + busY + '" stroke="#1B365D" stroke-width="2.4"/>';
+          } else {
+            svg += '<rect x="' + (cx - 95) + '" y="48" width="190" height="38" rx="6" fill="#eff6ff" stroke="#1B365D" stroke-width="2.2"/>';
+            svg += '<text x="' + cx + '" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#1B365D">' + esc(String(d.source || 'PLN').toUpperCase()) + '</text>';
+            svg += '<text x="' + cx + '" y="79" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0369a1">' + esc(d.power) + '</text>';
+            svg += '<line x1="' + cx + '" y1="86" x2="' + cx + '" y2="' + busY + '" stroke="#1B365D" stroke-width="2.4"/>';
+          }
+
+          if (d.showKwh) {
+            svg += '<circle cx="' + cx + '" cy="136" r="15" fill="#fff" stroke="#1B365D" stroke-width="2"/>';
+            svg += '<text x="' + cx + '" y="140" text-anchor="middle" font-size="9" font-weight="800" fill="#1B365D">kWh</text>';
+            svg += '<text x="' + (cx + 22) + '" y="140" font-size="8.5" font-weight="700" fill="#334155">kWh Meter (' + (is3P ? '3P' : '1P') + ')</text>';
+          }
+
+          var cabY = 178, slashCount = is3P ? 4 : 3;
+          for (var s = 0; s < slashCount; s++) {
+            var sy = cabY - 8 + s * 4.5;
+            svg += '<line x1="' + (cx - 6) + '" y1="' + (sy + 3) + '" x2="' + (cx + 6) + '" y2="' + (sy - 3) + '" stroke="#1B365D" stroke-width="1.5"/>';
+          }
+          svg += '<text x="' + (cx + 14) + '" y="' + (cabY + 2) + '" font-size="9.2" font-weight="700" fill="#0f172a">Kabel Incoming: ' + esc(d.incCable) + '</text>';
+
+          svg += this.breakerSymbolSvg(cx, 206, d.mainType, '#1B365D');
+          svg += '<text x="' + (cx + 20) + '" y="224" font-size="10" font-weight="800" fill="#1B365D">MAIN ' + esc(d.mainType) + ' ' + esc(d.mainRating) + '</text>';
+          svg += '<text x="' + (cx + 20) + '" y="237" font-size="8.5" font-weight="600" fill="#475569">Icu: ' + esc(d.mainKa) + ' &bull; ' + esc(d.phase) + '</text>';
+
+          if (d.showMeter) {
+            svg += '<line x1="' + cx + '" y1="268" x2="' + (cx - 115) + '" y2="268" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>';
+            svg += '<rect x="' + (cx - 210) + '" y="252" width="95" height="32" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>';
+            svg += '<text x="' + (cx - 162) + '" y="266" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1B365D">V / A / Hz Meter</text>';
+            svg += '<text x="' + (cx - 162) + '" y="278" text-anchor="middle" font-size="7.8" fill="#475569">Pilot Lamp R-S-T</text>';
+          }
+          if (d.showSpd) {
+            svg += '<line x1="' + cx + '" y1="268" x2="' + (cx + 125) + '" y2="268" stroke="#0284c7" stroke-width="1.6"/>';
+            svg += '<rect x="' + (cx + 125) + '" y="255" width="76" height="26" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>';
+            svg += '<text x="' + (cx + 163) + '" y="271" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369a1">SPD 40kA</text>';
+            svg += '<line x1="' + (cx + 201) + '" y1="268" x2="' + (cx + 222) + '" y2="268" stroke="#15803d" stroke-width="1.6"/>';
+            svg += '<line x1="' + (cx + 222) + '" y1="268" x2="' + (cx + 222) + '" y2="282" stroke="#15803d" stroke-width="1.6"/>';
+            svg += '<line x1="' + (cx + 212) + '" y1="282" x2="' + (cx + 232) + '" y2="282" stroke="#15803d" stroke-width="2"/>';
+            svg += '<line x1="' + (cx + 216) + '" y1="286" x2="' + (cx + 228) + '" y2="286" stroke="#15803d" stroke-width="1.8"/>';
+            svg += '<line x1="' + (cx + 219) + '" y1="290" x2="' + (cx + 225) + '" y2="290" stroke="#15803d" stroke-width="1.6"/>';
+          }
+
+          svg += '<line x1="' + busX1 + '" y1="' + busY + '" x2="' + busX2 + '" y2="' + busY + '" stroke="#1B365D" stroke-width="6" stroke-linecap="round"/>';
+          if (is3P) {
+            svg += '<line x1="' + (busX1 + 10) + '" y1="' + (busY - 5) + '" x2="' + (busX1 + 95) + '" y2="' + (busY - 5) + '" stroke="#dc2626" stroke-width="2"/>';
+            svg += '<line x1="' + (busX1 + 100) + '" y1="' + (busY - 5) + '" x2="' + (busX1 + 185) + '" y2="' + (busY - 5) + '" stroke="#d97706" stroke-width="2"/>';
+            svg += '<line x1="' + (busX1 + 190) + '" y1="' + (busY - 5) + '" x2="' + (busX1 + 275) + '" y2="' + (busY - 5) + '" stroke="#0f172a" stroke-width="2"/>';
+          }
+          svg += '<rect x="' + busX1 + '" y="' + (busY - 22) + '" width="290" height="16" rx="3" fill="#1B365D"/>';
+          svg += '<text x="' + (busX1 + 8) + '" y="' + (busY - 11) + '" font-size="8.2" font-weight="800" fill="#ffffff">' + esc(String(d.busbar || '').slice(0, 46)) + '</text>';
+
+          if (d.showGround) {
+            var gx = busX1 - 42;
+            svg += '<line x1="' + busX1 + '" y1="' + busY + '" x2="' + gx + '" y2="' + busY + '" stroke="#15803d" stroke-width="2" stroke-dasharray="4,2"/>';
+            svg += '<line x1="' + gx + '" y1="' + busY + '" x2="' + gx + '" y2="' + (busY + 26) + '" stroke="#15803d" stroke-width="2"/>';
+            svg += '<line x1="' + (gx - 14) + '" y1="' + (busY + 26) + '" x2="' + (gx + 14) + '" y2="' + (busY + 26) + '" stroke="#15803d" stroke-width="2.4"/>';
+            svg += '<line x1="' + (gx - 9) + '" y1="' + (busY + 32) + '" x2="' + (gx + 9) + '" y2="' + (busY + 32) + '" stroke="#15803d" stroke-width="2"/>';
+            svg += '<line x1="' + (gx - 4) + '" y1="' + (busY + 38) + '" x2="' + (gx + 4) + '" y2="' + (busY + 38) + '" stroke="#15803d" stroke-width="1.8"/>';
+            svg += '<text x="' + gx + '" y="' + (busY + 52) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#15803d">PE</text>';
+            svg += '<text x="' + gx + '" y="' + (busY + 62) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#166534">' + esc(d.groundVal) + '</text>';
+          }
+
+          var n = d.branches.length;
+          if (n === 0) {
+            svg += '<text x="' + cx + '" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#94a3b8">Kanvas Cabang Kosong — Klik "+ Tambah Cabang" atau "Tarik Data Megger" di Panel Kiri</text>';
+          } else {
+            var span = busX2 - busX1 - 60;
+            var step = n === 1 ? 0 : span / (n - 1);
+            var fontScale = n > 8 ? 0.86 : 1;
+            var self = this;
+            d.branches.forEach(function (b, idx) {
+              var bx = n === 1 ? cx : (busX1 + 30 + step * idx);
+              var col = self.phaseColor(b.phase);
+              svg += '<circle cx="' + bx + '" cy="' + busY + '" r="3.5" fill="' + col + '"/>';
+              svg += '<line x1="' + bx + '" y1="' + busY + '" x2="' + bx + '" y2="' + (busY + 22) + '" stroke="' + col + '" stroke-width="2"/>';
+              svg += '<rect x="' + (bx - 16) + '" y="' + (busY + 6) + '" width="32" height="13" rx="3" fill="' + col + '"/>';
+              svg += '<text x="' + bx + '" y="' + (busY + 15.5) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">' + esc(b.phase) + '</text>';
+              svg += self.breakerSymbolSvg(bx, busY + 22, b.prot, col);
+              svg += '<text x="' + bx + '" y="' + (busY + 82) + '" text-anchor="middle" font-size="' + (8.5 * fontScale) + '" font-weight="800" fill="' + col + '">' + esc(b.prot) + '</text>';
+              svg += '<text x="' + bx + '" y="' + (busY + 93) + '" text-anchor="middle" font-size="' + (8 * fontScale) + '" font-weight="700" fill="#334155">' + esc(b.rating) + '</text>';
+              svg += '<line x1="' + bx + '" y1="' + (busY + 98) + '" x2="' + bx + '" y2="' + (busY + 156) + '" stroke="' + col + '" stroke-width="1.8"/>';
+              var cTicks = b.phase === 'R-S-T' ? 4 : 3;
+              for (var t = 0; t < cTicks; t++) {
+                var ty = busY + 114 + t * 4;
+                svg += '<line x1="' + (bx - 5) + '" y1="' + (ty + 2.5) + '" x2="' + (bx + 5) + '" y2="' + (ty - 2.5) + '" stroke="' + col + '" stroke-width="1.3"/>';
+              }
+              svg += '<rect x="' + (bx - 38) + '" y="' + (busY + 132) + '" width="76" height="14" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>';
+              svg += '<text x="' + bx + '" y="' + (busY + 142) + '" text-anchor="middle" font-size="' + (7.4 * fontScale) + '" font-weight="700" fill="#1e293b">' + esc(String(b.cable || '').slice(0, 16)) + '</text>';
+              svg += self.loadIconSvg(bx, busY + 158, b.load, col);
+              svg += '<text x="' + bx + '" y="' + (busY + 198) + '" text-anchor="middle" font-size="' + (8.8 * fontScale) + '" font-weight="800" fill="#0f172a">' + esc(String(b.name || '').slice(0, 18)) + '</text>';
+              svg += '<text x="' + bx + '" y="' + (busY + 210) + '" text-anchor="middle" font-size="' + (7.8 * fontScale) + '" font-weight="700" fill="#0369a1">' + (Number(b.va) || 0).toLocaleString('id-ID') + ' VA</text>';
+            });
+          }
+
+          var fy = 612, fh = 159;
+          if (d.showLegend) {
+            svg += '<rect x="22" y="' + fy + '" width="380" height="' + fh + '" fill="#fbfdff" stroke="#1B365D" stroke-width="1.2"/>';
+            svg += '<rect x="22" y="' + fy + '" width="380" height="20" fill="#1B365D"/>';
+            svg += '<text x="32" y="' + (fy + 13.5) + '" font-size="9" font-weight="800" fill="#ffffff">LEGENDA &amp; KETERANGAN SIMBOL (IEC 60617 / PUIL)</text>';
+            var items = [
+              ['MCCB / MCB', 'Pemutus Tenaga Utama / Cabang'],
+              ['ELCB / RCBO', 'Proteksi Arus Bocor (GPAS 30 mA)'],
+              ['SPD 40kA', 'Surge Protection Device (Arrester)'],
+              ['PE (Grounding)', 'Sistem Pembumian (≤ 5 Ω / Ideal ≤ 2 Ω)'],
+              ['Fasa R / S / T', 'Merah (R), Kuning/Amber (S), Hitam (T)'],
+              ['Garis Miring ///', 'Jumlah Inti &amp; Ukuran Kabel Penghantar']
+            ];
+            items.forEach(function (it, idx) {
+              var ly = fy + 36 + idx * 19;
+              svg += '<text x="32" y="' + ly + '" font-size="8.4" font-weight="800" fill="#1B365D">&bull; ' + it[0] + '</text>';
+              svg += '<text x="128" y="' + ly + '" font-size="8.3" fill="#334155">: ' + it[1] + '</text>';
+            });
+            svg += '<text x="32" y="' + (fy + 150) + '" font-size="7.6" font-style="italic" fill="#64748b">Acuan: PUIL 2011 (SNI 0225:2011) &amp; PUIL 2020 — Instalasi Tegangan Rendah.</text>';
+          }
+
+          if (d.showSummary) {
+            var sx = 402, sw = 285;
+            svg += '<rect x="' + sx + '" y="' + fy + '" width="' + sw + '" height="' + fh + '" fill="#ffffff" stroke="#1B365D" stroke-width="1.2"/>';
+            svg += '<rect x="' + sx + '" y="' + fy + '" width="' + sw + '" height="20" fill="#1B365D"/>';
+            svg += '<text x="' + (sx + 10) + '" y="' + (fy + 13.5) + '" font-size="9" font-weight="800" fill="#ffffff">REKAP BEBAN &amp; KESEIMBANGAN FASA</text>';
+            var rows = [
+              ['Total Cabang Outgoing', n + ' Jalur'],
+              ['Total Daya Beban Terpasang', Math.round(totVa).toLocaleString('id-ID') + ' VA'],
+              ['Estimasi Arus Total', estAmp.toFixed(1) + ' A'],
+              ['Beban Fasa R (Merah)', Math.round(vaR).toLocaleString('id-ID') + ' VA'],
+              ['Beban Fasa S (Kuning)', Math.round(vaS).toLocaleString('id-ID') + ' VA'],
+              ['Beban Fasa T (Hitam)', Math.round(vaT).toLocaleString('id-ID') + ' VA']
+            ];
+            rows.forEach(function (rw, idx) {
+              var ry = fy + 38 + idx * 19;
+              svg += '<text x="' + (sx + 10) + '" y="' + ry + '" font-size="8.3" font-weight="700" fill="#334155">' + rw[0] + '</text>';
+              svg += '<text x="' + (sx + sw - 10) + '" y="' + ry + '" text-anchor="end" font-size="8.6" font-weight="800" fill="#1B365D">' + rw[1] + '</text>';
+              svg += '<line x1="' + (sx + 8) + '" y1="' + (ry + 5) + '" x2="' + (sx + sw - 8) + '" y2="' + (ry + 5) + '" stroke="#e2e8f0" stroke-width="0.8"/>';
+            });
+          }
+
+          if (d.showTitleblock) {
+            var tx = 687, tw = W - 22 - tx;
+            var logoData = (Store.state && Store.state.customLogo) || (Store.settings && Store.settings.companyLogo) || '';
+            svg += '<rect x="' + tx + '" y="' + fy + '" width="' + tw + '" height="' + fh + '" fill="#ffffff" stroke="#1B365D" stroke-width="1.5"/>';
+            svg += '<rect x="' + tx + '" y="' + fy + '" width="' + tw + '" height="32" fill="#eff6ff" stroke="#1B365D" stroke-width="1"/>';
+            if (logoData && logoData.indexOf('data:image') === 0) {
+              svg += '<image href="' + logoData + '" x="' + (tx + 6) + '" y="' + (fy + 3) + '" width="26" height="26" preserveAspectRatio="xMidYMid meet"/>';
+            }
+            svg += '<text x="' + (tx + tw / 2 + (logoData ? 10 : 0)) + '" y="' + (fy + 14) + '" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1B365D">' + esc(String(d.company || '').toUpperCase()) + '</text>';
+            svg += '<text x="' + (tx + tw / 2 + (logoData ? 10 : 0)) + '" y="' + (fy + 26) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0369a1">ENGINEERING &bull; ELECTRICAL INSTALLATION DRAWING</text>';
+            svg += '<line x1="' + tx + '" y1="' + (fy + 62) + '" x2="' + (tx + tw) + '" y2="' + (fy + 62) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 43) + '" font-size="7.5" font-weight="700" fill="#64748b">PROYEK / LOKASI:</text>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 56) + '" font-size="9.5" font-weight="800" fill="#0f172a">' + esc(d.project) + '</text>';
+            svg += '<line x1="' + tx + '" y1="' + (fy + 94) + '" x2="' + (tx + tw) + '" y2="' + (fy + 94) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 74) + '" font-size="7.5" font-weight="700" fill="#64748b">JUDUL GAMBAR:</text>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 88) + '" font-size="11" font-weight="800" fill="#1B365D">' + esc(d.title) + '</text>';
+            svg += '<line x1="' + tx + '" y1="' + (fy + 126) + '" x2="' + (tx + tw) + '" y2="' + (fy + 126) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<line x1="' + (tx + tw / 2) + '" y1="' + (fy + 94) + '" x2="' + (tx + tw / 2) + '" y2="' + (fy + fh) + '" stroke="#1B365D" stroke-width="1"/>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 106) + '" font-size="7.3" font-weight="700" fill="#64748b">NO. GAMBAR:</text>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 119) + '" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(d.docno) + '</text>';
+            svg += '<text x="' + (tx + tw / 2 + 8) + '" y="' + (fy + 106) + '" font-size="7.3" font-weight="700" fill="#64748b">REVISI / SKALA:</text>';
+            svg += '<text x="' + (tx + tw / 2 + 8) + '" y="' + (fy + 119) + '" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(d.rev) + '</text>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 138) + '" font-size="7.3" font-weight="700" fill="#64748b">DIGAMBAR OLEH:</text>';
+            svg += '<text x="' + (tx + 8) + '" y="' + (fy + 151) + '" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(d.drawn) + '</text>';
+            svg += '<text x="' + (tx + tw / 2 + 8) + '" y="' + (fy + 138) + '" font-size="7.3" font-weight="700" fill="#64748b">DIPERIKSA / DISETUJUI:</text>';
+            svg += '<text x="' + (tx + tw / 2 + 8) + '" y="' + (fy + 151) + '" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(d.checked) + '</text>';
+          }
+
+          svg += '</svg>';
+          return svg;
+        },
+
+        renderSvg: function () {
+          if ($('sld-sheet-frame')) $('sld-sheet-frame').innerHTML = this.buildSvgMarkup();
+        },
+
+        buildPrintHtml: function () {
+          var svg = this.buildSvgMarkup();
+          return '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + esc(this.ensureData().title || 'SLD') + '</title>' +
+            '<style>@page{size:A4 landscape;margin:0;}html,body{margin:0;padding:0;width:297mm;height:210mm;background:#fff;overflow:hidden;}svg{display:block;width:297mm;height:210mm;}</style>' +
+            '</head><body>' + svg + '</body></html>';
+        },
+
+        exportSvg: function () {
+          var svg = this.buildSvgMarkup();
+          var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = (this.ensureData().docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '.svg';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          App.toast('File vektor SLD (.svg) diunduh.');
+        },
+
+        runExport: async function (mode) {
+          var html = this.buildPrintHtml();
+          var d = this.ensureData();
+          var fileName = (d.docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '.pdf';
+          if (mode === 'pdf' && window.meggerApi && window.meggerApi.printHtmlToPdf) {
+            App.toast('Menyiapkan PDF SLD A4 Landscape...');
+            var res = await window.meggerApi.printHtmlToPdf({ html: html, fileName: fileName, dialogTitle: 'Simpan PDF Single Line Diagram (SLD)' });
+            if (res && res.ok) App.toast('PDF SLD tersimpan: ' + (res.path || fileName));
+            else if (res && res.canceled) App.toast('Simpan PDF SLD dibatalkan.');
+            else App.toast('Gagal membuat PDF SLD: ' + ((res && res.error) || 'unknown'));
+            return;
+          }
+          if (mode === 'print' && window.meggerApi && window.meggerApi.printHtml) {
+            App.toast('Membuka dialog cetak SLD...');
+            var pRes = await window.meggerApi.printHtml({ html: html });
+            if (pRes && pRes.ok) App.toast('Cetak SLD dikirim ke printer.');
+            else if (!(pRes && pRes.canceled)) App.toast('Cetak gagal: ' + ((pRes && pRes.error) || 'unknown'));
+            return;
+          }
+          var w = window.open('', '_blank', 'width=1180,height=840');
+          if (w) {
+            w.document.open(); w.document.write(html); w.document.close();
+            setTimeout(function () { w.focus(); w.print(); }, 250);
+          } else {
+            App.toast('Pop-up diblokir browser.');
+          }
+        },
+
+        bindEvents: function () {
+          if (this._bound) return;
+          this._bound = true;
+          var self = this;
+          var pairs = [
+            ['sld-company', 'company'], ['sld-project', 'project'], ['sld-title', 'title'],
+            ['sld-docno', 'docno'], ['sld-drawn', 'drawn'], ['sld-checked', 'checked'],
+            ['sld-rev', 'rev'], ['sld-source', 'source'], ['sld-phase', 'phase'],
+            ['sld-power', 'power'], ['sld-inc-cable', 'incCable'], ['sld-main-type', 'mainType'],
+            ['sld-main-rating', 'mainRating'], ['sld-main-ka', 'mainKa'], ['sld-busbar', 'busbar'],
+            ['sld-ground-val', 'groundVal']
+          ];
+          pairs.forEach(function (p) {
+            var el = $(p[0]);
+            if (!el) return;
+            var onChg = function (e) { self.ensureData()[p[1]] = e.target.value; self.renderSvg(); self.saveState(); };
+            el.addEventListener('input', onChg);
+            el.addEventListener('change', onChg);
+          });
+          var checks = [
+            ['sld-chk-kwh', 'showKwh'], ['sld-chk-spd', 'showSpd'], ['sld-chk-meter', 'showMeter'],
+            ['sld-chk-ground', 'showGround'], ['sld-chk-legend', 'showLegend'],
+            ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock']
+          ];
+          checks.forEach(function (c) {
+            var el = $(c[0]);
+            if (!el) return;
+            el.addEventListener('change', function (e) { self.ensureData()[c[1]] = e.target.checked; self.renderSvg(); self.saveState(); });
+          });
+          if ($('btn-sld-add-branch')) $('btn-sld-add-branch').addEventListener('click', function () {
+            var d = self.ensureData();
+            var idx = d.branches.length + 1;
+            d.branches.push({
+              name: 'Jalur Baru ' + idx, prot: 'MCB', rating: '16A/1P',
+              phase: d.phase === '3 Phase' ? ['R', 'S', 'T'][(idx - 1) % 3] : 'R',
+              cable: 'NYM 3x2.5 mm²', va: 1500, load: 'Stop Kontak'
+            });
+            self.renderBranchEditor(); self.renderSvg(); self.saveState();
+          });
+          if ($('sld-branches-list')) {
+            $('sld-branches-list').addEventListener('input', function (e) {
+              var i = Number(e.target.dataset.i), f = e.target.dataset.f;
+              if (!f || isNaN(i)) return;
+              var d = self.ensureData();
+              if (!d.branches[i]) return;
+              d.branches[i][f] = f === 'va' ? Number(e.target.value) : e.target.value;
+              self.renderSvg(); self.saveState();
+            });
+            $('sld-branches-list').addEventListener('change', function (e) {
+              var i = Number(e.target.dataset.i), f = e.target.dataset.f;
+              if (!f || isNaN(i)) return;
+              var d = self.ensureData();
+              if (!d.branches[i]) return;
+              d.branches[i][f] = f === 'va' ? Number(e.target.value) : e.target.value;
+              if (f === 'phase') self.renderBranchEditor();
+              self.renderSvg(); self.saveState();
+            });
+            $('sld-branches-list').addEventListener('click', function (e) {
+              var btn = e.target.closest('button[data-act]');
+              if (!btn) return;
+              var i = Number(btn.dataset.i), act = btn.dataset.act;
+              var d = self.ensureData();
+              if (act === 'del') d.branches.splice(i, 1);
+              else if (act === 'up' && i > 0) { var t1 = d.branches[i - 1]; d.branches[i - 1] = d.branches[i]; d.branches[i] = t1; }
+              else if (act === 'dn' && i < d.branches.length - 1) { var t2 = d.branches[i + 1]; d.branches[i + 1] = d.branches[i]; d.branches[i] = t2; }
+              self.renderBranchEditor(); self.renderSvg(); self.saveState();
+            });
+          }
+          if ($('btn-sld-blank')) $('btn-sld-blank').addEventListener('click', function () { self.ensureData().branches = []; self.syncInputs(); self.saveState(); App.toast('Kanvas SLD dikosongkan. Siap dibangun dari 0.'); });
+          if ($('btn-sld-import')) $('btn-sld-import').addEventListener('click', function () { self.importFromMegger(); });
+          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { self.data = self.sample3P(); self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { self.data = self.sample1P(); self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-svg')) $('btn-sld-svg').addEventListener('click', function () { self.exportSvg(); });
+          if ($('btn-sld-print')) $('btn-sld-print').addEventListener('click', function () { self.runExport('print'); });
+          if ($('btn-sld-pdf')) $('btn-sld-pdf').addEventListener('click', function () { self.runExport('pdf'); });
+          if ($('btn-sld-close')) $('btn-sld-close').addEventListener('click', function () { self.closeModal(); });
+          if ($('sld-modal')) $('sld-modal').addEventListener('click', function (e) { if (e.target === $('sld-modal')) self.closeModal(); });
+          document.querySelectorAll('#sld-modal .sld-zoom-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              self.zoom = Number(b.dataset.z) || 0.85;
+              if ($('sld-sheet-frame')) $('sld-sheet-frame').style.transform = 'scale(' + self.zoom + ')';
+            });
+          });
         }
       };
 
@@ -5186,7 +6035,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.13',
+        APP_VERSION: '1.3.14',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -5470,7 +6319,7 @@
           var scope = root || document;
           var logoSrc = this.effectiveLogo();
           var html = logoSrc
-            ? '<img src="' + esc(logoSrc) + '" style="width:100%;height:100%;object-fit:contain;display:block;" />'
+            ? '<img src="' + esc(logoSrc) + '" style="max-width:100%;max-height:70px;width:auto;height:100%;object-fit:contain;display:block;" />'
             : CFG.LOGO_SVG;
           scope.querySelectorAll('.logo-slot').forEach(function (el) { el.innerHTML = html; });
         },
@@ -6352,9 +7201,9 @@
           });
           $('btn-settings-reset-defaults').addEventListener('click', async function () {
             var okDef = await self.confirmDialog({
-              title: 'Kembalikan Pengaturan Standar?',
-              message: 'Profil perusahaan & spesifikasi alat ukur akan dikembalikan ke standar CV. TRI HASTA TUNGGALINDO.',
-              okText: 'Ya, Kembalikan',
+              title: 'Reset Pengaturan Awal?',
+              message: 'Profil perusahaan & spesifikasi alat ukur akan dikembalikan ke pengaturan awal standar.',
+              okText: 'Ya, Reset',
               danger: true
             });
             if (!okDef) return;
@@ -6364,7 +7213,7 @@
             self.openSettingsModal('1');
             self.refreshAll();
             Store.saveDraft();
-            self.toast('Pengaturan dikembalikan ke standar CV. THT.');
+            self.toast('Pengaturan dikembalikan ke standar awal.');
           });
           $('btn-settings-check-update').addEventListener('click', function () { self.checkForUpdate(true); });
 
@@ -6489,6 +7338,10 @@
           if ($('btn-draw-sig-inspector')) $('btn-draw-sig-inspector').addEventListener('click', function () { self.openSigPad('sigInspector'); });
           if ($('btn-draw-sig-witness')) $('btn-draw-sig-witness').addEventListener('click', function () { self.openSigPad('sigWitness'); });
           self.initSigPad();
+
+          // Single Line Diagram (SLD) Builder Events
+          if ($('btn-open-sld')) $('btn-open-sld').addEventListener('click', function () { if ($('file-dropdown-menu')) $('file-dropdown-menu').classList.remove('open'); SLDBuilder.openModal(); });
+          SLDBuilder.bindEvents();
 
           // Field Forms Modal Events (Pra-Pengujian)
           if ($('btn-open-fieldform')) $('btn-open-fieldform').addEventListener('click', function () { if ($('file-dropdown-menu')) $('file-dropdown-menu').classList.remove('open'); FieldForms.openModal(); });
