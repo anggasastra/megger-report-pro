@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.15",
-    "fileName":  "patch-v1.3.15.html",
-    "sha256":  "f50636755dea3e661db1af4a39e84f2088f081e27477f4d76d9c78939b6339bd",
-    "notes":  "Perbesar teks UI, kop, logo \u0026 header PDF, pisahkan menu SLD, dan SLD Builder v2 (Mode Simple Atas-Bawah/Kiri-Kanan + Blok Kotak + Legenda Simbol Kanan + Mode Manual Kanvas Bebas)",
-    "publishedAt":  "2026-12-27T02:40:47.1322630+08:00"
+    "version":  "1.3.16",
+    "fileName":  "patch-v1.3.16.html",
+    "sha256":  "aac07e046c32c982f6be623428641c0b50b7aa9e01ba4297b91a56a8ad567105",
+    "notes":  "Pilihan ukuran kertas SLD (A3, A4, F4, A2, A5 Landscape) dengan skala teks proporsional agar tajam dan mudah dibaca saat printout",
+    "publishedAt":  "2026-12-27T02:57:43.3901818+08:00"
 }

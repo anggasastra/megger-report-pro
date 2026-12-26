@@ -3182,12 +3182,24 @@
         </aside>
         <div class="sld-preview-pane">
           <div class="sld-preview-bar">
-            <div id="sld-preview-status" style="font-size:12px;font-weight:700;color:#1B365D;">Live Vector Preview (A4 Landscape &mdash; 297 &times; 210 mm &bull; Legenda di Kanan)</div>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <span style="font-size:11.5px;color:#64748b;font-weight:700;">Zoom:</span>
-              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.70">70%</button>
-              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.85">85%</button>
-              <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1">100%</button>
+            <div id="sld-preview-status" style="font-size:12px;font-weight:700;color:#1B365D;">Live Vector Preview</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <label for="sld-paper-size" style="font-size:11.5px;color:#475569;font-weight:700;margin:0;">Kertas:</label>
+                <select id="sld-paper-size" style="width:auto;padding:4px 8px;font-size:12px;font-weight:700;border-radius:6px;">
+                  <option value="A3">A3 Landscape (420&times;297 mm &bull; Standar SLD)</option>
+                  <option value="A4">A4 Landscape (297&times;210 mm &bull; Laporan)</option>
+                  <option value="F4">F4 / Folio Landscape (330&times;215 mm)</option>
+                  <option value="A2">A2 Landscape (594&times;420 mm &bull; Plotter)</option>
+                  <option value="A5">A5 Landscape (210&times;148 mm &bull; Pintu Panel)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <span style="font-size:11.5px;color:#64748b;font-weight:700;">Zoom:</span>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.70">70%</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="0.85">85%</button>
+                <button type="button" class="btn btn-outline btn-xs sld-zoom-btn" data-z="1">100%</button>
+              </div>
             </div>
           </div>
           <div class="sld-preview-scroll">
@@ -5089,6 +5101,29 @@
           App.toast('Data lokasi, panel & ' + branches.length + ' jalur berhasil ditarik dari laporan Megger.');
         },
 
+        PAPER_SIZES: {
+          A3: { code: 'A3-L', label: 'A3 Landscape (420×297 mm)', wMm: 420, hMm: 297, cssSize: 'A3 landscape', textScale: 1.00 },
+          A4: { code: 'A4-L', label: 'A4 Landscape (297×210 mm)', wMm: 297, hMm: 210, cssSize: 'A4 landscape', textScale: 1.15 },
+          F4: { code: 'F4-L', label: 'F4 / Folio Landscape (330×215 mm)', wMm: 330, hMm: 215, cssSize: '330mm 215mm', textScale: 1.10 },
+          A2: { code: 'A2-L', label: 'A2 Landscape (594×420 mm)', wMm: 594, hMm: 420, cssSize: 'A2 landscape', textScale: 0.94 },
+          A5: { code: 'A5-L', label: 'A5 Landscape (210×148 mm)', wMm: 210, hMm: 148, cssSize: 'A5 landscape', textScale: 1.30 }
+        },
+
+        getPaper: function (d) {
+          var key = (d && d.paperSize) || 'A3';
+          return this.PAPER_SIZES[key] || this.PAPER_SIZES.A3;
+        },
+
+        scaleSvgFonts: function (svgStr, scale) {
+          if (!scale || Math.abs(scale - 1) < 0.01) return svgStr;
+          return svgStr.replace(/font-size="([0-9.]+)"/g, function (_, num) {
+            var v = parseFloat(num);
+            if (isNaN(v)) return _; 
+            var scaled = Math.min(14.5, Math.max(6.8, v * scale));
+            return 'font-size="' + scaled.toFixed(2) + '"';
+          });
+        },
+
         ensureData: function () {
           if (Store.state && Store.state.sldData && typeof Store.state.sldData === 'object') {
             this.data = Store.state.sldData;
@@ -5098,6 +5133,7 @@
           }
           if (!this.data.mode) this.data.mode = 'simple';
           if (!this.data.orientation) this.data.orientation = 'vertical';
+          if (!this.data.paperSize || !this.PAPER_SIZES[this.data.paperSize]) this.data.paperSize = 'A3';
           if (!Array.isArray(this.data.branches)) this.data.branches = [];
           if (!this.data.manual || typeof this.data.manual !== 'object') this.data.manual = { boxes: [], nodes: [], wires: [] };
           if (!Array.isArray(this.data.manual.boxes)) this.data.manual.boxes = [];
@@ -5186,10 +5222,12 @@
           var el = $('sld-preview-status');
           if (!el) return;
           var d = this.ensureData();
+          var p = this.getPaper(d);
+          var scPct = Math.round(p.textScale * 100) + '%';
           if (d.mode === 'manual') {
-            el.innerHTML = 'Mode Manual (Kanvas Bebas A4 Landscape) &bull; ' + d.manual.nodes.length + ' Simbol, ' + d.manual.wires.length + ' Garis, ' + d.manual.boxes.length + ' Blok';
+            el.innerHTML = 'Mode Manual &bull; ' + p.label + ' (Teks ' + scPct + ') &bull; ' + d.manual.nodes.length + ' Simbol, ' + d.manual.wires.length + ' Garis';
           } else {
-            el.innerHTML = 'Mode Simple (' + (d.orientation === 'horizontal' ? 'Kiri &rarr; Kanan' : 'Atas &rarr; Bawah') + ') &bull; A4 Landscape &bull; Legenda di Kanan';
+            el.innerHTML = 'Mode Simple (' + (d.orientation === 'horizontal' ? 'Kiri &rarr; Kanan' : 'Atas &rarr; Bawah') + ') &bull; ' + p.label + ' (Teks ' + scPct + ')';
           }
         },
 
@@ -5296,10 +5334,12 @@
             ['sld-chk-summary', 'showSummary'], ['sld-chk-titleblock', 'showTitleblock']
           ];
           checks.forEach(function (c) { if ($(c[0])) $(c[0]).checked = !!d[c[1]]; });
+          if ($('sld-paper-size')) $('sld-paper-size').value = d.paperSize || 'A3';
           if ($('btn-sld-orient-v')) $('btn-sld-orient-v').classList.toggle('active', d.orientation !== 'horizontal');
           if ($('btn-sld-orient-h')) $('btn-sld-orient-h').classList.toggle('active', d.orientation === 'horizontal');
           this.renderBranchEditor();
           this.renderSvg();
+          this.updateStatusBar();
         },
 
         renderBranchEditor: function () {
@@ -5574,7 +5614,7 @@
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 221) + '" font-size="7.2" font-weight="700" fill="#64748b">REVISI / SKALA:</text>';
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 236) + '" font-size="8.4" font-weight="800" fill="#0f172a">' + esc(String(d.rev || '').slice(0, 18)) + '</text>';
             svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 221) + '" font-size="7.2" font-weight="700" fill="#64748b">SISTEM / KERTAS:</text>';
-            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 236) + '" font-size="8.4" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / A4-L</text>';
+            svg += '<text x="' + (rx + rw / 2 + 8) + '" y="' + (ty + 236) + '" font-size="8.4" font-weight="800" fill="#0369a1">' + esc(d.phase) + ' / ' + esc(this.getPaper(d).code) + '</text>';
           }
           return svg;
         },
@@ -5881,13 +5921,16 @@
             countText = d.branches.length + ' Jalur';
           }
           var estAmp = is3P ? (totVa / (1.732 * 380)) : (totVa / 220);
-          var svg = '<svg id="sld-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" font-family="Segoe UI, Arial, sans-serif">';
+          var paper = this.getPaper(d);
+          var svg = '<svg id="sld-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" font-family="Segoe UI, Arial, sans-serif">';
           svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
           svg += '<rect x="16" y="16" width="' + (W - 32) + '" height="' + (H - 32) + '" fill="none" stroke="#1B365D" stroke-width="2.2"/>';
           svg += '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" fill="none" stroke="#1B365D" stroke-width="0.9"/>';
 
-          svg += (d.mode === 'manual') ? this.buildManualDiagramSvg(d, isExport) : this.buildSimpleDiagramSvg(d);
-          svg += this.buildRightColumnSvg(d, { countText: countText, totVa: totVa, estAmp: estAmp, vaR: vaR, vaS: vaS, vaT: vaT });
+          var diagPart = (d.mode === 'manual') ? this.buildManualDiagramSvg(d, isExport) : this.buildSimpleDiagramSvg(d);
+          var rightPart = this.buildRightColumnSvg(d, { countText: countText, totVa: totVa, estAmp: estAmp, vaR: vaR, vaS: vaS, vaT: vaT });
+          svg += this.scaleSvgFonts(diagPart, paper.textScale);
+          svg += this.scaleSvgFonts(rightPart, Math.min(1.14, Math.max(0.95, paper.textScale * 0.94)));
           svg += '</svg>';
           return svg;
         },
@@ -5977,30 +6020,35 @@
         },
 
         buildPrintHtml: function () {
+          var d = this.ensureData();
+          var p = this.getPaper(d);
           var svg = this.buildSvgMarkup(true);
-          return '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + esc(this.ensureData().title || 'SLD') + '</title>' +
-            '<style>@page{size:A4 landscape;margin:0;}html,body{margin:0;padding:0;width:297mm;height:210mm;background:#fff;overflow:hidden;}svg{display:block;width:297mm;height:210mm;}</style>' +
+          return '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + esc(d.title || 'SLD') + ' (' + esc(p.code) + ')</title>' +
+            '<style>@page{size:' + p.cssSize + ';margin:0;}html,body{margin:0;padding:0;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;background:#fff;overflow:hidden;}svg{display:block;width:' + p.wMm + 'mm;height:' + p.hMm + 'mm;}</style>' +
             '</head><body>' + svg + '</body></html>';
         },
 
         exportSvg: function () {
+          var d = this.ensureData();
+          var p = this.getPaper(d);
           var svg = this.buildSvgMarkup(true);
           var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = (this.ensureData().docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '.svg';
+          a.download = (d.docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '_' + p.code + '.svg';
           a.click();
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-          App.toast('File vektor SLD (.svg) diunduh.');
+          App.toast('File vektor SLD (' + p.code + ') diunduh.');
         },
 
         runExport: async function (mode) {
           var html = this.buildPrintHtml();
           var d = this.ensureData();
-          var fileName = (d.docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '.pdf';
+          var p = this.getPaper(d);
+          var fileName = (d.docno || 'Single-Line-Diagram').replace(/[\\/:*?"<>|]+/g, '_') + '_' + p.code + '.pdf';
           if (mode === 'pdf' && window.meggerApi && window.meggerApi.printHtmlToPdf) {
-            App.toast('Menyiapkan PDF SLD A4 Landscape...');
-            var res = await window.meggerApi.printHtmlToPdf({ html: html, fileName: fileName, dialogTitle: 'Simpan PDF Single Line Diagram (SLD)' });
+            App.toast('Menyiapkan PDF SLD ' + p.label + '...');
+            var res = await window.meggerApi.printHtmlToPdf({ html: html, fileName: fileName, dialogTitle: 'Simpan PDF Single Line Diagram (' + p.code + ')' });
             if (res && res.ok) App.toast('PDF SLD tersimpan: ' + (res.path || fileName));
             else if (res && res.canceled) App.toast('Simpan PDF SLD dibatalkan.');
             else App.toast('Gagal membuat PDF SLD: ' + ((res && res.error) || 'unknown'));
@@ -6030,6 +6078,15 @@
           if ($('btn-sld-mode-manual')) $('btn-sld-mode-manual').addEventListener('click', function () { self.setMode('manual'); });
           if ($('btn-sld-orient-v')) $('btn-sld-orient-v').addEventListener('click', function () { self.setOrientation('vertical'); });
           if ($('btn-sld-orient-h')) $('btn-sld-orient-h').addEventListener('click', function () { self.setOrientation('horizontal'); });
+          if ($('sld-paper-size')) $('sld-paper-size').addEventListener('change', function (e) {
+            var d = self.ensureData();
+            d.paperSize = e.target.value || 'A3';
+            var p = self.getPaper(d);
+            self.renderSvg();
+            self.updateStatusBar();
+            self.saveState();
+            App.toast('Kertas SLD: ' + p.name + ' (Skala teks ' + Math.round(p.textScale * 100) + '%)');
+          });
           if ($('btn-sld-to-manual')) $('btn-sld-to-manual').addEventListener('click', function () { self.convertSimpleToManual(); });
           if ($('btn-sldm-from-simple')) $('btn-sldm-from-simple').addEventListener('click', function () { self.convertSimpleToManual(); });
           if ($('btn-sldm-undo')) $('btn-sldm-undo').addEventListener('click', function () { self.undoManual(); });
@@ -6222,8 +6279,8 @@
           }
           if ($('btn-sld-blank')) $('btn-sld-blank').addEventListener('click', function () { self.ensureData().branches = []; self.syncInputs(); self.saveState(); App.toast('Kanvas SLD dikosongkan. Siap dibangun dari 0.'); });
           if ($('btn-sld-import')) $('btn-sld-import').addEventListener('click', function () { self.importFromMegger(); });
-          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { var orient = self.ensureData().orientation; self.data = self.sample3P(); self.data.orientation = orient; self.syncInputs(); self.saveState(); });
-          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { var orient = self.ensureData().orientation; self.data = self.sample1P(); self.data.orientation = orient; self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-3p')) $('btn-sld-3p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; self.data = self.sample3P(); self.data.orientation = orient; self.data.paperSize = paper; self.syncInputs(); self.saveState(); });
+          if ($('btn-sld-1p')) $('btn-sld-1p').addEventListener('click', function () { var cur = self.ensureData(); var orient = cur.orientation; var paper = cur.paperSize || 'A3'; self.data = self.sample1P(); self.data.orientation = orient; self.data.paperSize = paper; self.syncInputs(); self.saveState(); });
           if ($('btn-sld-svg')) $('btn-sld-svg').addEventListener('click', function () { self.exportSvg(); });
           if ($('btn-sld-print')) $('btn-sld-print').addEventListener('click', function () { self.runExport('print'); });
           if ($('btn-sld-pdf')) $('btn-sld-pdf').addEventListener('click', function () { self.runExport('pdf'); });
@@ -6903,7 +6960,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.15',
+        APP_VERSION: '1.3.16',
         _updating: false,
 
         checkForUpdate: async function (manual) {
