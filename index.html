@@ -1919,6 +1919,17 @@
     }
     @media print {
       .step-nav, .app-statusbar { display: none !important; }
+      .pdf-watermark-layer { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+    .a4-page { position: relative; }
+    .pdf-watermark-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .pdf-watermark-layer span {
+      font-size: 56pt; font-weight: 900; letter-spacing: 0.14em; color: #1B365D;
+      text-transform: uppercase; transform: rotate(-32deg); white-space: nowrap;
+      user-select: none; text-align: center;
     }
   </style>
 </head>
@@ -2321,13 +2332,19 @@
 
           <div class="form-card">
             <div class="card-head">
-              <h3 class="card-title">C2. Data Grounding Test (Opsional)</h3>
+              <h3 class="card-title">C2. Data Grounding Test &amp; Penangkal Petir (Opsional)</h3>
               <span class="count-pill" id="grounding-status-pill" style="display:none;">Aktif</span>
             </div>
-            <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:9px;margin:0;">
-              <input type="checkbox" id="inp-includeGrounding" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
-              <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Sertakan Data Pengujian Grounding (Earth Resistance Test)</span>
-            </label>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:9px;margin:0;">
+                <input type="checkbox" id="inp-includeGrounding" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
+                <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Sertakan Data Pengujian Grounding (Earth Resistance Test)</span>
+              </label>
+              <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:9px;margin:0;">
+                <input type="checkbox" id="inp-includeLightning" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
+                <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Sertakan Data Pengujian Penangkal Petir (Lightning Protection)</span>
+              </label>
+            </div>
             <div id="grounding-fields-wrap" class="hidden" style="display:none;flex-direction:column;gap:9px;margin-top:4px;padding-top:8px;border-top:1px dashed #cbd5e1;">
               <div class="grid-2">
                 <div>
@@ -2350,6 +2367,31 @@
                 </div>
                 <div id="grounding-rows-box" style="display:flex;flex-direction:column;gap:6px;"></div>
                 <div class="field-hint" style="margin-top:5px;">Standar umum PUIL 2011 / Permenaker 2/1989: &le; 5 &Omega; (atau &le; 2 &Omega; untuk panel elektronik/server sensitif).</div>
+              </div>
+            </div>
+            <div id="lightning-fields-wrap" class="hidden" style="display:none;flex-direction:column;gap:9px;margin-top:4px;padding-top:8px;border-top:1px dashed #cbd5e1;">
+              <div style="font-size:12px;font-weight:800;color:#1B365D;">Pengujian Penangkal Petir (Lightning Protection)</div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="inp-lightningMeter">Alat Ukur Earth Tester</label>
+                  <input type="text" id="inp-lightningMeter" class="input-ctrl" placeholder="Contoh: Kyoritsu 4105A" />
+                </div>
+                <div>
+                  <label class="field-label" for="inp-lightningType">Jenis Penangkal Petir</label>
+                  <select id="inp-lightningType" class="select-ctrl">
+                    <option value="Konvensional (Franklin Rod)">Konvensional (Franklin Rod)</option>
+                    <option value="Elektrostatis (ESE)">Elektrostatis (ESE)</option>
+                    <option value="Sangkar Faraday">Sangkar Faraday</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                  <label class="field-label" style="margin:0;">Titik Pengukuran Penangkal Petir (&Omega;)</label>
+                  <button type="button" id="btn-add-lightning-row" class="btn btn-outline btn-xs">+ Tambah Titik</button>
+                </div>
+                <div id="lightning-rows-box" style="display:flex;flex-direction:column;gap:6px;"></div>
+                <div class="field-hint" style="margin-top:5px;">Standar Permenaker 2/1989 &amp; SNI 03-7015: tahanan pembumian penyalur petir &le; 5 &Omega;.</div>
               </div>
             </div>
           </div>
@@ -2718,6 +2760,35 @@
                 </div>
                 <div class="field-hint">TTD default otomatis terpasang setiap membuat Laporan / Nomor Baru maupun saat Reset.</div>
               </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4 class="settings-group-title">Watermark Dokumen PDF (Opsional)</h4>
+            <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <input type="checkbox" id="set-watermarkEnabled" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
+              <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Tampilkan Watermark Diagonal pada Semua Halaman PDF</span>
+            </label>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="set-watermarkText">Teks Watermark</label>
+                <input type="text" id="set-watermarkText" class="input-ctrl" placeholder="Contoh: DRAFT / AS-BUILT / CONFIDENTIAL" />
+              </div>
+              <div>
+                <label class="field-label" for="set-watermarkOpacity">Transparansi (Ketebalan)</label>
+                <select id="set-watermarkOpacity" class="select-ctrl">
+                  <option value="0.06">Tipis (6%)</option>
+                  <option value="0.10">Sedang (10% - Rekomendasi)</option>
+                  <option value="0.16">Tegas (16%)</option>
+                  <option value="0.24">Tebal (24%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-hint" style="margin-top:5px;">Preset cepat:
+              <button type="button" class="btn btn-outline btn-xs" data-wm-preset="DRAFT">DRAFT</button>
+              <button type="button" class="btn btn-outline btn-xs" data-wm-preset="AS-BUILT">AS-BUILT</button>
+              <button type="button" class="btn btn-outline btn-xs" data-wm-preset="CONFIDENTIAL">CONFIDENTIAL</button>
+              <button type="button" class="btn btn-outline btn-xs" data-wm-preset="FINAL">FINAL</button>
             </div>
           </div>
         </div>
@@ -3334,7 +3405,10 @@
         defaultSigInspector: '',
         presetGroups1P: [],
         presetGroups3P: [],
-        updateUrl: ''
+        updateUrl: '',
+        watermarkEnabled: false,
+        watermarkText: 'DRAFT',
+        watermarkOpacity: '0.10'
       };
 
       var CFG = {
@@ -3783,6 +3857,13 @@
             groundingItems: [
               { point: 'Grounding Panel Utama (MDP)', value: '', limit: '5' },
               { point: 'Grounding Penangkal Petir (Bak Kontrol)', value: '', limit: '5' }
+            ],
+            includeLightning: false,
+            lightningMeter: 'Kyoritsu 4105A',
+            lightningType: 'Konvensional (Franklin Rod)',
+            lightningItems: [
+              { point: 'Air Terminal / Finial Atap', value: '', limit: '5' },
+              { point: 'Bak Kontrol / Grounding Petir', value: '', limit: '5' }
             ],
             inspectorName: prevInsp,
             witnessName: '',
@@ -4429,6 +4510,40 @@
                   '<th style="width:16%;padding:4px;">Standar PUIL</th>' +
                   '<th style="width:16%;padding:4px;">Status</th>' +
                 '</tr></thead><tbody>' + gRowsHtml + '</tbody>' +
+              '</table>';
+          }
+
+          if (s.includeLightning) {
+            var lItems = Array.isArray(s.lightningItems) && s.lightningItems.length ? s.lightningItems : [{ point: 'Bak Kontrol / Grounding Petir', value: '', limit: '5' }];
+            var lRowsHtml = lItems.map(function (it, idx) {
+              var rawV = String((it && it.value) || '').trim();
+              var lim = parseFloat((it && it.limit) || '5') || 5;
+              var numV = parseFloat(rawV.replace(',', '.'));
+              var stHtml = '<span style="color:#64748b;">-</span>';
+              if (rawV && !isNaN(numV)) {
+                stHtml = numV <= lim
+                  ? '<span style="color:#059669;font-weight:800;">LULUS</span>'
+                  : '<span style="color:#dc2626;font-weight:800;">TIDAK LULUS</span>';
+              }
+              return '<tr>' +
+                '<td style="text-align:center;font-weight:700;">' + (idx + 1) + '</td>' +
+                '<td style="font-weight:600;">' + esc((it && it.point) || '-') + '</td>' +
+                '<td style="text-align:center;font-weight:800;color:#1B365D;">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
+                '<td style="text-align:center;">&le; ' + esc(String(lim)) + ' &Omega;</td>' +
+                '<td style="text-align:center;">' + stHtml + '</td>' +
+              '</tr>';
+            }).join('');
+            groundingHtml +=
+              '<div class="doc-section-title" style="margin-top:8px;">Hasil Pengujian Penangkal Petir (Lightning Protection Test)</div>' +
+              '<table class="doc-table" style="font-size:9.5pt;margin-bottom:8px;">' +
+                '<tr><td colspan="5" style="background:#f8fafc;padding:4px 7px;font-size:9pt;"><strong>Alat Ukur:</strong> ' + esc(s.lightningMeter || '-') + ' &nbsp;&bull;&nbsp; <strong>Jenis:</strong> ' + esc(s.lightningType || '-') + '</td></tr>' +
+                '<thead><tr style="background:#1B365D;color:#ffffff;">' +
+                  '<th style="width:7%;padding:4px;">No</th>' +
+                  '<th style="width:43%;padding:4px;text-align:left;">Titik Pengukuran Penangkal Petir</th>' +
+                  '<th style="width:18%;padding:4px;">Hasil (&Omega;)</th>' +
+                  '<th style="width:16%;padding:4px;">Standar</th>' +
+                  '<th style="width:16%;padding:4px;">Status</th>' +
+                '</tr></thead><tbody>' + lRowsHtml + '</tbody>' +
               '</table>';
           }
 
@@ -7852,7 +7967,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.21',
+        APP_VERSION: '1.3.22',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -8607,6 +8722,9 @@
           $('set-inspectorRole').value = cfg.inspectorRole || '';
           $('set-witnessRole').value = cfg.witnessRole || '';
           if ($('set-updateUrl')) $('set-updateUrl').value = cfg.updateUrl || '';
+          if ($('set-watermarkEnabled')) $('set-watermarkEnabled').checked = !!cfg.watermarkEnabled;
+          if ($('set-watermarkText')) $('set-watermarkText').value = cfg.watermarkText || 'DRAFT';
+          if ($('set-watermarkOpacity')) $('set-watermarkOpacity').value = String(cfg.watermarkOpacity || '0.10');
           if ($('lbl-sys-version')) $('lbl-sys-version').textContent = 'v' + this.APP_VERSION;
 
           this.renderSettingsLists();
@@ -8706,12 +8824,16 @@
           cfg.inspectorRole = ($('set-inspectorRole').value || '').trim() || DEFAULT_SETTINGS.inspectorRole;
           cfg.witnessRole = ($('set-witnessRole').value || '').trim() || DEFAULT_SETTINGS.witnessRole;
           cfg.updateUrl = ($('set-updateUrl') ? $('set-updateUrl').value : '').trim();
+          cfg.watermarkEnabled = !!($('set-watermarkEnabled') && $('set-watermarkEnabled').checked);
+          cfg.watermarkText = ($('set-watermarkText') ? $('set-watermarkText').value : '').trim() || 'DRAFT';
+          cfg.watermarkOpacity = ($('set-watermarkOpacity') ? $('set-watermarkOpacity').value : '0.10') || '0.10';
 
           if (!(Store.state.inspectorName || '').trim()) Store.state.inspectorName = cfg.defaultInspector;
           if (!Store.state.sigInspector && cfg.defaultSigInspector) Store.state.sigInspector = cfg.defaultSigInspector;
 
           Store.saveSettings();
           this.refreshAll();
+          this.applyWatermark();
           Store.saveDraft();
           $('settings-modal').classList.remove('open');
           this.toast('Pengaturan disimpan & diterapkan ke dokumen.');
@@ -8770,11 +8892,105 @@
           this.renderLogos();
           this.renderInstallOptions();
           this.renderGroundingEditor();
+          this.renderLightningEditor();
+          this.applyWatermark();
           this.renderSignaturePreviews();
           EditorView.renderCheckboxes();
           EditorView.renderGroups();
           EditorView.renderPhotos();
           DocView.render();
+        },
+
+        applyWatermark: function () {
+          var cfg = Store.settings || Store.loadSettings() || {};
+          var enabled = !!cfg.watermarkEnabled;
+          var text = (cfg.watermarkText || 'DRAFT').trim() || 'DRAFT';
+          var opacity = parseFloat(cfg.watermarkOpacity || '0.10');
+          if (isNaN(opacity) || opacity <= 0) opacity = 0.10;
+          document.querySelectorAll('.a4-page').forEach(function (page) {
+            var old = page.querySelector('.pdf-watermark-layer');
+            if (old) old.remove();
+            if (!enabled) return;
+            var layer = document.createElement('div');
+            layer.className = 'pdf-watermark-layer';
+            var span = document.createElement('span');
+            span.textContent = text;
+            span.style.opacity = String(opacity);
+            layer.appendChild(span);
+            page.appendChild(layer);
+          });
+        },
+
+        renderLightningEditor: function () {
+          var s = Store.state;
+          var on = !!s.includeLightning;
+          var wrap = $('lightning-fields-wrap');
+          var pill = $('grounding-status-pill');
+          if (wrap) { wrap.classList.toggle('hidden', !on); wrap.style.display = on ? 'flex' : 'none'; }
+          if (pill) { pill.style.display = (s.includeGrounding || on) ? 'inline-block' : 'none'; }
+          if ($('inp-includeLightning')) $('inp-includeLightning').checked = on;
+          if ($('inp-lightningMeter')) $('inp-lightningMeter').value = s.lightningMeter || 'Kyoritsu 4105A';
+          if ($('inp-lightningType')) $('inp-lightningType').value = s.lightningType || 'Konvensional (Franklin Rod)';
+          var box = $('lightning-rows-box');
+          if (!box) return;
+          if (!Array.isArray(s.lightningItems) || !s.lightningItems.length) {
+            s.lightningItems = [
+              { point: 'Air Terminal / Finial Atap', value: '', limit: '5' },
+              { point: 'Bak Kontrol / Grounding Petir', value: '', limit: '5' }
+            ];
+          }
+          box.innerHTML = s.lightningItems.map(function (it, idx) {
+            var rawV = String((it && it.value) || '').trim();
+            var lim = parseFloat((it && it.limit) || '5') || 5;
+            var numV = parseFloat(rawV.replace(',', '.'));
+            var badge = '';
+            if (rawV && !isNaN(numV)) {
+              badge = numV <= lim
+                ? '<span style="font-size:10px;font-weight:800;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 6px;border-radius:4px;">LULUS</span>'
+                : '<span style="font-size:10px;font-weight:800;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:2px 6px;border-radius:4px;">GAGAL</span>';
+            }
+            return '<div style="display:grid;grid-template-columns:1fr 78px 68px auto;gap:5px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:5px 6px;">' +
+              '<input type="text" class="input-ctrl lgt-pt" data-idx="' + idx + '" value="' + esc(it.point || '') + '" placeholder="Titik ukur penangkal petir" style="padding:5px 7px;font-size:11.5px;" />' +
+              '<input type="text" class="input-ctrl lgt-val" data-idx="' + idx + '" value="' + esc(it.value || '') + '" placeholder="Ohm" style="padding:5px 6px;font-size:11.5px;text-align:center;" />' +
+              '<select class="select-ctrl lgt-lim" data-idx="' + idx + '" style="padding:5px 4px;font-size:11px;">' +
+                '<option value="5"' + (String(it.limit || '5') === '5' ? ' selected' : '') + '>&le;5&Omega;</option>' +
+                '<option value="2"' + (String(it.limit) === '2' ? ' selected' : '') + '>&le;2&Omega;</option>' +
+              '</select>' +
+              '<div style="display:flex;align-items:center;gap:4px;">' + badge +
+                '<button type="button" class="btn btn-danger btn-xs lgt-del" data-idx="' + idx + '" title="Hapus titik" style="padding:3px 6px;">&times;</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          box.querySelectorAll('.lgt-pt').forEach(function (inp) {
+            inp.addEventListener('input', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.lightningItems[i]) Store.state.lightningItems[i].point = e.target.value;
+              DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.lgt-val').forEach(function (inp) {
+            inp.addEventListener('input', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.lightningItems[i]) Store.state.lightningItems[i].value = e.target.value;
+              DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.lgt-lim').forEach(function (sel) {
+            sel.addEventListener('change', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.lightningItems[i]) Store.state.lightningItems[i].limit = e.target.value;
+              App.renderLightningEditor(); DocView.scheduleRender('megger'); Store.saveDraft();
+            });
+          });
+          box.querySelectorAll('.lgt-del').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              var i = +e.target.getAttribute('data-idx');
+              if (Store.state.lightningItems.length > 1) {
+                Store.state.lightningItems.splice(i, 1);
+                App.renderLightningEditor(); DocView.scheduleRender('megger'); Store.saveDraft();
+              }
+            });
+          });
         },
 
         renderGroundingEditor: function () {
@@ -8783,7 +8999,7 @@
           var wrap = $('grounding-fields-wrap');
           var pill = $('grounding-status-pill');
           if (wrap) { wrap.classList.toggle('hidden', !on); wrap.style.display = on ? 'flex' : 'none'; }
-          if (pill) { pill.style.display = on ? 'inline-block' : 'none'; }
+          if (pill) { pill.style.display = (on || s.includeLightning) ? 'inline-block' : 'none'; }
           var box = $('grounding-rows-box');
           if (!box) return;
           if (!Array.isArray(s.groundingItems) || !s.groundingItems.length) {
@@ -9318,14 +9534,41 @@
             'inp-floorStart': 'floorStart', 'inp-floorEnd': 'floorEnd', 'inp-conclusionNote': 'conclusionNote',
             'inp-mcbUtama': 'mcbUtama', 'inp-dayaTerpasang': 'dayaTerpasang', 'inp-dayaTerpakai': 'dayaTerpakai',
             'inp-kondisiPanel': 'kondisiPanel', 'inp-kondisiKabel': 'kondisiKabel', 'inp-groundingPE': 'groundingPE',
-            'inp-installNote': 'installNote', 'inp-groundingMeter': 'groundingMeter', 'inp-groundingMethod': 'groundingMethod'
+            'inp-installNote': 'installNote', 'inp-groundingMeter': 'groundingMeter', 'inp-groundingMethod': 'groundingMethod',
+            'inp-lightningMeter': 'lightningMeter', 'inp-lightningType': 'lightningType'
           };
           var meggerOnlyFields = {
             'inp-floorStart': true, 'inp-floorEnd': true, 'inp-conclusionNote': true,
             'inp-mcbUtama': true, 'inp-dayaTerpasang': true, 'inp-dayaTerpakai': true,
             'inp-kondisiPanel': true, 'inp-kondisiKabel': true, 'inp-groundingPE': true,
-            'inp-installNote': true, 'inp-groundingMeter': true, 'inp-groundingMethod': true
+            'inp-installNote': true, 'inp-groundingMeter': true, 'inp-groundingMethod': true,
+            'inp-lightningMeter': true, 'inp-lightningType': true
           };
+          document.querySelectorAll('[data-wm-preset]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var val = btn.getAttribute('data-wm-preset') || 'DRAFT';
+              if ($('set-watermarkText')) $('set-watermarkText').value = val;
+              if ($('set-watermarkEnabled')) $('set-watermarkEnabled').checked = true;
+            });
+          });
+          if ($('inp-includeLightning')) {
+            $('inp-includeLightning').addEventListener('change', function (e) {
+              Store.state.includeLightning = !!e.target.checked;
+              self.renderLightningEditor();
+              DocView.render();
+              self.applyWatermark();
+              Store.saveDraft();
+            });
+          }
+          if ($('btn-add-lightning-row')) {
+            $('btn-add-lightning-row').addEventListener('click', function () {
+              if (!Array.isArray(Store.state.lightningItems)) Store.state.lightningItems = [];
+              Store.state.lightningItems.push({ point: 'Titik Penangkal Petir #' + (Store.state.lightningItems.length + 1), value: '', limit: '5' });
+              self.renderLightningEditor();
+              DocView.scheduleRender('megger');
+              Store.saveDraft();
+            });
+          }
           if ($('inp-includeGrounding')) {
             $('inp-includeGrounding').addEventListener('change', function (e) {
               Store.state.includeGrounding = !!e.target.checked;
