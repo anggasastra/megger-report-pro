@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.14",
-    "fileName":  "patch-v1.3.14.html",
-    "sha256":  "5cc4c28ba7d8380a7d0566d616967653d079fe0b5b8ee8e1f845859c9e83820f",
-    "notes":  "Menu bertingkat minimalis, kop logo sejajar, identitas 100% universal, pengaturan rapi, statusbar docked di bawah, dan Single Line Diagram (SLD) Builder dari 0",
-    "publishedAt":  "2026-12-27T02:16:11.6773744+08:00"
+    "version":  "1.3.15",
+    "fileName":  "patch-v1.3.15.html",
+    "sha256":  "f50636755dea3e661db1af4a39e84f2088f081e27477f4d76d9c78939b6339bd",
+    "notes":  "Perbesar teks UI, kop, logo \u0026 header PDF, pisahkan menu SLD, dan SLD Builder v2 (Mode Simple Atas-Bawah/Kiri-Kanan + Blok Kotak + Legenda Simbol Kanan + Mode Manual Kanvas Bebas)",
+    "publishedAt":  "2026-12-27T02:40:47.1322630+08:00"
 }

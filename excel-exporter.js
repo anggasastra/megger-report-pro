@@ -53,24 +53,24 @@ function addKopSurat(ws, wb, cfg, colCount, logoDataUrl) {
   ws.mergeCells(`B3:${lastCol}3`);
   ws.mergeCells(`B4:${lastCol}4`);
 
-  ws.getRow(1).height = 22;
-  ws.getRow(2).height = 16;
-  ws.getRow(3).height = 15;
-  ws.getRow(4).height = 16;
+  ws.getRow(1).height = 26;
+  ws.getRow(2).height = 18;
+  ws.getRow(3).height = 17;
+  ws.getRow(4).height = 17;
 
   const c1 = ws.getCell('B1');
   c1.value = (cfg.companyName || 'PERUSAHAAN INSTALATIR LISTRIK').toUpperCase();
-  c1.font = { name: 'Segoe UI', size: 14, bold: true, color: { argb: NAVY } };
+  c1.font = { name: 'Segoe UI', size: 17, bold: true, color: { argb: NAVY } };
   c1.alignment = { horizontal: 'center', vertical: 'middle' };
 
   const c2 = ws.getCell('B2');
   c2.value = cfg.companyTagline || '';
-  c2.font = { name: 'Segoe UI', size: 9, bold: true, color: { argb: SLATE_DARK } };
+  c2.font = { name: 'Segoe UI', size: 10.5, bold: true, color: { argb: SLATE_DARK } };
   c2.alignment = { horizontal: 'center', vertical: 'middle' };
 
   const c3 = ws.getCell('B3');
   c3.value = cfg.companyAddress || '';
-  c3.font = { name: 'Segoe UI', size: 8.5, color: { argb: SLATE_MID } };
+  c3.font = { name: 'Segoe UI', size: 9.5, color: { argb: SLATE_MID } };
   c3.alignment = { horizontal: 'center', vertical: 'middle' };
 
   const contact = [
@@ -79,7 +79,7 @@ function addKopSurat(ws, wb, cfg, colCount, logoDataUrl) {
   ].filter(Boolean).join('  •  ');
   const c4 = ws.getCell('B4');
   c4.value = contact;
-  c4.font = { name: 'Segoe UI', size: 8.5, bold: true, color: { argb: NAVY } };
+  c4.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: NAVY } };
   c4.alignment = { horizontal: 'center', vertical: 'middle' };
 
   for (let c = 1; c <= colCount; c++) {
@@ -90,8 +90,8 @@ function addKopSurat(ws, wb, cfg, colCount, logoDataUrl) {
   if (img) {
     const imgId = wb.addImage({ buffer: img.buffer, extension: img.extension });
     ws.addImage(imgId, {
-      tl: { col: 0.08, row: 0.04 },
-      ext: { width: 84, height: 84 }
+      tl: { col: 0.06, row: 0.04 },
+      ext: { width: 96, height: 96 }
     });
   }
 
