@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.28",
-    "fileName":  "patch-v1.3.28.html",
-    "sha256":  "7e8bcab9ba3ba7047751d2a8d004605c2c59d2fdb61b85058fe6636b11efaa27",
-    "notes":  "Pindahkan posisi QR Code Verifikasi Digital ke sisi kanan Kop Surat Berita Acara agar rapi dan kembalikan tabel TTD menjadi 2 kolom 50/50",
-    "publishedAt":  "2026-12-27T08:59:07.7535779+08:00"
+    "version":  "1.3.29",
+    "fileName":  "patch-v1.3.29.html",
+    "sha256":  "cb4b6a5faa1d2fe55414ef095c370a30984256db1cc08d07aeb806a9d615a867",
+    "notes":  "Pindahkan QR Code Verifikasi ke pojok kanan bawah di bawah TTD dengan ukuran besar 118px, kontras hitam pekat, dan quiet zone 4 modul agar mudah di-scan",
+    "publishedAt":  "2026-12-27T09:22:20.5735687+08:00"
 }
