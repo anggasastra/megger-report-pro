@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, shell, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -60,9 +60,10 @@ function getEffectiveVersion() {
 
 function createMainWindow() {
   const iconFile = resolveAppIcon();
+  const workArea = screen.getPrimaryDisplay().workArea;
   const mainWindow = new BrowserWindow({
-    width: 1366,
-    height: 820,
+    width: Math.min(1366, workArea.width),
+    height: Math.min(820, workArea.height),
     minWidth: 960,
     minHeight: 640,
     icon: iconFile,
@@ -91,8 +92,12 @@ function createMainWindow() {
   mainWindow.loadFile(liveOta ? liveOta.htmlFile : path.join(__dirname, 'index.html'));
 
   mainWindow.once('ready-to-show', () => {
-    mainWindow.maximize();
-    mainWindow.show();
+    if (process.platform === 'win32') {
+      mainWindow.maximize();
+    } else {
+      mainWindow.show();
+      mainWindow.maximize();
+    }
   });
 }
 
