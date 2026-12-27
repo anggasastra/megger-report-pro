@@ -4819,7 +4819,7 @@
           // Sheet 1 Fields
           $('doc-ba-number').textContent = baNum;
           $('doc-ba-lampiran-megger').textContent = meggerNum;
-          if ($('doc-ba-lampiran-ground')) $('doc-ba-lampiran-ground').style.display = s.includeGrounding ? 'inline' : 'none';
+          if ($('doc-ba-lampiran-ground')) $('doc-ba-lampiran-ground').style.display = (s.includeGrounding || s.includeLightning) ? 'inline' : 'none';
           $('doc-ba-location').innerHTML = locHtml;
           var baMetaParts = [];
           if ((s.panelCode || '').trim()) baMetaParts.push('Panel/SLD: <strong>' + esc(s.panelCode.trim()) + '</strong>');
@@ -4865,6 +4865,7 @@
           App.renderLogos();
           App.renderSignatures();
           this.updatePageNumbers();
+          if (typeof App.applyWatermark === 'function') App.applyWatermark();
         },
 
         _renderTimer: null,
@@ -4914,6 +4915,7 @@
           App.renderLogos(mount);
           App.renderSignatures(mount);
           this.updatePageNumbers();
+          if (typeof App.applyWatermark === 'function') App.applyWatermark();
         },
 
         renderSldSheet: function (s, cfg, locHtml, baNum, meggerNum, insp, wit, inspRole, witRole, compName) {
@@ -4948,7 +4950,7 @@
           mount.innerHTML = '<div class="a4-page">' +
             '<div class="doc-header" style="margin-bottom:8px;">' +
               '<div class="doc-kop-wrap">' +
-                '<div class="doc-logo-slot" data-logo-slot="1"></div>' +
+                '<div class="logo-slot" style="width:44px;height:44px;flex-shrink:0;"></div>' +
                 '<div class="doc-kop-text">' +
                   '<div class="doc-company">' + esc(compName) + '</div>' +
                   '<div class="doc-title" style="font-size:13px;">LAMPIRAN SINGLE LINE DIAGRAM (SLD) &amp; RINGKASAN PANEL</div>' +
@@ -4984,6 +4986,7 @@
           App.renderLogos(mount);
           App.renderSignatures(mount);
           this.updatePageNumbers();
+          if (typeof App.applyWatermark === 'function') App.applyWatermark();
         },
 
         scheduleRender: function (scope, delayMs) {
@@ -6227,8 +6230,8 @@
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 141) + '" font-size="8.2" font-weight="700" fill="#475569">NOMOR GAMBAR:</text>';
             svg += '<text x="' + (rx + 8) + '" y="' + (ty + 157) + '" font-size="9.4" font-weight="800" fill="#0f172a">' + esc(String(d.docno || '').slice(0, 30)) + '</text>';
 
-            var inspSig = (Store.state && Store.state.inspectorSig) || (Store.settings && Store.settings.inspectorSig) || '';
-            var witSig = (Store.state && Store.state.witnessSig) || (Store.settings && Store.settings.witnessSig) || '';
+            var inspSig = (Store.state && (Store.state.sigInspector || Store.state.inspectorSig)) || (Store.settings && (Store.settings.defaultSigInspector || Store.settings.inspectorSig)) || '';
+            var witSig = (Store.state && (Store.state.sigWitness || Store.state.witnessSig)) || (Store.settings && Store.settings.witnessSig) || '';
             var todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
             svg += '<line x1="' + rx + '" y1="' + (ty + 206) + '" x2="' + (rx + rw) + '" y2="' + (ty + 206) + '" stroke="#1B365D" stroke-width="1"/>';
             svg += '<line x1="' + (rx + rw / 2) + '" y1="' + (ty + 165) + '" x2="' + (rx + rw / 2) + '" y2="' + (ty + th) + '" stroke="#1B365D" stroke-width="1"/>';
@@ -7968,7 +7971,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.25',
+        APP_VERSION: '1.3.26',
         _updating: false,
 
         checkForUpdate: async function (manual) {
