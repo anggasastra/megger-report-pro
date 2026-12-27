@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.33",
-    "fileName":  "patch-v1.3.33.html",
-    "sha256":  "31ce1807fe469b632bb8a11ce9d5df0e82cc79f24281089e5627e3a8b724f6aa",
-    "notes":  "Tambahkan dukungan QR Short-Link Supabase (?id=) agar QR super renggang \u0026 instan di-scan di kertas A4, auto-sinkron saat Export PDF, serta skema SQL \u0026 config.js untuk portal Vercel",
-    "publishedAt":  "2026-12-27T09:57:33.4298251+08:00"
+    "version":  "1.3.34",
+    "fileName":  "patch-v1.3.34.html",
+    "sha256":  "e41c1666bc52acf2eac30465a26bb6b9e1181937d9588636596e7915999c0fab",
+    "notes":  "Kirim seluruh detail titik pengukuran Megger per grup, parameter uji, kondisi instalasi, dan kesimpulan lengkap ke Supabase \u0026 Portal Verifikasi QR",
+    "publishedAt":  "2026-12-27T10:24:36.9769607+08:00"
 }

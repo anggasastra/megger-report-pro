@@ -8274,49 +8274,75 @@
           var s = Store.state || {}, cfg = Store.settings || DEFAULT_SETTINGS;
           var is3P = s.phaseType !== '1 Phase';
           var grps = is3P ? (s.meggerGroups3P || []) : (s.meggerGroups1P || []);
-          var self = this;
-          var rows = grps.slice(0, 14).map(function (g) {
+          var useFull = this.hasSupabase();
+          var targetGrps = useFull ? grps : grps.slice(0, 8);
+          var groups = targetGrps.map(function (g) {
             var cab = (g.cableType === 'Lainnya' && g.cableCustom) ? g.cableCustom : (g.cableType || '-');
-            if (is3P) {
-              var ll = self.compact3P(g.rs, g.st, g.tr);
-              var ln = self.compact3P(g.rn, g.sn, g.tn);
-              var lg = self.compact3P(g.rg, g.sg, g.tg);
-              return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), ll, ln, lg, g.status || '-'];
-            }
-            return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), g.ln || '-', g.lg || '-', g.ng || '-', g.status || '-'];
+            var pts = (Array.isArray(g.items) ? g.items : []).map(function (it) {
+              var val = String((it && it.measuredValue) || '').trim();
+              var ev = EditorView.parsePointStatus(val, s.testVoltage);
+              var st = ev.empty ? '-' : ((ev.isFailPu || ev.isLow) ? 'TIDAK LULUS' : 'LULUS');
+              var pName = String((it && it.pointName) || '-').trim();
+              return [useFull ? pName : pName.slice(0, 24), val || '-', st];
+            });
+            var gName = String(g.groupName || '-').trim();
+            var gSub = String(g.subArea || '').trim();
+            var gCat = String(g.category || '').trim();
+            var obj = {
+              name: useFull ? gName : gName.slice(0, 26),
+              cab: useFull ? String(cab).trim() : String(cab).trim().slice(0, 20),
+              pts: pts
+            };
+            if (gSub) obj.sub = useFull ? gSub : gSub.slice(0, 24);
+            if (gCat) obj.cat = useFull ? gCat : gCat.slice(0, 20);
+            return obj;
           });
-          var gnd = s.includeGrounding && Array.isArray(s.groundingItems) ? s.groundingItems.slice(0, 6).map(function (it) {
+          var gndSrc = s.includeGrounding && Array.isArray(s.groundingItems) ? (useFull ? s.groundingItems : s.groundingItems.slice(0, 6)) : [];
+          var gnd = gndSrc.map(function (it) {
             var rawV = String((it && it.value) || '').trim(), lim = parseFloat((it && it.limit) || '5') || 5, nv = parseFloat(rawV.replace(',', '.'));
             var st = (rawV && !isNaN(nv)) ? (nv <= lim ? 'LULUS' : 'TIDAK LULUS') : '-';
-            return [String(it.point || '-').slice(0, 28), rawV || '-', String(lim), st];
-          }) : [];
-          var lgt = s.includeLightning && Array.isArray(s.lightningItems) ? s.lightningItems.slice(0, 6).map(function (it) {
+            var pt = String((it && it.point) || '-').trim();
+            return [useFull ? pt : pt.slice(0, 28), rawV || '-', String(lim), st];
+          });
+          var lgtSrc = s.includeLightning && Array.isArray(s.lightningItems) ? (useFull ? s.lightningItems : s.lightningItems.slice(0, 6)) : [];
+          var lgt = lgtSrc.map(function (it) {
             var rawV = String((it && it.value) || '').trim(), lim = parseFloat((it && it.limit) || '5') || 5, nv = parseFloat(rawV.replace(',', '.'));
             var st = (rawV && !isNaN(nv)) ? (nv <= lim ? 'LULUS' : 'TIDAK LULUS') : '-';
-            return [String(it.point || '-').slice(0, 28), rawV || '-', String(lim), st];
-          }) : [];
+            var pt = String((it && it.point) || '-').trim();
+            return [useFull ? pt : pt.slice(0, 28), rawV || '-', String(lim), st];
+          });
+          var locStr = (s.location || '-').trim();
           var payload = {
-            v: 1,
+            v: 2,
             co: (cfg.companyName || DEFAULT_SETTINGS.companyName).trim(),
             ba: Store.baNo(s),
             mg: Store.meggerNo(s),
             dt: [s.day, s.date, s.month, s.year].filter(Boolean).join(' '),
-            loc: (s.location || '-').trim().slice(0, 65),
+            loc: useFull ? locStr : locStr.slice(0, 65),
             ph: s.phaseType || '3 Phase',
             cat: s.baCategory || 'Instalasi Baru',
             mtr: ((cfg.meterBrand || '') + ' ' + (cfg.meterModel || '')).trim(),
             insp: (s.inspectorName || cfg.defaultInspector || '-').trim(),
             wit: (s.witnessName || '-').trim(),
-            rows: rows
+            groups: groups
           };
           var optFields = {
-            tg: (cfg.companyTagline || '').trim().slice(0, 90),
-            pnl: (s.panelCode || '').trim().slice(0, 30),
-            nidi: (s.nidiPln || '').trim().slice(0, 25),
-            mcb: (s.mcbUtama || '').trim().slice(0, 20),
-            dy: (s.dayaTerpasang || '').trim().slice(0, 20),
+            tg: (cfg.companyTagline || '').trim().slice(0, useFull ? 180 : 90),
+            pnl: (s.panelCode || '').trim().slice(0, useFull ? 80 : 30),
+            nidi: (s.nidiPln || '').trim().slice(0, useFull ? 50 : 25),
+            mcb: (s.mcbUtama || '').trim().slice(0, useFull ? 40 : 20),
+            dy: (s.dayaTerpasang || '').trim().slice(0, useFull ? 40 : 20),
+            dyp: (s.dayaTerpakai || '').trim().slice(0, useFull ? 40 : 20),
+            tv: (s.testVoltage || '').trim(),
+            mcap: (cfg.meterCap || '').trim(),
+            mdur: (cfg.meterDur || '').trim(),
             sn: (cfg.meterSn || '').trim(),
-            cal: ((cfg.meterCalNo || '') + (cfg.meterCalExp ? (' s.d. ' + cfg.meterCalExp) : '')).trim()
+            cal: ((cfg.meterCalNo || '') + (cfg.meterCalExp ? (' s.d. ' + cfg.meterCalExp) : '')).trim(),
+            kp: useFull ? (s.kondisiPanel || '').trim() : '',
+            kk: useFull ? (s.kondisiKabel || '').trim() : '',
+            kpe: useFull ? (s.groundingPE || '').trim() : '',
+            amb: useFull ? (s.ambientEnv || '').trim() : '',
+            note: useFull ? (s.conclusionNote || '').trim() : ''
           };
           Object.keys(optFields).forEach(function (k) { if (optFields[k]) payload[k] = optFields[k]; });
           if (gnd.length) payload.gnd = gnd;
@@ -8463,7 +8489,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.33',
+        APP_VERSION: '1.3.34',
         _updating: false,
 
         checkForUpdate: async function (manual) {

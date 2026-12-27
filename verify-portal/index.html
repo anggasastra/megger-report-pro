@@ -493,6 +493,88 @@
       border: 1px solid var(--slate-200);
       border-radius: 10px;
     }
+    .grp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .grp-block {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .grp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .grp-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .grp-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .grp-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .grp-sub {
+      font-size: 12px;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+    .grp-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .grp-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--white);
+      color: var(--navy-800);
+      border: 1px solid var(--slate-300);
+    }
+    .grp-block .table-wrap {
+      border: none;
+      border-radius: 0;
+    }
+    .note-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--sky-600);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--slate-900);
+      white-space: pre-line;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -908,13 +990,27 @@
         <div class="table-toolbar" id="megger-toolbar" style="display:none;">
           <div class="search-box">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="megger-filter-inp" placeholder="Cari jalur, grup, atau kabel..." />
+            <input type="text" id="megger-filter-inp" placeholder="Cari grup, titik ukur, atau kabel..." />
           </div>
           <span id="megger-filter-info" style="font-size:12px;color:#64748b;font-weight:600;"></span>
         </div>
-        <div class="table-wrap">
+        <div class="grp-list" id="megger-groups-wrap" style="display:none;"></div>
+        <div class="table-wrap" id="megger-table-wrap">
           <table id="megger-table"></table>
         </div>
+      </section>
+
+      <!-- Kondisi Instalasi & Lingkungan (opsional) -->
+      <section class="card" id="cond-card" style="display:none;">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h2 class="card-title">Kondisi Instalasi &amp; Lingkungan</h2>
+          </div>
+        </div>
+        <div class="info-grid" id="cond-info-grid"></div>
       </section>
 
       <!-- 4. Hasil Pengujian Grounding -->
@@ -947,6 +1043,19 @@
         <div class="table-wrap">
           <table id="lightning-table"></table>
         </div>
+      </section>
+
+      <!-- Kesimpulan Pengujian (opsional) -->
+      <section class="card" id="note-card" style="display:none;">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h2 class="card-title">Kesimpulan &amp; Rekomendasi Pengujian</h2>
+          </div>
+        </div>
+        <div class="note-box" id="note-box-text"></div>
       </section>
 
       <!-- Penanggung Jawab -->
@@ -1151,8 +1260,84 @@
         return m ? parseFloat(m[0]) : null;
       }
 
+      var currentMeggerGroups = [];
+
       function renderMeggerTable(filterQuery) {
         var q = String(filterQuery || '').trim().toLowerCase();
+        var grpWrap = document.getElementById('megger-groups-wrap');
+        var tblWrap = document.getElementById('megger-table-wrap');
+        var infoEl = document.getElementById('megger-filter-info');
+
+        if (currentMeggerGroups.length) {
+          grpWrap.style.display = 'flex';
+          tblWrap.style.display = 'none';
+          var shownGrps = 0;
+          var shownPts = 0;
+          var totalPts = 0;
+          var html = [];
+          currentMeggerGroups.forEach(function (g, gi) {
+            var pts = Array.isArray(g.pts) ? g.pts : [];
+            totalPts += pts.length;
+            var grpHay = [g.name, g.sub, g.cab, g.cat].join(' ').toLowerCase();
+            var grpMatched = !q || grpHay.indexOf(q) > -1;
+            var matchedPts = [];
+            pts.forEach(function (pt, pi) {
+              var pHay = [pt[0], pt[1], pt[2]].join(' ').toLowerCase();
+              if (grpMatched || pHay.indexOf(q) > -1) matchedPts.push({ idx: pi + 1, pt: pt });
+            });
+            if (!matchedPts.length && !grpMatched) return;
+            shownGrps++;
+            shownPts += matchedPts.length;
+            var failCnt = 0, passCnt = 0;
+            pts.forEach(function (pt) {
+              var up = String(pt[2] || '').toUpperCase();
+              if (up.indexOf('TIDAK') > -1 || up === 'GAGAL') failCnt++;
+              else if (up === 'LULUS' || up === 'OK') passCnt++;
+            });
+            var grpSt = failCnt ? 'TIDAK LULUS' : (passCnt ? 'LULUS' : '-');
+            var rowsHtml = matchedPts.length ? matchedPts.map(function (item) {
+              var p = item.pt;
+              var valTxt = String(p[1] || '-').trim();
+              if (valTxt && valTxt !== '-' && !/M\u03A9|MOhm/i.test(valTxt) && !/OL/i.test(valTxt)) valTxt = valTxt + ' M\u03A9';
+              return '<tr>' +
+                '<td class="tc" style="width:48px;"><strong>' + item.idx + '</strong></td>' +
+                '<td><strong>' + esc(p[0] || '-') + '</strong></td>' +
+                '<td class="tc num" style="width:130px;">' + esc(valTxt) + '</td>' +
+                '<td class="tc" style="width:135px;">' + statusPill(p[2]) + '</td>' +
+              '</tr>';
+            }).join('') : '<tr><td colspan="4" class="tc" style="color:#64748b;padding:14px;">Belum ada titik ukur pada grup ini.</td></tr>';
+
+            html.push(
+              '<div class="grp-block">' +
+                '<div class="grp-head">' +
+                  '<div class="grp-title-wrap">' +
+                    '<span class="grp-num">' + (gi + 1) + '</span>' +
+                    '<div>' +
+                      '<div class="grp-name">' + esc(g.name || ('Grup ' + (gi + 1))) + '</div>' +
+                      (g.sub ? '<div class="grp-sub">' + esc(g.sub) + '</div>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="grp-meta">' +
+                    (g.cab && g.cab !== '-' ? '<span class="grp-chip">Kabel: ' + esc(g.cab) + '</span>' : '') +
+                    (g.cat ? '<span class="grp-chip">' + esc(g.cat) + '</span>' : '') +
+                    statusPill(grpSt) +
+                  '</div>' +
+                '</div>' +
+                '<div class="table-wrap">' +
+                  '<table><thead><tr><th class="tc">No</th><th>Titik Pengukuran</th><th class="tc">Hasil Ukur</th><th class="tc">Status</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+                '</div>' +
+              '</div>'
+            );
+          });
+          grpWrap.innerHTML = html.length ? html.join('') : '<div style="text-align:center;color:#64748b;padding:22px;border:1px solid var(--slate-200);border-radius:10px;">Tidak ada grup atau titik pengukuran yang cocok.</div>';
+          if (infoEl) {
+            infoEl.textContent = q ? ('Menampilkan ' + shownPts + ' dari ' + totalPts + ' titik (' + shownGrps + ' grup)') : '';
+          }
+          return;
+        }
+
+        grpWrap.style.display = 'none';
+        tblWrap.style.display = 'block';
         var filtered = [];
         for (var i = 0; i < currentMeggerRows.length; i++) {
           var r = currentMeggerRows[i];
@@ -1178,7 +1363,6 @@
         }).join('') : '<tr><td colspan="7" class="tc" style="color:#64748b;padding:18px;">Tidak ada baris pengujian yang cocok.</td></tr>';
 
         document.getElementById('megger-table').innerHTML = thead + '<tbody>' + tbody + '</tbody>';
-        var infoEl = document.getElementById('megger-filter-info');
         if (infoEl) {
           infoEl.textContent = q ? ('Menampilkan ' + filtered.length + ' dari ' + currentMeggerRows.length + ' jalur') : '';
         }
@@ -1239,43 +1423,77 @@
           document.getElementById('verify-timestamp').textContent = '';
         }
 
-        // Compute KPIs
+        // Compute KPIs (supports v2 detailed groups & v1 legacy rows)
+        var groups = Array.isArray(d.groups) ? d.groups : [];
         var rows = Array.isArray(d.rows) ? d.rows : [];
         var passCount = 0;
+        var totalChecked = 0;
+        var totalItems = 0;
         var minVal = null;
         var minRaw = '';
-        rows.forEach(function (r) {
-          var st = String(r[5] || '').toUpperCase();
-          if (st === 'LULUS' || st === 'OK' || st === 'LAYAK') passCount++;
-          [r[2], r[3], r[4]].forEach(function (v) {
-            var n = parseReadingNum(v);
-            if (n !== null && (minVal === null || n < minVal)) {
-              minVal = n;
-              minRaw = String(v).trim();
-            }
+        var hasHighOnly = false;
+        var highSample = '';
+        if (groups.length) {
+          groups.forEach(function (g) {
+            var pts = Array.isArray(g.pts) ? g.pts : [];
+            pts.forEach(function (pt) {
+              totalItems++;
+              var rawV = String(pt[1] || '').trim();
+              var st = String(pt[2] || '').toUpperCase();
+              if (st === 'LULUS' || st === 'OK' || st === 'LAYAK') { passCount++; totalChecked++; }
+              else if (st.indexOf('TIDAK') > -1 || st === 'GAGAL') { totalChecked++; }
+              if (rawV && rawV !== '-') {
+                if (/^\s*(OL|\u221E|>)/i.test(rawV)) {
+                  hasHighOnly = true;
+                  if (!highSample) highSample = rawV;
+                } else {
+                  var n = parseReadingNum(rawV);
+                  if (n !== null && (minVal === null || n < minVal)) {
+                    minVal = n;
+                    minRaw = rawV;
+                  }
+                }
+              }
+            });
           });
-        });
-        var passPct = rows.length ? Math.round((passCount / rows.length) * 100) : 0;
+        } else {
+          totalItems = rows.length;
+          totalChecked = rows.length;
+          rows.forEach(function (r) {
+            var st = String(r[5] || '').toUpperCase();
+            if (st === 'LULUS' || st === 'OK' || st === 'LAYAK') passCount++;
+            [r[2], r[3], r[4]].forEach(function (v) {
+              var n = parseReadingNum(v);
+              if (n !== null && (minVal === null || n < minVal)) {
+                minVal = n;
+                minRaw = String(v).trim();
+              }
+            });
+          });
+        }
+        var minDisplay = minRaw ? (/(M\u03A9|MOhm|OL)/i.test(minRaw) ? minRaw : (minRaw + ' M\u03A9')) : (hasHighOnly ? (/(M\u03A9|MOhm|OL)/i.test(highSample) ? highSample : (highSample + ' M\u03A9')) : '-');
+        var passPct = totalChecked ? Math.round((passCount / totalChecked) * 100) : 0;
         var gndCount = Array.isArray(d.gnd) ? d.gnd.length : 0;
         var lgtCount = Array.isArray(d.lgt) ? d.lgt.length : 0;
         var extraCount = gndCount + lgtCount;
+        var puilMin = /500/.test(String(d.tv || '')) ? '0.5' : '1';
 
         document.getElementById('kpi-grid').innerHTML = [
           '<div class="kpi-card">' +
-            '<span class="kpi-label">Jalur Megger Diuji</span>' +
-            '<span class="kpi-value">' + rows.length + ' Jalur</span>' +
-            '<span class="kpi-sub">' + esc(d.ph || 'Instalasi Listrik') + '</span>' +
+            '<span class="kpi-label">' + (groups.length ? 'Titik Ukur Megger' : 'Jalur Megger Diuji') + '</span>' +
+            '<span class="kpi-value">' + totalItems + (groups.length ? ' Titik' : ' Jalur') + '</span>' +
+            '<span class="kpi-sub">' + (groups.length ? (groups.length + ' Grup &bull; ' + esc(d.ph || 'Instalasi Listrik')) : esc(d.ph || 'Instalasi Listrik')) + '</span>' +
           '</div>',
           '<div class="kpi-card">' +
             '<span class="kpi-label">Tingkat Kelulusan</span>' +
-            '<span class="kpi-value ' + (rows.length && passCount === rows.length ? 'ok' : (rows.length ? 'bad' : '')) + '">' + (rows.length ? (passPct + '%') : '-') + '</span>' +
-            '<span class="kpi-sub">' + passCount + ' dari ' + rows.length + ' jalur lulus</span>' +
+            '<span class="kpi-value ' + (totalChecked && passCount === totalChecked ? 'ok' : (totalChecked ? 'bad' : '')) + '">' + (totalChecked ? (passPct + '%') : '-') + '</span>' +
+            '<span class="kpi-sub">' + passCount + ' dari ' + totalChecked + (groups.length ? ' titik lulus' : ' jalur lulus') + '</span>' +
             '<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:' + passPct + '%;background:' + (passPct === 100 ? '#10b981' : '#f59e0b') + ';"></div></div>' +
           '</div>',
           '<div class="kpi-card">' +
             '<span class="kpi-label">Isolasi Terendah</span>' +
-            '<span class="kpi-value">' + esc(minRaw ? (minRaw + ' M\u03A9') : '-') + '</span>' +
-            '<span class="kpi-sub">Standar PUIL &ge; 1 M&Omega;</span>' +
+            '<span class="kpi-value">' + esc(minDisplay) + '</span>' +
+            '<span class="kpi-sub">Standar PUIL &ge; ' + puilMin + ' M&Omega;' + (d.tv ? (' (' + esc(d.tv) + ')') : '') + '</span>' +
           '</div>',
           '<div class="kpi-card">' +
             '<span class="kpi-label">Uji Tambahan</span>' +
@@ -1286,31 +1504,59 @@
 
         document.getElementById('sys-phase-pill').textContent = d.ph || 'Instalasi Listrik';
 
-        document.getElementById('doc-info-grid').innerHTML = [
+        var docItems = [
           infoItem('Nomor Berita Acara', d.ba, true),
           infoItem('Nomor Laporan Megger', d.mg, true),
           infoItem('Tanggal Pengujian', d.dt, false),
           infoItem('Lokasi / Proyek', d.loc, false),
           infoItem('Kode Panel / SLD', d.pnl, false),
           infoItem('Sistem Instalasi', d.ph, false),
-          infoItem('MCB Utama / Daya Terpasang', [d.mcb, d.dy].filter(Boolean).join(' / ') || '-', false),
-          infoItem('NIDI / ID Pelanggan PLN', d.nidi, false),
-          infoItem('Kategori Hasil', d.cat, false)
-        ].join('');
+          infoItem('MCB Utama / Daya Terpasang', [d.mcb, d.dy].filter(Boolean).join(' / ') || '-', false)
+        ];
+        if (d.dyp) docItems.push(infoItem('Daya Terpakai / Beban', d.dyp, false));
+        docItems.push(infoItem('NIDI / ID Pelanggan PLN', d.nidi, false));
+        docItems.push(infoItem('Kategori Hasil', d.cat, false));
+        document.getElementById('doc-info-grid').innerHTML = docItems.join('');
 
-        document.getElementById('meter-info-grid').innerHTML = [
+        var meterItems = [
           infoItem('Alat Ukur Megger', d.mtr, false),
           infoItem('Nomor Seri (S/N)', d.sn, true),
           infoItem('Sertifikat Kalibrasi', d.cal, false)
-        ].join('');
+        ];
+        if (d.tv) meterItems.push(infoItem('Tegangan Uji', d.tv, true));
+        if (d.mcap) meterItems.push(infoItem('Kapasitas Ukur', d.mcap, false));
+        if (d.mdur) meterItems.push(infoItem('Durasi Pengujian', d.mdur, false));
+        document.getElementById('meter-info-grid').innerHTML = meterItems.join('');
 
+        var condCard = document.getElementById('cond-card');
+        var condItems = [];
+        if (d.kp) condItems.push(infoItem('Kondisi Panel', d.kp, false));
+        if (d.kk) condItems.push(infoItem('Kondisi Kabel & Terminasi', d.kk, false));
+        if (d.kpe) condItems.push(infoItem('Sistem Grounding / PE', d.kpe, false));
+        if (d.amb) condItems.push(infoItem('Suhu & Lingkungan', d.amb, false));
+        if (condItems.length) {
+          condCard.style.display = 'block';
+          document.getElementById('cond-info-grid').innerHTML = condItems.join('');
+        } else {
+          condCard.style.display = 'none';
+        }
+
+        var noteCard = document.getElementById('note-card');
+        if (d.note) {
+          noteCard.style.display = 'block';
+          document.getElementById('note-box-text').textContent = d.note;
+        } else {
+          noteCard.style.display = 'none';
+        }
+
+        currentMeggerGroups = groups;
         currentMeggerRows = rows;
         currentIs3P = String(d.ph || '').indexOf('3') > -1;
-        document.getElementById('megger-count-pill').textContent = rows.length + ' Jalur Diuji';
+        document.getElementById('megger-count-pill').textContent = groups.length ? (groups.length + ' Grup (' + totalItems + ' Titik)') : (rows.length + ' Jalur Diuji');
         var toolbar = document.getElementById('megger-toolbar');
         var filterInp = document.getElementById('megger-filter-inp');
         filterInp.value = '';
-        toolbar.style.display = rows.length > 5 ? 'flex' : 'none';
+        toolbar.style.display = (groups.length > 1 || totalItems > 5) ? 'flex' : 'none';
         renderMeggerTable('');
 
         var gndCard = document.getElementById('grounding-card');
