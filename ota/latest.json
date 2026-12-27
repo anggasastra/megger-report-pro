@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.37",
-    "fileName":  "patch-v1.3.37.html",
-    "sha256":  "71cc84dd93bbb4ea1d8c5e54b6cf839004b0151bdc983e461182aabb36d8f71a",
-    "notes":  "Improve UI aplikasi lebih bersih \u0026 konsisten, poles visual PDF Berita Acara (judul, bar seksi, tabel), serta kartu bingkai kotak QR Code elegan dengan label Scan Verifikasi",
-    "publishedAt":  "2026-12-27T10:45:00.4988615+08:00"
+    "version":  "1.3.38",
+    "fileName":  "patch-v1.3.38.html",
+    "sha256":  "c18b703430c0da59ec8b70fd697387a9c62208c2a983e28a5ca765eac939e2b2",
+    "notes":  "Susun ulang urutan sidebar Langkah 2: naikkan Data Instalasi \u0026 Kondisi Panel serta Data Grounding/Penangkal Petir ke atas, dan pindahkan Nilai Pengukuran Per Group tepat sebelum Kesimpulan Akhir",
+    "publishedAt":  "2026-12-27T10:58:07.2079505+08:00"
 }

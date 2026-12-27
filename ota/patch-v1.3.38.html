@@ -2475,52 +2475,7 @@
 
           <div class="form-card">
             <div class="card-head">
-              <h3 class="card-title">B. Nilai Pengukuran Per Group</h3>
-              <div style="display:flex;gap:4px;">
-                <button type="button" id="btn-expand-all-groups" class="btn btn-outline btn-xs" title="Buka semua kartu group">Buka Semua</button>
-                <button type="button" id="btn-collapse-all-groups" class="btn btn-outline btn-xs" title="Lipat semua kartu group agar ringkas">Lipat Semua</button>
-              </div>
-            </div>
-
-            <!-- Collapsible Bulk Input -->
-            <div class="collapsible-panel closed" id="bulk-collapsible-panel">
-              <div class="collapsible-head" id="btn-toggle-bulk-panel">
-                <span style="display:inline-flex;align-items:center;gap:6px;">
-                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                  Input Massal Nilai Ukur (Tempel dari Excel / Catatan)
-                </span>
-                <span id="lbl-bulk-chevron" style="font-size:10.5px;color:var(--brand-blue);">Buka &#9662;</span>
-              </div>
-              <div class="collapsible-body">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                  <span style="font-size:11px;font-weight:700;color:var(--text-sub);">Target Group:</span>
-                  <select id="bulk-target-group" class="select-ctrl" style="width:auto;padding:4px 7px;font-size:11px;font-weight:700;"></select>
-                </div>
-                <textarea id="bulk-input" class="textarea-ctrl" rows="3" style="margin-top:6px;" placeholder="Tempel nilai pisah titik-koma / koma / baris. Mendukung koma desimal Indonesia:&#10;>1000; 980; 195,5; 0,45; OL"></textarea>
-                <div style="display:flex;gap:6px;margin-top:6px;">
-                  <button type="button" id="btn-bulk-apply" class="btn btn-navy btn-sm" style="flex:1;justify-content:center;">Terapkan Nilai</button>
-                  <button type="button" id="btn-bulk-clear" class="btn btn-outline btn-sm">Bersihkan</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Inline Quick Add Custom Cable -->
-            <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" id="inp-new-cable-type" class="input-ctrl" style="flex:1;font-size:11.5px;" placeholder="Tambah jenis kabel baru (contoh: NYFGbY 4x95 mm²)..." />
-              <button type="button" id="btn-add-cable-type" class="btn btn-secondary btn-sm">+ Kabel</button>
-            </div>
-            <div id="custom-cables-box" class="check-grid hidden"></div>
-
-            <div class="field-hint">
-              Angka otomatis diberi satuan <strong>M&Omega;</strong>, sedangkan <strong>OL</strong> tercetak terpusat (8 kolom per baris). Kotak merah muda menandakan nilai di bawah acuan tegangan uji.
-            </div>
-
-            <div id="test-rows-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-
-          <div class="form-card">
-            <div class="card-head">
-              <h3 class="card-title">C. Data Instalasi &amp; Kondisi Panel</h3>
+              <h3 class="card-title">B. Data Instalasi &amp; Kondisi Panel</h3>
             </div>
             <div class="grid-2">
               <div><label class="field-label" for="inp-mcbUtama">MCB Utama</label><input type="text" id="inp-mcbUtama" class="input-ctrl" placeholder="Schneider 3P 63A" /></div>
@@ -2542,7 +2497,7 @@
 
           <div class="form-card">
             <div class="card-head">
-              <h3 class="card-title">C2. Data Grounding Test &amp; Penangkal Petir (Opsional)</h3>
+              <h3 class="card-title">C. Data Grounding Test &amp; Penangkal Petir (Opsional)</h3>
               <span class="count-pill" id="grounding-status-pill" style="display:none;">Aktif</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;">
@@ -2608,7 +2563,52 @@
 
           <div class="form-card">
             <div class="card-head">
-              <h3 class="card-title">D. Kesimpulan Akhir</h3>
+              <h3 class="card-title">D. Nilai Pengukuran Per Group</h3>
+              <div style="display:flex;gap:4px;">
+                <button type="button" id="btn-expand-all-groups" class="btn btn-outline btn-xs" title="Buka semua kartu group">Buka Semua</button>
+                <button type="button" id="btn-collapse-all-groups" class="btn btn-outline btn-xs" title="Lipat semua kartu group agar ringkas">Lipat Semua</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Bulk Input -->
+            <div class="collapsible-panel closed" id="bulk-collapsible-panel">
+              <div class="collapsible-head" id="btn-toggle-bulk-panel">
+                <span style="display:inline-flex;align-items:center;gap:6px;">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                  Input Massal Nilai Ukur (Tempel dari Excel / Catatan)
+                </span>
+                <span id="lbl-bulk-chevron" style="font-size:10.5px;color:var(--brand-blue);">Buka &#9662;</span>
+              </div>
+              <div class="collapsible-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:11px;font-weight:700;color:var(--text-sub);">Target Group:</span>
+                  <select id="bulk-target-group" class="select-ctrl" style="width:auto;padding:4px 7px;font-size:11px;font-weight:700;"></select>
+                </div>
+                <textarea id="bulk-input" class="textarea-ctrl" rows="3" style="margin-top:6px;" placeholder="Tempel nilai pisah titik-koma / koma / baris. Mendukung koma desimal Indonesia:&#10;>1000; 980; 195,5; 0,45; OL"></textarea>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                  <button type="button" id="btn-bulk-apply" class="btn btn-navy btn-sm" style="flex:1;justify-content:center;">Terapkan Nilai</button>
+                  <button type="button" id="btn-bulk-clear" class="btn btn-outline btn-sm">Bersihkan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Quick Add Custom Cable -->
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="inp-new-cable-type" class="input-ctrl" style="flex:1;font-size:11.5px;" placeholder="Tambah jenis kabel baru (contoh: NYFGbY 4x95 mm²)..." />
+              <button type="button" id="btn-add-cable-type" class="btn btn-secondary btn-sm">+ Kabel</button>
+            </div>
+            <div id="custom-cables-box" class="check-grid hidden"></div>
+
+            <div class="field-hint">
+              Angka otomatis diberi satuan <strong>M&Omega;</strong>, sedangkan <strong>OL</strong> tercetak terpusat (8 kolom per baris). Kotak merah muda menandakan nilai di bawah acuan tegangan uji.
+            </div>
+
+            <div id="test-rows-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="form-card">
+            <div class="card-head">
+              <h3 class="card-title">E. Kesimpulan Akhir</h3>
               <button type="button" class="link-action" id="btn-auto-evaluate-bottom">Isi Otomatis dari Nilai</button>
             </div>
             <div id="conclusion-selector-box" style="display:flex;flex-direction:column;gap:6px;"></div>
@@ -8769,7 +8769,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.37',
+        APP_VERSION: '1.3.38',
         _updating: false,
 
         checkForUpdate: async function (manual) {
