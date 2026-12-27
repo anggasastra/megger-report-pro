@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.27",
-    "fileName":  "patch-v1.3.27.html",
-    "sha256":  "7e205707057b00069f07be8b2f5f58e08938042ac0ad43c4ddf01d7abfe9968f",
-    "notes":  "Tambah QR Code Verifikasi Digital di Berita Acara (pure-JS vector SVG + tanda tangan integritas) \u0026 Portal Verifikasi Online (folder verify-portal siap deploy ke Vercel)",
-    "publishedAt":  "2026-12-27T08:54:00.0059041+08:00"
+    "version":  "1.3.28",
+    "fileName":  "patch-v1.3.28.html",
+    "sha256":  "7e8bcab9ba3ba7047751d2a8d004605c2c59d2fdb61b85058fe6636b11efaa27",
+    "notes":  "Pindahkan posisi QR Code Verifikasi Digital ke sisi kanan Kop Surat Berita Acara agar rapi dan kembalikan tabel TTD menjadi 2 kolom 50/50",
+    "publishedAt":  "2026-12-27T08:59:07.7535779+08:00"
 }

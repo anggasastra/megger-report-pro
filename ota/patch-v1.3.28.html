@@ -2501,13 +2501,16 @@
           <!-- LEMBAR 1: BERITA ACARA -->
           <section id="a4-sheet-1" class="a4-page">
             <div>
-              <div style="border-bottom:3.5px double #1B365D;padding-bottom:8px;margin-bottom:12px;display:flex;align-items:stretch;gap:14px;">
-                <div class="logo-slot" style="width:106px;min-height:84px;display:flex;align-items:stretch;justify-content:center;flex-shrink:0;"></div>
+              <div style="border-bottom:3.5px double #1B365D;padding-bottom:8px;margin-bottom:12px;display:flex;align-items:stretch;gap:12px;">
+                <div class="logo-slot" style="width:102px;min-height:84px;display:flex;align-items:stretch;justify-content:center;flex-shrink:0;"></div>
                 <div style="display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;flex:1;">
-                  <div id="doc-kop-company" style="font-size:21pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;line-height:1.06;">NAMA PERUSAHAAN ANDA</div>
-                  <div id="doc-kop-tagline" style="font-size:11.6pt;font-weight:800;color:#0369a1;line-height:1.12;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</div>
-                  <div id="doc-kop-address" style="font-size:10.8pt;color:#334155;line-height:1.15;margin-top:1px;">Alamat Lengkap Perusahaan Anda</div>
-                  <div id="doc-kop-contact" style="font-size:10.8pt;color:#334155;line-height:1.15;">Telp/WA <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">email@perusahaan.com</b></div>
+                  <div id="doc-kop-company" style="font-size:20pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;line-height:1.06;">NAMA PERUSAHAAN ANDA</div>
+                  <div id="doc-kop-tagline" style="font-size:11pt;font-weight:800;color:#0369a1;line-height:1.12;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</div>
+                  <div id="doc-kop-address" style="font-size:10.2pt;color:#334155;line-height:1.15;margin-top:1px;">Alamat Lengkap Perusahaan Anda</div>
+                  <div id="doc-kop-contact" style="font-size:10.2pt;color:#334155;line-height:1.15;">Telp/WA <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">email@perusahaan.com</b></div>
+                </div>
+                <div id="doc-ba-qr-wrap" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:6px;padding:4px 5px;background:#ffffff;">
+                  <div id="doc-ba-qr-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"></div>
                 </div>
               </div>
 
@@ -2602,17 +2605,13 @@
               <table class="doc-table" style="font-size:10pt;text-align:center;">
                 <thead>
                   <tr>
-                    <th id="doc-ba-sig-th1" style="width:39%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">NAMA PERUSAHAAN ANDA</strong></th>
-                    <th id="doc-ba-qr-th" style="width:22%;padding:6px;background:#f8fafc;color:#1B365D;">Verifikasi Digital<br /><span style="font-size:8pt;font-weight:600;color:#475569;">Scan QR Code</span></th>
-                    <th id="doc-ba-sig-th2" style="width:39%;padding:6px;">Mengetahui &amp; Menyetujui,<br /><strong>Pengawas Lapangan / Klien</strong></th>
+                    <th style="width:50%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">NAMA PERUSAHAAN ANDA</strong></th>
+                    <th style="width:50%;padding:6px;">Mengetahui &amp; Menyetujui,<br /><strong>Pengawas Lapangan / Klien</strong></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td style="height:64px;padding:2px;"><div class="sig-slot" style="--sigh:56px;" data-sig="inspector"></div></td>
-                    <td id="doc-ba-qr-td" rowspan="2" style="padding:4px;vertical-align:middle;background:#ffffff;">
-                      <div id="doc-ba-qr-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"></div>
-                    </td>
                     <td style="height:64px;padding:2px;"><div class="sig-slot" style="--sigh:56px;" data-sig="witness"></div></td>
                   </tr>
                   <tr>
@@ -8241,28 +8240,22 @@
         renderOnDoc: function () {
           var cfg = Store.settings || Store.loadSettings() || DEFAULT_SETTINGS;
           var on = cfg.qrVerifyEnabled !== false;
-          var th = $('doc-ba-qr-th'), td = $('doc-ba-qr-td'), box = $('doc-ba-qr-box');
-          var th1 = $('doc-ba-sig-th1'), th2 = $('doc-ba-sig-th2');
-          if (!th || !td || !box) return;
+          var wrap = $('doc-ba-qr-wrap'), box = $('doc-ba-qr-box');
+          if (!wrap || !box) return;
           if (!on) {
-            th.style.display = 'none'; td.style.display = 'none';
-            if (th1) th1.style.width = '50%';
-            if (th2) th2.style.width = '50%';
+            wrap.style.display = 'none';
             return;
           }
-          th.style.display = ''; td.style.display = '';
-          if (th1) th1.style.width = '39%';
-          if (th2) th2.style.width = '39%';
+          wrap.style.display = 'flex';
           var url = this.buildUrl();
-          var svg = this.makeSvg(url, 84);
-          var baNo = Store.baNo(Store.state);
-          box.innerHTML = svg + '<div style="font-size:6.8pt;font-weight:800;color:#1B365D;line-height:1.15;word-break:break-all;margin-top:2px;">' + esc(baNo) + '</div>';
+          var svg = this.makeSvg(url, 72);
+          box.innerHTML = svg + '<div style="font-size:6pt;font-weight:800;color:#1B365D;letter-spacing:0.3px;line-height:1.1;margin-top:2px;">VERIFIKASI QR</div>';
         }
       };
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.27',
+        APP_VERSION: '1.3.28',
         _updating: false,
 
         checkForUpdate: async function (manual) {
