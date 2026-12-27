@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.26",
-    "fileName":  "patch-v1.3.26.html",
-    "sha256":  "3f569199baa079f6cdc8266df295767dc83581e6df2936d58ed2870b1c31ba10",
-    "notes":  "Perbaikan menyeluruh pasca-Antigravity: Watermark PDF kini muncul konsisten di semua halaman (BA/Megger/Foto/SLD), perbaikan TTD digital di etiket SLD, logo kop pada Lampiran SLD A4, dan sinkronisasi lampiran Penangkal Petir",
-    "publishedAt":  "2026-12-27T08:16:19.7659609+08:00"
+    "version":  "1.3.27",
+    "fileName":  "patch-v1.3.27.html",
+    "sha256":  "7e205707057b00069f07be8b2f5f58e08938042ac0ad43c4ddf01d7abfe9968f",
+    "notes":  "Tambah QR Code Verifikasi Digital di Berita Acara (pure-JS vector SVG + tanda tangan integritas) \u0026 Portal Verifikasi Online (folder verify-portal siap deploy ke Vercel)",
+    "publishedAt":  "2026-12-27T08:54:00.0059041+08:00"
 }

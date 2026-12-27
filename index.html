@@ -2602,13 +2602,17 @@
               <table class="doc-table" style="font-size:10pt;text-align:center;">
                 <thead>
                   <tr>
-                    <th style="width:50%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">NAMA PERUSAHAAN ANDA</strong></th>
-                    <th style="width:50%;padding:6px;">Mengetahui &amp; Menyetujui,<br /><strong>Pengawas Lapangan / Klien</strong></th>
+                    <th id="doc-ba-sig-th1" style="width:39%;padding:6px;">Pemeriksa / Pelaksana Pengujian,<br /><strong id="doc-ba-sig-company">NAMA PERUSAHAAN ANDA</strong></th>
+                    <th id="doc-ba-qr-th" style="width:22%;padding:6px;background:#f8fafc;color:#1B365D;">Verifikasi Digital<br /><span style="font-size:8pt;font-weight:600;color:#475569;">Scan QR Code</span></th>
+                    <th id="doc-ba-sig-th2" style="width:39%;padding:6px;">Mengetahui &amp; Menyetujui,<br /><strong>Pengawas Lapangan / Klien</strong></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td style="height:64px;padding:2px;"><div class="sig-slot" style="--sigh:56px;" data-sig="inspector"></div></td>
+                    <td id="doc-ba-qr-td" rowspan="2" style="padding:4px;vertical-align:middle;background:#ffffff;">
+                      <div id="doc-ba-qr-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"></div>
+                    </td>
                     <td style="height:64px;padding:2px;"><div class="sig-slot" style="--sigh:56px;" data-sig="witness"></div></td>
                   </tr>
                   <tr>
@@ -2790,6 +2794,22 @@
               <button type="button" class="btn btn-outline btn-xs" data-wm-preset="AS-BUILT">AS-BUILT</button>
               <button type="button" class="btn btn-outline btn-xs" data-wm-preset="CONFIDENTIAL">CONFIDENTIAL</button>
               <button type="button" class="btn btn-outline btn-xs" data-wm-preset="FINAL">FINAL</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4 class="settings-group-title">Verifikasi QR Code Online (Portal Vercel)</h4>
+            <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <input type="checkbox" id="set-qrVerifyEnabled" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
+              <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Tampilkan QR Code Verifikasi Digital pada Berita Acara</span>
+            </label>
+            <div>
+              <label class="field-label" for="set-qrVerifyUrl">URL Portal Verifikasi (Hasil Deploy Vercel)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="set-qrVerifyUrl" class="input-ctrl" placeholder="Contoh: megger-verify.vercel.app" />
+                <button type="button" id="btn-copy-qr-url" class="btn btn-outline btn-sm" style="white-space:nowrap;">Salin Link QR</button>
+              </div>
+              <div class="field-hint" style="margin-top:4px;">Deploy folder <code>verify-portal</code> dari repo GitHub Anda ke Vercel, lalu tempel domain Vercel di sini. Saat QR di-scan HP, klien langsung melihat seluruh data Megger + badge <strong>Terverifikasi</strong>.</div>
             </div>
           </div>
         </div>
@@ -3409,7 +3429,9 @@
         updateUrl: '',
         watermarkEnabled: false,
         watermarkText: 'DRAFT',
-        watermarkOpacity: '0.10'
+        watermarkOpacity: '0.10',
+        qrVerifyEnabled: true,
+        qrVerifyUrl: ''
       };
 
       var CFG = {
@@ -4865,6 +4887,7 @@
           App.renderLogos();
           App.renderSignatures();
           this.updatePageNumbers();
+          if (typeof QRVerify !== 'undefined') QRVerify.renderOnDoc();
           if (typeof App.applyWatermark === 'function') App.applyWatermark();
         },
 
@@ -4915,6 +4938,7 @@
           App.renderLogos(mount);
           App.renderSignatures(mount);
           this.updatePageNumbers();
+          if (typeof QRVerify !== 'undefined') QRVerify.renderOnDoc();
           if (typeof App.applyWatermark === 'function') App.applyWatermark();
         },
 
@@ -7969,9 +7993,276 @@
         }
       };
 
+      /* 6C. QR CODE VERIFICATION MODULE (PURE-JS ISO-18004 SVG + SIGNED PORTAL PAYLOAD) */
+      var QRVerify = {
+        // ISO-18004 ECC-L table: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
+        EC_L: [
+          null,
+          [26,7,1,19,0,0],[44,10,1,34,0,0],[70,15,1,55,0,0],[100,20,1,80,0,0],[134,26,1,108,0,0],
+          [172,18,2,68,0,0],[196,20,2,78,0,0],[242,24,2,97,0,0],[292,30,2,116,0,0],[346,18,2,68,2,69],
+          [404,20,4,81,0,0],[466,24,2,92,2,93],[532,26,4,107,0,0],[581,30,3,115,1,116],[655,22,5,87,1,88],
+          [733,24,5,98,1,99],[815,28,1,107,5,108],[901,30,5,120,1,121],[991,28,3,113,4,114],[1085,28,3,107,5,108],
+          [1156,28,4,116,4,117],[1258,28,2,111,7,112],[1364,30,4,121,5,122],[1474,30,6,117,4,118],[1588,26,8,106,4,107]
+        ],
+        ALIGN: [
+          [],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],
+          [6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],
+          [6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],
+          [6,28,54,80,106],[6,32,58,84,110]
+        ],
+
+        gfInit: function () {
+          if (this._gfExp) return;
+          var exp = new Uint8Array(512), log = new Uint8Array(256), x = 1;
+          for (var i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+          for (var j = 255; j < 512; j++) exp[j] = exp[j - 255];
+          this._gfExp = exp; this._gfLog = log;
+        },
+        gfMul: function (a, b) { return (a === 0 || b === 0) ? 0 : this._gfExp[this._gfLog[a] + this._gfLog[b]]; },
+        rsGen: function (deg) {
+          this.gfInit();
+          var poly = [1];
+          for (var i = 0; i < deg; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            var factor = this._gfExp[i];
+            for (var j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= this.gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly;
+        },
+        rsEncode: function (data, ecLen) {
+          var gen = this.rsGen(ecLen);
+          var msg = data.slice().concat(new Array(ecLen).fill(0));
+          for (var i = 0; i < data.length; i++) {
+            var coef = msg[i];
+            if (coef !== 0) {
+              for (var j = 0; j < gen.length; j++) msg[i + j] ^= this.gfMul(gen[j], coef);
+            }
+          }
+          return msg.slice(data.length);
+        },
+        bchDigit: function (v) { var d = 0; while (v !== 0) { d++; v >>>= 1; } return d; },
+        formatBits: function (eccBits, maskId) {
+          var data = (eccBits << 3) | maskId, d = data << 10, g = 0x537;
+          while (this.bchDigit(d) - this.bchDigit(g) >= 0) d ^= (g << (this.bchDigit(d) - this.bchDigit(g)));
+          return ((data << 10) | d) ^ 0x5412;
+        },
+        versionBits: function (ver) {
+          var d = ver << 12, g = 0x1f25;
+          while (this.bchDigit(d) - this.bchDigit(g) >= 0) d ^= (g << (this.bchDigit(d) - this.bchDigit(g)));
+          return (ver << 12) | d;
+        },
+        encodeMatrix: function (text) {
+          var bytes = Array.from(new TextEncoder().encode(String(text || '')));
+          var ver = 0;
+          for (var v = 1; v < this.EC_L.length; v++) {
+            var info = this.EC_L[v];
+            var capData = info[2] * info[3] + info[4] * info[5];
+            var hdrBits = 4 + (v >= 10 ? 16 : 8);
+            if (Math.ceil((hdrBits + bytes.length * 8 + 4) / 8) <= capData) { ver = v; break; }
+          }
+          if (!ver) return null;
+          var inf = this.EC_L[ver], ecLen = inf[1], g1B = inf[2], g1D = inf[3], g2B = inf[4], g2D = inf[5];
+          var totalData = g1B * g1D + g2B * g2D;
+          var bits = [];
+          var pushBits = function (val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+          pushBits(4, 4); // Byte mode
+          pushBits(bytes.length, ver >= 10 ? 16 : 8);
+          bytes.forEach(function (b) { pushBits(b, 8); });
+          for (var t = 0; t < 4 && bits.length < totalData * 8; t++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          var cw = [];
+          for (var bi = 0; bi < bits.length; bi += 8) {
+            var val = 0; for (var k = 0; k < 8; k++) val = (val << 1) | bits[bi + k];
+            cw.push(val);
+          }
+          var pad = [0xec, 0x11], pi = 0;
+          while (cw.length < totalData) { cw.push(pad[pi % 2]); pi++; }
+          var blocks = [], ecs = [], pos = 0;
+          for (var b1 = 0; b1 < g1B; b1++) { var d1 = cw.slice(pos, pos + g1D); pos += g1D; blocks.push(d1); ecs.push(this.rsEncode(d1, ecLen)); }
+          for (var b2 = 0; b2 < g2B; b2++) { var d2 = cw.slice(pos, pos + g2D); pos += g2D; blocks.push(d2); ecs.push(this.rsEncode(d2, ecLen)); }
+          var finalBytes = [], maxD = Math.max(g1D, g2D);
+          for (var ci = 0; ci < maxD; ci++) for (var bl = 0; bl < blocks.length; bl++) if (ci < blocks[bl].length) finalBytes.push(blocks[bl][ci]);
+          for (var ei = 0; ei < ecLen; ei++) for (var bl2 = 0; bl2 < ecs.length; bl2++) finalBytes.push(ecs[bl2][ei]);
+
+          var sz = ver * 4 + 17;
+          var mat = [], func = [];
+          for (var r = 0; r < sz; r++) { mat.push(new Uint8Array(sz)); func.push(new Uint8Array(sz)); }
+          var setF = function (rr, cc, val) { if (rr >= 0 && rr < sz && cc >= 0 && cc < sz) { mat[rr][cc] = val ? 1 : 0; func[rr][cc] = 1; } };
+          var finder = function (tr, tc) {
+            for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+              var inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              var dark = inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setF(tr + dr, tc + dc, dark ? 1 : 0);
+            }
+          };
+          finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+          for (var i = 8; i < sz - 8; i++) { setF(6, i, i % 2 === 0 ? 1 : 0); setF(i, 6, i % 2 === 0 ? 1 : 0); }
+          var al = this.ALIGN[ver] || [];
+          for (var ai = 0; ai < al.length; ai++) for (var aj = 0; aj < al.length; aj++) {
+            var ar = al[ai], ac = al[aj];
+            if (func[ar][ac]) continue;
+            for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) {
+              setF(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1 ? 1 : 0);
+            }
+          }
+          setF(sz - 8, 8, 1);
+          // Reserve format & version areas
+          for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { setF(8, fi, 0); setF(fi, 8, 0); } }
+          for (var fi2 = 0; fi2 < 8; fi2++) { setF(8, sz - 1 - fi2, 0); setF(sz - 1 - fi2, 8, 0); }
+          if (ver >= 7) {
+            var vb = this.versionBits(ver);
+            for (var vi = 0; vi < 18; vi++) {
+              var bitV = (vb >>> vi) & 1, vr = Math.floor(vi / 3), vc = sz - 11 + (vi % 3);
+              setF(vr, vc, bitV); setF(vc, vr, bitV);
+            }
+          }
+          // Place data bits + Mask 0 ((r + c) % 2 === 0)
+          var bitIdx = 0, totalBits = finalBytes.length * 8, up = true;
+          for (var col = sz - 1; col >= 1; col -= 2) {
+            if (col === 6) col--;
+            for (var step = 0; step < sz; step++) {
+              var row = up ? (sz - 1 - step) : step;
+              for (var dx = 0; dx < 2; dx++) {
+                var cc = col - dx;
+                if (!func[row][cc]) {
+                  var bVal = bitIdx < totalBits ? ((finalBytes[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) : 0;
+                  bitIdx++;
+                  mat[row][cc] = bVal ^ (((row + cc) % 2 === 0) ? 1 : 0);
+                }
+              }
+            }
+            up = !up;
+          }
+          // Write format info (ECC L = 01, Mask 0 = 000)
+          var fb = this.formatBits(1, 0);
+          for (var k2 = 0; k2 < 15; k2++) {
+            var bitF = (fb >>> k2) & 1;
+            if (k2 < 6) mat[k2][8] = bitF;
+            else if (k2 < 8) mat[k2 + 1][8] = bitF;
+            else mat[sz - 15 + k2][8] = bitF;
+            if (k2 < 8) mat[8][sz - 1 - k2] = bitF;
+            else if (k2 < 9) mat[8][15 - k2] = bitF;
+            else mat[8][14 - k2] = bitF;
+          }
+          return mat;
+        },
+        makeSvg: function (text, px) {
+          var mat = this.encodeMatrix(text);
+          if (!mat) return '';
+          var sz = mat.length, quiet = 2, vb = sz + quiet * 2;
+          var paths = [];
+          for (var r = 0; r < sz; r++) {
+            for (var c = 0; c < sz; c++) {
+              if (mat[r][c]) paths.push('M' + (c + quiet) + ',' + (r + quiet) + 'h1v1h-1z');
+            }
+          }
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="' + (px || 78) + '" height="' + (px || 78) + '" shape-rendering="crispEdges" style="display:block;background:#ffffff;"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><path d="' + paths.join('') + '" fill="#0f172a"/></svg>';
+        },
+        calcSig: function (obj) {
+          var copy = {};
+          Object.keys(obj).sort().forEach(function (k) { if (k !== 'sig') copy[k] = obj[k]; });
+          var str = 'MRP-VERIFY-2026|' + JSON.stringify(copy);
+          var h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+          for (var i = 0; i < str.length; i++) {
+            var c = str.charCodeAt(i);
+            h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+            h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b);
+          }
+          return ((h1 >>> 0).toString(36) + '-' + (h2 >>> 0).toString(36)).toUpperCase();
+        },
+        toBase64Url: function (str) {
+          var bytes = new TextEncoder().encode(str), bin = '';
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        },
+        buildPayload: function () {
+          var s = Store.state || {}, cfg = Store.settings || DEFAULT_SETTINGS;
+          var is3P = s.phaseType !== '1 Phase';
+          var grps = is3P ? (s.meggerGroups3P || []) : (s.meggerGroups1P || []);
+          var rows = grps.slice(0, 14).map(function (g) {
+            var cab = (g.cableType === 'Lainnya' && g.cableCustom) ? g.cableCustom : (g.cableType || '-');
+            if (is3P) {
+              var ll = [g.rs, g.st, g.tr].filter(Boolean).join('/');
+              var ln = [g.rn, g.sn, g.tn].filter(Boolean).join('/');
+              var lg = [g.rg, g.sg, g.tg].filter(Boolean).join('/');
+              return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), ll || '-', ln || '-', lg || '-', g.status || '-'];
+            }
+            return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), g.ln || '-', g.lg || '-', g.ng || '-', g.status || '-'];
+          });
+          var gnd = s.includeGrounding && Array.isArray(s.groundingItems) ? s.groundingItems.slice(0, 6).map(function (it) {
+            var rawV = String((it && it.value) || '').trim(), lim = parseFloat((it && it.limit) || '5') || 5, nv = parseFloat(rawV.replace(',', '.'));
+            var st = (rawV && !isNaN(nv)) ? (nv <= lim ? 'LULUS' : 'TIDAK LULUS') : '-';
+            return [String(it.point || '-').slice(0, 28), rawV || '-', String(lim), st];
+          }) : [];
+          var lgt = s.includeLightning && Array.isArray(s.lightningItems) ? s.lightningItems.slice(0, 6).map(function (it) {
+            var rawV = String((it && it.value) || '').trim(), lim = parseFloat((it && it.limit) || '5') || 5, nv = parseFloat(rawV.replace(',', '.'));
+            var st = (rawV && !isNaN(nv)) ? (nv <= lim ? 'LULUS' : 'TIDAK LULUS') : '-';
+            return [String(it.point || '-').slice(0, 28), rawV || '-', String(lim), st];
+          }) : [];
+          var payload = {
+            v: 1,
+            co: (cfg.companyName || DEFAULT_SETTINGS.companyName).trim(),
+            tg: (cfg.companyTagline || '').trim().slice(0, 90),
+            ba: Store.baNo(s),
+            mg: Store.meggerNo(s),
+            dt: [s.day, s.date, s.month, s.year].filter(Boolean).join(' '),
+            loc: (s.location || '-').trim().slice(0, 65),
+            pnl: (s.panelCode || '').trim().slice(0, 30),
+            nidi: (s.nidiPln || '').trim().slice(0, 25),
+            ph: s.phaseType || '3 Phase',
+            cat: s.baCategory || 'Instalasi Baru',
+            mcb: (s.mcbUtama || '').trim().slice(0, 20),
+            dy: (s.dayaTerpasang || '').trim().slice(0, 20),
+            mtr: ((cfg.meterBrand || '') + ' ' + (cfg.meterModel || '')).trim(),
+            sn: (cfg.meterSn || '').trim(),
+            cal: ((cfg.meterCalNo || '') + (cfg.meterCalExp ? (' s.d. ' + cfg.meterCalExp) : '')).trim(),
+            insp: (s.inspectorName || cfg.defaultInspector || '-').trim(),
+            wit: (s.witnessName || '-').trim(),
+            rows: rows
+          };
+          if (gnd.length) payload.gnd = gnd;
+          if (lgt.length) payload.lgt = lgt;
+          payload.sig = this.calcSig(payload);
+          return payload;
+        },
+        buildUrl: function () {
+          var cfg = Store.settings || DEFAULT_SETTINGS;
+          var rawBase = String(cfg.qrVerifyUrl || '').trim();
+          if (!rawBase) rawBase = 'verifikasi-megger.vercel.app';
+          if (rawBase.indexOf('http://') !== 0 && rawBase.indexOf('https://') !== 0) rawBase = 'https://' + rawBase;
+          rawBase = rawBase.replace(/\/+$/, '');
+          var token = this.toBase64Url(JSON.stringify(this.buildPayload()));
+          return rawBase + '/?d=' + token;
+        },
+        renderOnDoc: function () {
+          var cfg = Store.settings || Store.loadSettings() || DEFAULT_SETTINGS;
+          var on = cfg.qrVerifyEnabled !== false;
+          var th = $('doc-ba-qr-th'), td = $('doc-ba-qr-td'), box = $('doc-ba-qr-box');
+          var th1 = $('doc-ba-sig-th1'), th2 = $('doc-ba-sig-th2');
+          if (!th || !td || !box) return;
+          if (!on) {
+            th.style.display = 'none'; td.style.display = 'none';
+            if (th1) th1.style.width = '50%';
+            if (th2) th2.style.width = '50%';
+            return;
+          }
+          th.style.display = ''; td.style.display = '';
+          if (th1) th1.style.width = '39%';
+          if (th2) th2.style.width = '39%';
+          var url = this.buildUrl();
+          var svg = this.makeSvg(url, 84);
+          var baNo = Store.baNo(Store.state);
+          box.innerHTML = svg + '<div style="font-size:6.8pt;font-weight:800;color:#1B365D;line-height:1.15;word-break:break-all;margin-top:2px;">' + esc(baNo) + '</div>';
+        }
+      };
+
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.26',
+        APP_VERSION: '1.3.27',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -8729,6 +9020,8 @@
           if ($('set-watermarkEnabled')) $('set-watermarkEnabled').checked = !!cfg.watermarkEnabled;
           if ($('set-watermarkText')) $('set-watermarkText').value = cfg.watermarkText || 'DRAFT';
           if ($('set-watermarkOpacity')) $('set-watermarkOpacity').value = String(cfg.watermarkOpacity || '0.10');
+          if ($('set-qrVerifyEnabled')) $('set-qrVerifyEnabled').checked = cfg.qrVerifyEnabled !== false;
+          if ($('set-qrVerifyUrl')) $('set-qrVerifyUrl').value = cfg.qrVerifyUrl || '';
           if ($('lbl-sys-version')) $('lbl-sys-version').textContent = 'v' + this.APP_VERSION;
 
           this.renderSettingsLists();
@@ -8831,6 +9124,8 @@
           cfg.watermarkEnabled = !!($('set-watermarkEnabled') && $('set-watermarkEnabled').checked);
           cfg.watermarkText = ($('set-watermarkText') ? $('set-watermarkText').value : '').trim() || 'DRAFT';
           cfg.watermarkOpacity = ($('set-watermarkOpacity') ? $('set-watermarkOpacity').value : '0.10') || '0.10';
+          cfg.qrVerifyEnabled = !!($('set-qrVerifyEnabled') && $('set-qrVerifyEnabled').checked);
+          cfg.qrVerifyUrl = ($('set-qrVerifyUrl') ? $('set-qrVerifyUrl').value : '').trim();
 
           if (!(Store.state.inspectorName || '').trim()) Store.state.inspectorName = cfg.defaultInspector;
           if (!Store.state.sigInspector && cfg.defaultSigInspector) Store.state.sigInspector = cfg.defaultSigInspector;
@@ -9558,6 +9853,21 @@
               if ($('set-watermarkEnabled')) $('set-watermarkEnabled').checked = true;
             });
           });
+          if ($('btn-copy-qr-url')) {
+            $('btn-copy-qr-url').addEventListener('click', function () {
+              if (typeof QRVerify === 'undefined') return;
+              var tmpUrl = ($('set-qrVerifyUrl') ? $('set-qrVerifyUrl').value : '').trim();
+              var prev = Store.settings.qrVerifyUrl;
+              if (tmpUrl) Store.settings.qrVerifyUrl = tmpUrl;
+              var full = QRVerify.buildUrl();
+              Store.settings.qrVerifyUrl = prev;
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(full).then(function () { self.toast('Link verifikasi QR disalin ke clipboard.'); });
+              } else {
+                prompt('Salin link verifikasi QR:', full);
+              }
+            });
+          }
           if ($('inp-includeLightning')) {
             $('inp-includeLightning').addEventListener('change', function (e) {
               Store.state.includeLightning = !!e.target.checked;
