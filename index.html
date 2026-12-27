@@ -2624,15 +2624,15 @@
                 </tbody>
               </table>
 
-              <div id="doc-ba-qr-wrap" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px dashed #cbd5e1;padding-top:8px;">
+              <div id="doc-ba-qr-wrap" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px dashed #cbd5e1;padding-top:6px;">
                 <div style="flex:1;min-width:0;">
                   <div style="font-size:8.5pt;font-weight:800;color:#1B365D;letter-spacing:0.3px;text-transform:uppercase;">Verifikasi Keaslian Dokumen Digital</div>
                   <div style="font-size:8pt;color:#475569;line-height:1.4;margin-top:2px;">
-                    Pindai <strong>QR Code</strong> di pojok kanan bawah ini menggunakan kamera HP untuk memverifikasi keaslian Nomor Berita Acara serta mencocokkan rincian hasil pengujian tahanan isolasi secara online.
+                    Pindai <strong>QR Code</strong> untuk memverifikasi keaslian Nomor Berita Acara serta mencocokkan rincian hasil pengujian tahanan isolasi secara online.
                   </div>
                   <div id="doc-ba-qr-meta" style="font-size:7.6pt;font-family:Consolas,monospace;color:#1B365D;font-weight:700;margin-top:4px;"></div>
                 </div>
-                <div id="doc-ba-qr-box" style="flex-shrink:0;border:1.2px solid #94a3b8;border-radius:6px;padding:4px;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;"></div>
+                <div id="doc-ba-qr-box" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;"></div>
               </div>
             </div>
             <div class="doc-footer">
@@ -8257,8 +8257,8 @@
           wrap.style.display = 'flex';
           var payload = this.buildPayload();
           var url = this.buildUrl();
-          var svg = this.makeSvg(url, 118);
-          box.innerHTML = svg + '<div style="font-size:6.5pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;line-height:1.1;margin-top:2px;">SCAN VERIFIKASI</div>';
+          var svg = this.makeSvg(url, 132);
+          box.innerHTML = svg;
           if (meta) {
             meta.textContent = 'No. BA: ' + (payload.ba || '-') + '  |  Kode: ' + (payload.sig || '-');
           }
@@ -8267,7 +8267,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.29',
+        APP_VERSION: '1.3.30',
         _updating: false,
 
         checkForUpdate: async function (manual) {
