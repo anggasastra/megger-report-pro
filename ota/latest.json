@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.34",
-    "fileName":  "patch-v1.3.34.html",
-    "sha256":  "e41c1666bc52acf2eac30465a26bb6b9e1181937d9588636596e7915999c0fab",
-    "notes":  "Kirim seluruh detail titik pengukuran Megger per grup, parameter uji, kondisi instalasi, dan kesimpulan lengkap ke Supabase \u0026 Portal Verifikasi QR",
-    "publishedAt":  "2026-12-27T10:24:36.9769607+08:00"
+    "version":  "1.3.35",
+    "fileName":  "patch-v1.3.35.html",
+    "sha256":  "603776ea6384507485312b77253e3be92d351aeba2dbf292720d8c2154060121",
+    "notes":  "Rombak total seluruh dropdown aplikasi menjadi modern persegi, tambah baris Form Uji Megger hingga 120 baris (multi-halaman otomatis), dan penamaan file PDF Form Lapangan otomatis sesuai berkas yang dicentang",
+    "publishedAt":  "2026-12-27T10:30:44.2829561+08:00"
 }

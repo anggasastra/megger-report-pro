@@ -1932,6 +1932,168 @@
       max-width: 120%; line-height: 1.1; word-break: break-word;
       user-select: none; text-align: center; padding: 0 8px;
     }
+    /* ===== MODERN CUSTOM DROPDOWN OVERHAUL (ALL SELECTS) ===== */
+    select.msel-native {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+    .msel-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    .msel-wrap.msel-inline {
+      display: inline-block;
+      width: auto;
+    }
+    .msel-trigger {
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 10px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .msel-trigger:hover {
+      border-color: #64748b;
+      background: #f8fafc;
+    }
+    .msel-trigger:focus-visible,
+    .msel-trigger.open {
+      border-color: #1B365D;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+    }
+    .msel-trigger:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+    .msel-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .msel-chev {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: #64748b;
+      transition: transform 0.16s ease, color 0.14s ease;
+    }
+    .msel-trigger.open .msel-chev {
+      transform: rotate(180deg);
+      color: #1B365D;
+    }
+    .msel-wrap.msel-compact .msel-trigger {
+      min-height: 31px;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      gap: 4px;
+      border-radius: 5px;
+    }
+    .msel-wrap.msel-compact .msel-chev {
+      width: 12px;
+      height: 12px;
+    }
+    .ba-number-builder .msel-wrap {
+      width: 68px;
+      flex-shrink: 0;
+    }
+    .ba-number-builder .msel-trigger {
+      font-weight: 800;
+      padding: 4px 6px;
+      min-height: 30px;
+    }
+    .msel-menu {
+      position: fixed;
+      z-index: 99999;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+      padding: 4px;
+      max-height: 260px;
+      overflow-y: auto;
+      box-sizing: border-box;
+      display: none;
+    }
+    .msel-menu.open { display: block; }
+    .msel-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      border-radius: 5px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.35;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+    .msel-opt:hover,
+    .msel-opt.active {
+      background: #eff6ff;
+      color: #1B365D;
+    }
+    .msel-opt.selected {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+    }
+    .msel-opt:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .msel-opt-check {
+      font-size: 12px;
+      font-weight: 900;
+      color: #0284c7;
+      flex-shrink: 0;
+    }
+    .msel-group-lbl {
+      padding: 6px 9px 3px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+    @media print {
+      .msel-menu { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -3023,9 +3185,13 @@
             <div>
               <label class="field-label" for="ff-extra-rows">Jumlah Baris Tabel Pengukuran Megger</label>
               <select id="ff-extra-rows" class="select-ctrl">
-                <option value="10">10 baris kosong</option>
-                <option value="12" selected>12 baris kosong (Rekomendasi)</option>
-                <option value="15">15 baris kosong</option>
+                <option value="15">15 baris kosong (1 Lembar Tabel)</option>
+                <option value="30" selected>30 baris kosong (2 Lembar Tabel — Rekomendasi Gedung)</option>
+                <option value="45">45 baris kosong (3 Lembar Tabel)</option>
+                <option value="60">60 baris kosong (4 Lembar Tabel)</option>
+                <option value="75">75 baris kosong (5 Lembar Tabel)</option>
+                <option value="90">90 baris kosong (6 Lembar Tabel)</option>
+                <option value="120">120 baris kosong (8 Lembar Tabel — Gedung Bertingkat)</option>
               </select>
             </div>
           </div>
@@ -3043,7 +3209,7 @@
 
           <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
             <input type="checkbox" id="ff-inc-megger" checked style="margin-top:2px;" />
-            <span><strong>1. Form Uji Megger — Tahanan Isolasi (2 Hal.)</strong><br/><span style="font-size:11px;color:#64748b;">Hal. 1: Identitas, K3, Pemulihan, Kesimpulan &amp; TTD. Hal. 2: Tabel pengukuran pair kosong.</span></span>
+            <span><strong>1. Form Uji Megger — Tahanan Isolasi (Multi-Halaman Otomatis)</strong><br/><span style="font-size:11px;color:#64748b;">Hal. 1: Identitas, K3, Pemulihan, Kesimpulan &amp; TTD. Hal. 2+: Tabel pengukuran pair kosong sesuai jumlah baris.</span></span>
           </label>
           <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#0f172a;cursor:pointer;margin-bottom:6px;">
             <input type="checkbox" id="ff-inc-ground" checked style="margin-top:2px;" />
@@ -7382,15 +7548,40 @@
           this.updateSummary();
         },
 
+        buildFileName: function (opts) {
+          var parts = [];
+          if (opts.incMegger) parts.push('Uji Megger');
+          if (opts.incGround) parts.push('Grounding');
+          if (opts.incVoltage) parts.push('Tegangan & Fasa');
+          if (opts.incLoad) parts.push('Arus Beban');
+          if (opts.incElcb) parts.push('Trip ELCB');
+          if (opts.incChecklist) parts.push('Checklist SLO-SLF');
+          if (opts.incGuide) parts.push('Panduan');
+          var base = 'Form Lapangan';
+          if (parts.length === 1) {
+            base = 'Form ' + parts[0];
+          } else if (parts.length === 2) {
+            base = 'Form ' + parts[0] + ' & ' + parts[1];
+          } else if (parts.length > 2) {
+            base = 'Form ' + parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1];
+          }
+          return base.replace(/[\\/:*?"<>|]+/g, '-').trim() + '.pdf';
+        },
+
         updateSummary: function () {
           var cfg = Store.settings || Store.loadSettings();
           var opts = this.getOptions();
           var calTxt = (cfg.meterCalNo || cfg.meterCalExp) ? ((cfg.meterCalNo || '') + (cfg.meterCalExp ? ' s.d. ' + cfg.meterCalExp : '')) : 'Kosong (siap tulis tangan)';
-          var totalHal = (opts.incMegger ? 2 : 0) + (opts.incGround ? 1 : 0) + (opts.incVoltage ? 1 : 0) + (opts.incLoad ? 1 : 0) + (opts.incElcb ? 1 : 0) + (opts.incChecklist ? 1 : 0) + (opts.incGuide ? 2 : 0);
+          var rowsCount = Math.max(8, parseInt(opts.extraRows, 10) || 30);
+          var perPage = opts.phase === '1 Phase' ? 18 : 15;
+          var meggerTblPages = Math.max(1, Math.ceil(rowsCount / perPage));
+          var totalHal = (opts.incMegger ? (1 + meggerTblPages) : 0) + (opts.incGround ? 1 : 0) + (opts.incVoltage ? 1 : 0) + (opts.incLoad ? 1 : 0) + (opts.incElcb ? 1 : 0) + (opts.incChecklist ? 1 : 0) + (opts.incGuide ? 2 : 0);
+          var fname = this.buildFileName(opts);
           var box = $('ff-summary-note');
           if (box) {
             box.innerHTML = '<strong>Ringkasan Paket Cetak (' + totalHal + ' Halaman A4):</strong><br/>' +
-              '&bull; Sistem: <strong>' + esc(opts.phase) + '</strong> &nbsp;|&nbsp; Tabel Megger: <strong>' + esc(opts.extraRows) + ' baris kosong</strong><br/>' +
+              '&bull; Sistem: <strong>' + esc(opts.phase) + '</strong> &nbsp;|&nbsp; Tabel Megger: <strong>' + esc(rowsCount) + ' baris (' + meggerTblPages + ' lembar tabel)</strong><br/>' +
+              '&bull; Nama File PDF: <strong>' + esc(fname) + '</strong><br/>' +
               '&bull; Alat Megger Default: <strong>' + esc(cfg.meterBrand + ' ' + cfg.meterModel) + '</strong> (SN: ' + esc(cfg.meterSn || '-') + ', Kalibrasi: ' + esc(calTxt) + ')';
           }
         },
@@ -7505,73 +7696,83 @@
                 '</tr></table>'
             });
 
-            // Halaman 2: Tabel Pengukuran Sub-Kolom Pair (100% KOSONG & BERSIH)
-            var rowsHtml = '';
-            for (var r = 0; r < totalRows; r++) {
-              var rowCls = (r % 2 === 1) ? ' class="ff-alt"' : '';
-              if (is3P) {
-                rowsHtml += '<tr' + rowCls + '>' +
-                  '<td style="text-align:center;font-weight:700;color:#475569;">' + (r + 1) + '</td>' +
-                  '<td></td><td></td><td></td><td></td>' +
-                  '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>' +
-                  '<td></td><td></td>' +
-                '</tr>';
-              } else {
-                rowsHtml += '<tr' + rowCls + '>' +
-                  '<td style="text-align:center;font-weight:700;color:#475569;">' + (r + 1) + '</td>' +
-                  '<td></td><td></td><td></td><td></td>' +
-                  '<td></td><td></td><td></td><td></td><td></td>' +
-                '</tr>';
+            // Halaman 2+: Tabel Pengukuran Sub-Kolom Pair (Multi-Halaman Otomatis, 100% KOSONG & BERSIH)
+            var perPage = is3P ? 15 : 18;
+            var totalTblPages = Math.max(1, Math.ceil(totalRows / perPage));
+            for (var pg = 0; pg < totalTblPages; pg++) {
+              var startRow = pg * perPage;
+              var endRow = Math.min(totalRows, startRow + perPage);
+              var rowsHtml = '';
+              for (var r = startRow; r < endRow; r++) {
+                var rowCls = ((r - startRow) % 2 === 1) ? ' class="ff-alt"' : '';
+                if (is3P) {
+                  rowsHtml += '<tr' + rowCls + '>' +
+                    '<td style="text-align:center;font-weight:700;color:#475569;">' + (r + 1) + '</td>' +
+                    '<td></td><td></td><td></td><td></td>' +
+                    '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>' +
+                    '<td></td><td></td>' +
+                  '</tr>';
+                } else {
+                  rowsHtml += '<tr' + rowCls + '>' +
+                    '<td style="text-align:center;font-weight:700;color:#475569;">' + (r + 1) + '</td>' +
+                    '<td></td><td></td><td></td><td></td>' +
+                    '<td></td><td></td><td></td><td></td><td></td>' +
+                  '</tr>';
+                }
               }
-            }
+              var pgSuffix = totalTblPages > 1 ? (' (' + (pg + 1) + '/' + totalTblPages + ')') : '';
+              var pgTag3P = 'FORM 1 — LEMBAR 2' + pgSuffix + ': DATA UKUR 10 PAIR';
+              var pgTag1P = 'FORM 1 — LEMBAR 2' + pgSuffix + ': DATA UKUR 3 PAIR';
+              var footTxt = 'Form Uji Megger — Tabel Pengukuran (' + phase + ')' + (totalTblPages > 1 ? (' — Lembar ' + (pg + 1) + '/' + totalTblPages) : '');
 
-            rawPages.push({
-              cls: is3P ? 'ff-landscape' : 'ff-portrait',
-              foot: 'Form Uji Megger — Tabel Pengukuran (' + phase + ')',
-              body: is3P
-                ? makeKop('TABEL PENGUKURAN MEGGER — 3 PHASE', 'Proyek: .................................................. &bull; Panel: ........................ &bull; Tgl: ........................', 'FORM 1 — LEMBAR 2: DATA UKUR 10 PAIR') +
-                  '<table class="ff-tbl ff-data-tbl ff-data-3p">' +
-                    '<thead>' +
-                      '<tr>' +
-                        '<th rowspan="2" style="width:2.8%;">No</th>' +
-                        '<th rowspan="2" style="width:15.2%;">Jalur / Group &amp; Panel</th>' +
-                        '<th rowspan="2" style="width:4.4%;">MCB<br/>(A)</th>' +
-                        '<th rowspan="2" style="width:10.6%;">Jenis &amp; Ukuran Kabel</th>' +
-                        '<th rowspan="2" style="width:4.5%;">V Uji<br/>(DC)</th>' +
-                        '<th colspan="3" class="th-grp-blue">Antar Fasa</th>' +
-                        '<th colspan="3" class="th-grp-slate">Fasa &ndash; Netral</th>' +
-                        '<th colspan="4" class="th-grp-green">Fasa / Netral &ndash; PE</th>' +
-                        '<th rowspan="2" style="width:4.6%;">Satuan<br/>(k/M/G&Omega;)</th>' +
-                        '<th rowspan="2" style="width:9.9%;">Status / Ket.</th>' +
-                      '</tr>' +
-                      '<tr>' +
-                        '<th class="th-sub-blue" style="width:4.8%;">R&ndash;S</th><th class="th-sub-blue" style="width:4.8%;">S&ndash;T</th><th class="th-sub-blue" style="width:4.8%;">T&ndash;R</th>' +
-                        '<th class="th-sub-slate" style="width:4.8%;">R&ndash;N</th><th class="th-sub-slate" style="width:4.8%;">S&ndash;N</th><th class="th-sub-slate" style="width:4.8%;">T&ndash;N</th>' +
-                        '<th class="th-sub-green" style="width:4.8%;">R&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">S&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">T&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">N&ndash;PE</th>' +
-                      '</tr>' +
-                    '</thead>' +
-                    '<tbody>' + rowsHtml + '</tbody>' +
-                  '</table>'
-                : makeKop('TABEL PENGUKURAN MEGGER — 1 PHASE', 'Proyek: .......................................... &bull; Panel: .................... &bull; Tgl: ....................', 'FORM 1 — LEMBAR 2: DATA UKUR 3 PAIR') +
-                  '<table class="ff-tbl ff-data-tbl ff-data-1p">' +
-                    '<thead>' +
-                      '<tr>' +
-                        '<th rowspan="2" style="width:4.5%;">No</th>' +
-                        '<th rowspan="2" style="width:22%;">Jalur / Group &amp; Panel</th>' +
-                        '<th rowspan="2" style="width:7%;">MCB (A)</th>' +
-                        '<th rowspan="2" style="width:15%;">Jenis Kabel</th>' +
-                        '<th rowspan="2" style="width:7.5%;">V Uji DC</th>' +
-                        '<th colspan="3" class="th-grp-blue">Hasil Tahanan Isolasi</th>' +
-                        '<th rowspan="2" style="width:7.5%;">Satuan</th>' +
-                        '<th rowspan="2" style="width:13.5%;">Status / Ket.</th>' +
-                      '</tr>' +
-                      '<tr>' +
-                        '<th class="th-sub-blue" style="width:7.6%;">L&ndash;N</th><th class="th-sub-green" style="width:7.6%;">L&ndash;PE</th><th class="th-sub-green" style="width:7.8%;">N&ndash;PE</th>' +
-                      '</tr>' +
-                    '</thead>' +
-                    '<tbody>' + rowsHtml + '</tbody>' +
-                  '</table>'
-            });
+              rawPages.push({
+                cls: is3P ? 'ff-landscape' : 'ff-portrait',
+                foot: footTxt,
+                body: is3P
+                  ? makeKop('TABEL PENGUKURAN MEGGER — 3 PHASE', 'Proyek: .................................................. &bull; Panel: ........................ &bull; Tgl: ........................', pgTag3P) +
+                    '<table class="ff-tbl ff-data-tbl ff-data-3p">' +
+                      '<thead>' +
+                        '<tr>' +
+                          '<th rowspan="2" style="width:2.8%;">No</th>' +
+                          '<th rowspan="2" style="width:15.2%;">Jalur / Group &amp; Panel</th>' +
+                          '<th rowspan="2" style="width:4.4%;">MCB<br/>(A)</th>' +
+                          '<th rowspan="2" style="width:10.6%;">Jenis &amp; Ukuran Kabel</th>' +
+                          '<th rowspan="2" style="width:4.5%;">V Uji<br/>(DC)</th>' +
+                          '<th colspan="3" class="th-grp-blue">Antar Fasa</th>' +
+                          '<th colspan="3" class="th-grp-slate">Fasa &ndash; Netral</th>' +
+                          '<th colspan="4" class="th-grp-green">Fasa / Netral &ndash; PE</th>' +
+                          '<th rowspan="2" style="width:4.6%;">Satuan<br/>(k/M/G&Omega;)</th>' +
+                          '<th rowspan="2" style="width:9.9%;">Status / Ket.</th>' +
+                        '</tr>' +
+                        '<tr>' +
+                          '<th class="th-sub-blue" style="width:4.8%;">R&ndash;S</th><th class="th-sub-blue" style="width:4.8%;">S&ndash;T</th><th class="th-sub-blue" style="width:4.8%;">T&ndash;R</th>' +
+                          '<th class="th-sub-slate" style="width:4.8%;">R&ndash;N</th><th class="th-sub-slate" style="width:4.8%;">S&ndash;N</th><th class="th-sub-slate" style="width:4.8%;">T&ndash;N</th>' +
+                          '<th class="th-sub-green" style="width:4.8%;">R&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">S&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">T&ndash;PE</th><th class="th-sub-green" style="width:4.8%;">N&ndash;PE</th>' +
+                        '</tr>' +
+                      '</thead>' +
+                      '<tbody>' + rowsHtml + '</tbody>' +
+                    '</table>'
+                  : makeKop('TABEL PENGUKURAN MEGGER — 1 PHASE', 'Proyek: .......................................... &bull; Panel: .................... &bull; Tgl: ....................', pgTag1P) +
+                    '<table class="ff-tbl ff-data-tbl ff-data-1p">' +
+                      '<thead>' +
+                        '<tr>' +
+                          '<th rowspan="2" style="width:4.5%;">No</th>' +
+                          '<th rowspan="2" style="width:22%;">Jalur / Group &amp; Panel</th>' +
+                          '<th rowspan="2" style="width:7%;">MCB (A)</th>' +
+                          '<th rowspan="2" style="width:15%;">Jenis Kabel</th>' +
+                          '<th rowspan="2" style="width:7.5%;">V Uji DC</th>' +
+                          '<th colspan="3" class="th-grp-blue">Hasil Tahanan Isolasi</th>' +
+                          '<th rowspan="2" style="width:7.5%;">Satuan</th>' +
+                          '<th rowspan="2" style="width:13.5%;">Status / Ket.</th>' +
+                        '</tr>' +
+                        '<tr>' +
+                          '<th class="th-sub-blue" style="width:7.6%;">L&ndash;N</th><th class="th-sub-green" style="width:7.6%;">L&ndash;PE</th><th class="th-sub-green" style="width:7.8%;">N&ndash;PE</th>' +
+                        '</tr>' +
+                      '</thead>' +
+                      '<tbody>' + rowsHtml + '</tbody>' +
+                    '</table>'
+              });
+            }
           }
 
           // === 2. FORM UJI GROUNDING (EARTH TESTER) & CONTINUITY ===
@@ -7979,9 +8180,7 @@
             return;
           }
           var html = this.buildHtml(opts);
-          var phaseTag = opts.phase === '1 Phase' ? '1Phase' : '3Phase';
-          var locSlug = String(Store.state.location || '').trim().replace(/[\\/:*?"<>|]+/g, '-').slice(0, 32);
-          var fileName = 'Paket-Form-Lapangan-' + phaseTag + (locSlug ? '-' + locSlug : '') + '.pdf';
+          var fileName = this.buildFileName(opts);
 
           if (mode === 'pdf') {
             if (window.meggerApi && window.meggerApi.printHtmlToPdf) {
@@ -8489,7 +8688,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.34',
+        APP_VERSION: '1.3.35',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -10786,7 +10985,210 @@
         }
       };
 
+      /* 9. GLOBAL MODERN CUSTOM DROPDOWN ENGINE (MENGGANTI SEMUA SELECT NATIVE) */
+      var ModernSelect = (function () {
+        var activeSel = null;
+        var activeTrig = null;
+        var menuEl = null;
+        var origValDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        var chevSvg = '<svg class="msel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+        function ensureMenu() {
+          if (!menuEl) {
+            menuEl = document.createElement('div');
+            menuEl.className = 'msel-menu no-print';
+            menuEl.setAttribute('role', 'listbox');
+            document.body.appendChild(menuEl);
+          }
+          return menuEl;
+        }
+
+        function getSelectedText(sel) {
+          var opt = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
+          return opt ? opt.textContent : '';
+        }
+
+        function syncTrigger(sel) {
+          if (!sel || !sel._mselTrig) return;
+          var lbl = sel._mselTrig.querySelector('.msel-label');
+          if (lbl) lbl.textContent = getSelectedText(sel);
+          sel._mselTrig.disabled = !!sel.disabled;
+          sel._mselTrig.title = getSelectedText(sel);
+        }
+
+        function closeMenu(refocus) {
+          if (menuEl) { menuEl.classList.remove('open'); menuEl.innerHTML = ''; }
+          if (activeTrig) {
+            activeTrig.classList.remove('open');
+            activeTrig.setAttribute('aria-expanded', 'false');
+            if (refocus) { try { activeTrig.focus(); } catch (e) {} }
+          }
+          activeSel = null;
+          activeTrig = null;
+        }
+
+        function positionMenu(trig) {
+          var m = ensureMenu();
+          var r = trig.getBoundingClientRect();
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+          var minW = Math.max(r.width, 130);
+          var maxW = Math.min(vw - 16, Math.max(minW, 380));
+          m.style.minWidth = minW + 'px';
+          m.style.maxWidth = maxW + 'px';
+          m.style.visibility = 'hidden';
+          m.classList.add('open');
+          var mh = Math.min(m.scrollHeight + 4, 260);
+          var mw = m.offsetWidth;
+          var left = r.left;
+          if (left + mw > vw - 8) left = Math.max(8, vw - mw - 8);
+          var spaceBelow = vh - r.bottom - 8;
+          var spaceAbove = r.top - 8;
+          var top = (spaceBelow >= mh || spaceBelow >= spaceAbove) ? (r.bottom + 4) : Math.max(8, r.top - mh - 4);
+          m.style.left = Math.round(left) + 'px';
+          m.style.top = Math.round(top) + 'px';
+          m.style.visibility = 'visible';
+        }
+
+        function openMenu(sel, trig) {
+          if (sel.disabled) return;
+          if (activeSel === sel) { closeMenu(false); return; }
+          closeMenu(false);
+          activeSel = sel;
+          activeTrig = trig;
+          var m = ensureMenu();
+          m.innerHTML = '';
+          var appendOpt = function (opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'msel-opt' + (opt.selected ? ' selected' : '');
+            btn.disabled = !!opt.disabled;
+            btn.innerHTML = '<span>' + esc(opt.textContent) + '</span>' + (opt.selected ? '<span class="msel-opt-check">&#10003;</span>' : '');
+            btn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              if (opt.disabled) return;
+              var changed = sel.value !== opt.value;
+              if (origValDesc && origValDesc.set) origValDesc.set.call(sel, opt.value);
+              else sel.value = opt.value;
+              syncTrigger(sel);
+              closeMenu(true);
+              if (changed) {
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+                sel.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+            });
+            m.appendChild(btn);
+          };
+          for (var i = 0; i < sel.children.length; i++) {
+            var ch = sel.children[i];
+            if (ch.tagName === 'OPTGROUP') {
+              var gl = document.createElement('div');
+              gl.className = 'msel-group-lbl';
+              gl.textContent = ch.label || '';
+              m.appendChild(gl);
+              for (var j = 0; j < ch.children.length; j++) {
+                if (ch.children[j].tagName === 'OPTION') appendOpt(ch.children[j]);
+              }
+            } else if (ch.tagName === 'OPTION') {
+              appendOpt(ch);
+            }
+          }
+          trig.classList.add('open');
+          trig.setAttribute('aria-expanded', 'true');
+          positionMenu(trig);
+          var cur = m.querySelector('.msel-opt.selected');
+          if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+        }
+
+        function enhance(sel) {
+          if (!sel || sel.tagName !== 'SELECT' || sel._mselDone || sel.multiple || (sel.size && sel.size > 1)) return;
+          if (sel.closest && sel.closest('.a4-page')) return;
+          sel._mselDone = true;
+          var wrap = document.createElement('div');
+          var isCompact = !!(sel.closest('.ba-number-builder') || sel.closest('.grid-date-4') || sel.closest('#sld-modal') || sel.classList.contains('grd-lim') || sel.classList.contains('lgt-lim') || sel.id === 'bulk-target-group' || (sel.style && sel.style.fontSize && parseFloat(sel.style.fontSize) <= 11.5));
+          var isInline = !!(sel.style && sel.style.width === 'auto');
+          wrap.className = 'msel-wrap' + (isCompact ? ' msel-compact' : '') + (isInline ? ' msel-inline' : '');
+          var trig = document.createElement('button');
+          trig.type = 'button';
+          trig.className = 'msel-trigger';
+          trig.setAttribute('aria-haspopup', 'listbox');
+          trig.setAttribute('aria-expanded', 'false');
+          trig.innerHTML = '<span class="msel-label"></span>' + chevSvg;
+          sel.parentNode.insertBefore(wrap, sel);
+          wrap.appendChild(sel);
+          wrap.appendChild(trig);
+          sel.classList.add('msel-native');
+          sel.tabIndex = -1;
+          sel._mselTrig = trig;
+          sel._mselWrap = wrap;
+
+          if (origValDesc && origValDesc.set && origValDesc.get) {
+            try {
+              Object.defineProperty(sel, 'value', {
+                configurable: true,
+                get: function () { return origValDesc.get.call(this); },
+                set: function (v) {
+                  origValDesc.set.call(this, v);
+                  syncTrigger(this);
+                }
+              });
+            } catch (e) {}
+          }
+
+          trig.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            openMenu(sel, trig);
+          });
+          trig.addEventListener('keydown', function (ev) {
+            if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === ' ' || ev.key === 'Enter') {
+              ev.preventDefault();
+              openMenu(sel, trig);
+            } else if (ev.key === 'Escape') {
+              closeMenu(true);
+            }
+          });
+          sel.addEventListener('change', function () { syncTrigger(sel); });
+          new MutationObserver(function () { syncTrigger(sel); }).observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+          syncTrigger(sel);
+        }
+
+        function enhanceAll(root) {
+          var list = (root || document).querySelectorAll('select');
+          for (var i = 0; i < list.length; i++) enhance(list[i]);
+        }
+
+        function init() {
+          enhanceAll(document);
+          document.addEventListener('click', function (ev) {
+            if (activeTrig && !activeTrig.contains(ev.target) && menuEl && !menuEl.contains(ev.target)) closeMenu(false);
+          });
+          document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && activeSel) closeMenu(true);
+          });
+          window.addEventListener('resize', function () { if (activeSel) closeMenu(false); });
+          window.addEventListener('scroll', function (ev) {
+            if (activeSel && menuEl && ev.target !== menuEl && !menuEl.contains(ev.target)) closeMenu(false);
+          }, true);
+          new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+              var added = muts[i].addedNodes;
+              for (var j = 0; j < added.length; j++) {
+                var n = added[j];
+                if (n && n.nodeType === 1) {
+                  if (n.tagName === 'SELECT') enhance(n);
+                  else if (n.querySelectorAll) enhanceAll(n);
+                }
+              }
+            }
+          }).observe(document.body, { childList: true, subtree: true });
+        }
+
+        return { init: init, enhanceAll: enhanceAll, syncTrigger: syncTrigger };
+      })();
+
       App.init();
+      ModernSelect.init();
     })();
   </script>
 </body>
