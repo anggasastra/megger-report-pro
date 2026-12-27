@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.38",
-    "fileName":  "patch-v1.3.38.html",
-    "sha256":  "c18b703430c0da59ec8b70fd697387a9c62208c2a983e28a5ca765eac939e2b2",
-    "notes":  "Susun ulang urutan sidebar Langkah 2: naikkan Data Instalasi \u0026 Kondisi Panel serta Data Grounding/Penangkal Petir ke atas, dan pindahkan Nilai Pengukuran Per Group tepat sebelum Kesimpulan Akhir",
-    "publishedAt":  "2026-12-27T10:58:07.2079505+08:00"
+    "version":  "1.3.39",
+    "fileName":  "patch-v1.3.39.html",
+    "sha256":  "405dcaacfc3b3c19b0d78cbb88a74bb13b5f96fa11453030e75c84faf3bd1745",
+    "notes":  "Tambah lightbox pratinjau foto besar saat foto di Tab Langkah 3 diklik, lengkap dengan tombol geser urutan, putar 90 derajat, edit judul, ganti foto, hapus, dan navigasi panah",
+    "publishedAt":  "2026-12-27T11:12:44.1902090+08:00"
 }

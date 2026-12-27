@@ -2138,8 +2138,105 @@
       letter-spacing: 0.04em;
       color: #64748b;
     }
+    /* ===== PHOTO LIGHTBOX PREVIEW (TAB LANGKAH 3) ===== */
+    .photo-drop-zone img {
+      cursor: zoom-in;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .photo-drop-zone img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .photo-lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .photo-lb-backdrop.open { display: flex; }
+    .photo-lb-box {
+      width: min(860px, 96vw);
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .photo-lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .photo-lb-stage {
+      position: relative;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      max-height: 60vh;
+      padding: 12px 52px;
+      overflow: hidden;
+    }
+    .photo-lb-stage img {
+      max-width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .photo-lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
+    }
+    .photo-lb-nav:hover:not(:disabled) { background: #1B365D; }
+    .photo-lb-nav:disabled { opacity: 0.25; cursor: not-allowed; }
+    .photo-lb-nav.prev { left: 10px; }
+    .photo-lb-nav.next { right: 10px; }
+    .photo-lb-foot {
+      padding: 12px 16px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .photo-lb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     @media print {
-      .msel-menu { display: none !important; }
+      .msel-menu, .photo-lb-backdrop { display: none !important; }
     }
   </style>
 </head>
@@ -4619,7 +4716,7 @@
                   '</div>' +
                 '</div>' +
                 '<div class="photo-drop-zone">' +
-                  (p.dataUrl ? '<img src="' + esc(p.dataUrl) + '" alt="Foto ' + (i + 1) + '" />' : '<div style="font-size:10.5px;color:#94a3b8;">Kosong (klik / drop foto)</div>') +
+                  (p.dataUrl ? '<img src="' + esc(p.dataUrl) + '" alt="Foto ' + (i + 1) + '" data-action="preview-photo" data-photo-idx="' + i + '" title="Klik untuk perbesar pratinjau foto" />' : '<div style="font-size:10.5px;color:#94a3b8;">Kosong (klik / drop foto)</div>') +
                   '<input type="file" accept="image/*" multiple id="photo-input-' + i + '" class="hidden photo-file-input" data-photo-idx="' + i + '" />' +
                   '<button type="button" class="btn btn-navy btn-xs" data-action="trigger-photo-upload" data-photo-idx="' + i + '">' + (p.dataUrl ? 'Ganti Foto' : '+ Pilih Foto') + '</button>' +
                 '</div>' +
@@ -8769,7 +8866,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.38',
+        APP_VERSION: '1.3.39',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -10834,7 +10931,142 @@
               s.photos[cpIdx] = { title: (s.photos[cpIdx] && s.photos[cpIdx].title) || '', dataUrl: '', portrait: false };
               EditorView.renderPhotos(); DocView.renderPhotosOnly(); Store.saveDraft();
             }
+            else if (act === 'preview-photo') {
+              openPhotoLightbox(+t.getAttribute('data-photo-idx'));
+            }
           });
+
+          // Lightbox Pratinjau Foto Tab Langkah 3
+          var lbEl = null;
+          var lbIdx = 0;
+          function ensurePhotoLightbox() {
+            if (lbEl) return lbEl;
+            lbEl = document.createElement('div');
+            lbEl.id = 'photo-lightbox-modal';
+            lbEl.className = 'photo-lb-backdrop no-print';
+            lbEl.innerHTML =
+              '<div class="photo-lb-box">' +
+                '<div class="photo-lb-head">' +
+                  '<div>' +
+                    '<div id="lb-photo-slot" style="font-size:13.5px;font-weight:800;color:#1B365D;">FOTO 1</div>' +
+                    '<div id="lb-photo-sub" style="font-size:11px;color:#64748b;">Gunakan tombol panah untuk berpindah foto atau geser urutan langsung di bawah.</div>' +
+                  '</div>' +
+                  '<button type="button" id="btn-lb-close" class="btn btn-outline btn-sm">Tutup (Esc)</button>' +
+                '</div>' +
+                '<div class="photo-lb-stage">' +
+                  '<button type="button" id="btn-lb-prev" class="photo-lb-nav prev" title="Lihat foto sebelumnya">&#9664;</button>' +
+                  '<img id="lb-photo-img" src="" alt="Pratinjau Foto" />' +
+                  '<button type="button" id="btn-lb-next" class="photo-lb-nav next" title="Lihat foto berikutnya">&#9654;</button>' +
+                '</div>' +
+                '<div class="photo-lb-foot">' +
+                  '<div style="display:flex;align-items:center;gap:8px;">' +
+                    '<label for="lb-photo-title" style="font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap;">Judul Foto:</label>' +
+                    '<input type="text" id="lb-photo-title" list="photo-title-presets" class="input-ctrl" style="flex:1;font-size:12px;padding:5px 9px;" placeholder="Ketik judul foto..." />' +
+                  '</div>' +
+                  '<div class="photo-lb-actions">' +
+                    '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                      '<button type="button" id="btn-lb-move-left" class="btn btn-outline btn-sm" title="Pindahkan foto ini 1 slot ke kiri">&#9664; Geser Urutan</button>' +
+                      '<button type="button" id="btn-lb-move-right" class="btn btn-outline btn-sm" title="Pindahkan foto ini 1 slot ke kanan">Geser Urutan &#9654;</button>' +
+                      '<button type="button" id="btn-lb-rotate" class="btn btn-outline btn-sm" title="Putar foto 90 derajat">&#8635; Putar 90&deg;</button>' +
+                    '</div>' +
+                    '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                      '<button type="button" id="btn-lb-replace" class="btn btn-navy btn-sm">Ganti Foto</button>' +
+                      '<button type="button" id="btn-lb-delete" class="btn btn-danger btn-sm">Hapus Foto</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            document.body.appendChild(lbEl);
+            lbEl.addEventListener('click', function (ev) { if (ev.target === lbEl) closePhotoLightbox(); });
+            $('btn-lb-close').addEventListener('click', closePhotoLightbox);
+            $('btn-lb-prev').addEventListener('click', function () { stepPhotoLightbox(-1); });
+            $('btn-lb-next').addEventListener('click', function () { stepPhotoLightbox(1); });
+            $('lb-photo-title').addEventListener('input', function (ev) {
+              if (Store.state.photos[lbIdx]) {
+                Store.state.photos[lbIdx].title = ev.target.value;
+                var cardInp = document.querySelector('[data-photo-title-idx="' + lbIdx + '"]');
+                if (cardInp) cardInp.value = ev.target.value;
+                DocView.scheduleRender('photos', 120);
+                Store.saveDraft();
+              }
+            });
+            $('btn-lb-move-left').addEventListener('click', function () {
+              if (lbIdx <= 0) return;
+              swapPhotos(lbIdx, lbIdx - 1);
+              lbIdx = lbIdx - 1;
+              renderPhotoLightbox();
+              self.toast('Foto digeser ke slot FOTO ' + (lbIdx + 1) + '.');
+            });
+            $('btn-lb-move-right').addEventListener('click', function () {
+              var cap = photoCapacity();
+              if (lbIdx >= cap - 1) return;
+              swapPhotos(lbIdx, lbIdx + 1);
+              lbIdx = lbIdx + 1;
+              renderPhotoLightbox();
+              self.toast('Foto digeser ke slot FOTO ' + (lbIdx + 1) + '.');
+            });
+            $('btn-lb-rotate').addEventListener('click', function () {
+              self.rotatePhoto90(lbIdx);
+              setTimeout(renderPhotoLightbox, 180);
+            });
+            $('btn-lb-replace').addEventListener('click', function () {
+              var targetIdx = lbIdx;
+              self.pickImages('Pilih Foto Pengganti', function (files) {
+                applyPhotoFiles(targetIdx, files);
+                setTimeout(renderPhotoLightbox, 260);
+              }, 'photo-input-' + targetIdx);
+            });
+            $('btn-lb-delete').addEventListener('click', function () {
+              var st = Store.state;
+              st.photos[lbIdx] = { title: (st.photos[lbIdx] && st.photos[lbIdx].title) || '', dataUrl: '', portrait: false };
+              EditorView.renderPhotos(); DocView.renderPhotosOnly(); Store.saveDraft();
+              closePhotoLightbox();
+              self.toast('Foto pada slot FOTO ' + (lbIdx + 1) + ' dihapus.');
+            });
+            document.addEventListener('keydown', function (ev) {
+              if (!lbEl || !lbEl.classList.contains('open')) return;
+              if (ev.key === 'Escape') { closePhotoLightbox(); }
+              else if (ev.key === 'ArrowLeft' && document.activeElement !== $('lb-photo-title')) { ev.preventDefault(); stepPhotoLightbox(-1); }
+              else if (ev.key === 'ArrowRight' && document.activeElement !== $('lb-photo-title')) { ev.preventDefault(); stepPhotoLightbox(1); }
+            });
+            return lbEl;
+          }
+          function findFilledPhotoIdx(fromIdx, dir) {
+            var cap = photoCapacity();
+            for (var k = fromIdx + dir; k >= 0 && k < cap; k += dir) {
+              if (Store.state.photos[k] && Store.state.photos[k].dataUrl) return k;
+            }
+            return -1;
+          }
+          function stepPhotoLightbox(dir) {
+            var nxt = findFilledPhotoIdx(lbIdx, dir);
+            if (nxt >= 0) { lbIdx = nxt; renderPhotoLightbox(); }
+          }
+          function renderPhotoLightbox() {
+            if (!lbEl) return;
+            var cap = photoCapacity();
+            var p = Store.state.photos[lbIdx];
+            if (!p || !p.dataUrl) { closePhotoLightbox(); return; }
+            $('lb-photo-slot').textContent = 'FOTO ' + (lbIdx + 1) + ' dari ' + cap + ' Slot';
+            $('lb-photo-img').src = p.dataUrl;
+            $('lb-photo-title').value = p.title || '';
+            $('lb-photo-title').placeholder = CFG.PHOTO_PRESETS[lbIdx] || ('Judul Foto ' + (lbIdx + 1) + '...');
+            $('btn-lb-prev').disabled = findFilledPhotoIdx(lbIdx, -1) < 0;
+            $('btn-lb-next').disabled = findFilledPhotoIdx(lbIdx, 1) < 0;
+            $('btn-lb-move-left').disabled = lbIdx <= 0;
+            $('btn-lb-move-right').disabled = lbIdx >= cap - 1;
+          }
+          function openPhotoLightbox(idx) {
+            var p = Store.state.photos[idx];
+            if (!p || !p.dataUrl) return;
+            ensurePhotoLightbox();
+            lbIdx = idx;
+            renderPhotoLightbox();
+            lbEl.classList.add('open');
+          }
+          function closePhotoLightbox() {
+            if (lbEl) lbEl.classList.remove('open');
+          }
 
           // Delegated Input & Change Events
           document.addEventListener('input', function (e) {
