@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.35",
-    "fileName":  "patch-v1.3.35.html",
-    "sha256":  "603776ea6384507485312b77253e3be92d351aeba2dbf292720d8c2154060121",
-    "notes":  "Rombak total seluruh dropdown aplikasi menjadi modern persegi, tambah baris Form Uji Megger hingga 120 baris (multi-halaman otomatis), dan penamaan file PDF Form Lapangan otomatis sesuai berkas yang dicentang",
-    "publishedAt":  "2026-12-27T10:30:44.2829561+08:00"
+    "version":  "1.3.36",
+    "fileName":  "patch-v1.3.36.html",
+    "sha256":  "e7d2d2675fe9362c8a11e75bc6028559f3c21f6bf44cfa58d330d88ff231ab11",
+    "notes":  "Auto-fit ukuran font Kop Surat tetap rata kiri \u0026 sejajar atas-bawah dengan logo, serta pemisah titik dua pada Telp/WA dan Email",
+    "publishedAt":  "2026-12-27T10:40:41.4425022+08:00"
 }

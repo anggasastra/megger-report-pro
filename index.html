@@ -2663,13 +2663,13 @@
           <!-- LEMBAR 1: BERITA ACARA -->
           <section id="a4-sheet-1" class="a4-page">
             <div>
-              <div style="border-bottom:3.5px double #1B365D;padding-bottom:8px;margin-bottom:10px;display:flex;align-items:stretch;gap:14px;">
-                <div class="logo-slot" style="width:102px;min-height:84px;display:flex;align-items:stretch;justify-content:center;flex-shrink:0;"></div>
-                <div style="display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;flex:1;">
-                  <div id="doc-kop-company" style="font-size:20pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;line-height:1.06;">NAMA PERUSAHAAN ANDA</div>
-                  <div id="doc-kop-tagline" style="font-size:11pt;font-weight:800;color:#0369a1;line-height:1.12;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</div>
-                  <div id="doc-kop-address" style="font-size:10.2pt;color:#334155;line-height:1.15;margin-top:1px;">Alamat Lengkap Perusahaan Anda</div>
-                  <div id="doc-kop-contact" style="font-size:10.2pt;color:#334155;line-height:1.15;">Telp/WA <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">email@perusahaan.com</b></div>
+              <div style="border-bottom:3.5px double #1B365D;padding-bottom:9px;margin-bottom:10px;display:flex;align-items:stretch;gap:14px;">
+                <div class="logo-slot" style="width:90px;height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+                <div id="doc-kop-box" style="display:flex;flex-direction:column;justify-content:space-between;min-width:0;flex:1;height:88px;text-align:left;overflow:hidden;">
+                  <div style="font-size:20pt;font-weight:800;color:#1B365D;letter-spacing:0.25px;line-height:0.86;white-space:nowrap;text-align:left;"><span id="doc-kop-company" style="display:inline-block;">NAMA PERUSAHAAN ANDA</span></div>
+                  <div style="font-size:10.5pt;font-weight:800;color:#0369a1;line-height:1.02;white-space:nowrap;text-align:left;"><span id="doc-kop-tagline" style="display:inline-block;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</span></div>
+                  <div style="font-size:9.8pt;color:#334155;line-height:1.06;white-space:nowrap;text-align:left;"><span id="doc-kop-address" style="display:inline-block;">Alamat Lengkap Perusahaan Anda</span></div>
+                  <div style="font-size:9.8pt;color:#334155;line-height:0.90;white-space:nowrap;text-align:left;"><span id="doc-kop-contact" style="display:inline-block;">Telp/WA: <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email: <b style="color:#1B365D;">email@perusahaan.com</b></span></div>
                 </div>
               </div>
 
@@ -4967,6 +4967,39 @@
           $('photo-sheets-mount').innerHTML = out.join('');
         },
 
+        fitKopLines: function () {
+          var run = function () {
+            var box = $('doc-kop-box');
+            if (!box) return;
+            var maxW = box.clientWidth - 2;
+            if (maxW <= 40) return;
+            var fit = function (spanEl, minPt, maxPt) {
+              if (!spanEl || !spanEl.parentNode) return minPt;
+              var lo = minPt, hi = maxPt, best = minPt;
+              for (var i = 0; i < 12; i++) {
+                var mid = (lo + hi) / 2;
+                spanEl.parentNode.style.fontSize = mid.toFixed(2) + 'pt';
+                if (spanEl.offsetWidth <= maxW) {
+                  best = mid;
+                  lo = mid;
+                } else {
+                  hi = mid;
+                }
+              }
+              spanEl.parentNode.style.fontSize = best.toFixed(2) + 'pt';
+              return best;
+            };
+            var coPt = fit($('doc-kop-company'), 13, 27);
+            var tgMax = Math.min(13.5, coPt * 0.62);
+            var tgPt = fit($('doc-kop-tagline'), 7.2, Math.max(7.2, tgMax));
+            var subMax = Math.min(11.5, tgPt * 1.05);
+            fit($('doc-kop-address'), 7.2, Math.max(7.2, subMax));
+            fit($('doc-kop-contact'), 7.2, Math.max(7.2, subMax));
+          };
+          run();
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+        },
+
         render: function () {
           var s = Store.state;
           var cfg = Store.settings || Store.loadSettings();
@@ -5009,8 +5042,9 @@
           $('doc-kop-tagline').textContent = cfg.companyTagline || DEFAULT_SETTINGS.companyTagline;
           $('doc-kop-address').textContent = cfg.companyAddress || DEFAULT_SETTINGS.companyAddress;
           $('doc-kop-contact').innerHTML =
-            'Telp/WA <b style="color:#1B365D;">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
-            (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email <b style="color:#1B365D;">' + esc(cfg.companyEmail) + '</b>') : '');
+            'Telp/WA: <b style="color:#1B365D;">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
+            (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email: <b style="color:#1B365D;">' + esc(cfg.companyEmail) + '</b>') : '');
+          if (typeof this.fitKopLines === 'function') this.fitKopLines();
           $('doc-ba-company-inline').textContent = compName;
           $('doc-ba-sig-company').textContent = compName;
           $('doc-ba-footer-company').textContent = compName + ' — Berita Acara Pengujian Tahanan Isolasi (Megger Test)';
@@ -7614,7 +7648,7 @@
               '<td style="vertical-align:middle;padding:0 10px;">' +
                 '<div class="ff-comp">' + esc(cfg.companyName || DEFAULT_SETTINGS.companyName) + '</div>' +
                 '<div class="ff-addr">' + esc(cfg.companyAddress || '') + '</div>' +
-                '<div class="ff-addr" style="color:#1B365D;font-weight:600;">Telp/WA: ' + esc(cfg.companyPhone || '') + (cfg.companyEmail ? ' &nbsp;&bull;&nbsp; ' + esc(cfg.companyEmail) : '') + '</div>' +
+                '<div class="ff-addr" style="color:#1B365D;font-weight:600;">Telp/WA: ' + esc(cfg.companyPhone || '') + (cfg.companyEmail ? ' &nbsp;&bull;&nbsp; Email: ' + esc(cfg.companyEmail) : '') + '</div>' +
               '</td>' +
               '<td style="width:230px;text-align:right;vertical-align:middle;">' +
                 '<div class="ff-doc-tag">' + title + '</div>' +
@@ -8688,7 +8722,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.35',
+        APP_VERSION: '1.3.36',
         _updating: false,
 
         checkForUpdate: async function (manual) {
