@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.36",
-    "fileName":  "patch-v1.3.36.html",
-    "sha256":  "e7d2d2675fe9362c8a11e75bc6028559f3c21f6bf44cfa58d330d88ff231ab11",
-    "notes":  "Auto-fit ukuran font Kop Surat tetap rata kiri \u0026 sejajar atas-bawah dengan logo, serta pemisah titik dua pada Telp/WA dan Email",
-    "publishedAt":  "2026-12-27T10:40:41.4425022+08:00"
+    "version":  "1.3.37",
+    "fileName":  "patch-v1.3.37.html",
+    "sha256":  "71cc84dd93bbb4ea1d8c5e54b6cf839004b0151bdc983e461182aabb36d8f71a",
+    "notes":  "Improve UI aplikasi lebih bersih \u0026 konsisten, poles visual PDF Berita Acara (judul, bar seksi, tabel), serta kartu bingkai kotak QR Code elegan dengan label Scan Verifikasi",
+    "publishedAt":  "2026-12-27T10:45:00.4988615+08:00"
 }

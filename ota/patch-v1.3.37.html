@@ -1019,25 +1019,62 @@
     .doc-sq.checked svg { display: block; }
 
     .doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    .doc-table th, .doc-table td { border: 1px solid #334155; padding: 4px 6px; vertical-align: middle; word-wrap: break-word; }
-    .doc-table th { background-color: #f1f5f9; color: #0f172a; font-weight: 700; text-align: center; }
+    .doc-table th, .doc-table td { border: 1px solid #94a3b8; padding: 4.5px 7px; vertical-align: middle; word-wrap: break-word; }
+    .doc-table th { background-color: #f1f5f9; color: #1B365D; font-weight: 800; text-align: center; border-bottom: 1.5px solid #64748b; }
     .doc-section-title {
-      background-color: #e2e8f0;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
       color: #1B365D;
       font-weight: 800;
-      font-size: 8.8pt;
-      padding: 4px 8px;
+      font-size: 8.6pt;
+      letter-spacing: 0.45px;
+      padding: 4.5px 9px;
       border-left: 3.5px solid #1B365D;
+      border-bottom: 1px solid #dbeafe;
+      border-radius: 0 3px 3px 0;
       margin: 8px 0 5px 0;
       text-transform: uppercase;
     }
     .doc-footer {
       border-top: 1px solid #cbd5e1;
-      padding-top: 4px;
+      padding-top: 4.5px;
       display: flex;
       justify-content: space-between;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
+      letter-spacing: 0.1px;
       color: #64748b;
+    }
+    .ba-qr-card {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #1B365D;
+      border-radius: 5px;
+      padding: 7px 10px 7px 12px;
+    }
+    .ba-qr-frame {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1.25px solid #1B365D;
+      border-radius: 5px;
+      padding: 5px 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .ba-qr-caption {
+      font-size: 6.1pt;
+      font-weight: 800;
+      color: #1B365D;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
     .preview-photo-slot { position: relative; }
@@ -1524,36 +1561,46 @@
     }
     .form-card {
       background: #ffffff;
-      border-radius: 13px;
-      border: 1px solid #dde5f0;
-      box-shadow: var(--shadow-sm);
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.025);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .form-card:hover {
-      border-color: #c8d5e7;
-      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 8px 18px rgba(15, 23, 42, 0.035);
     }
     .input-ctrl, .select-ctrl, .textarea-ctrl {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      transition: border-color .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+    .input-ctrl:hover, .select-ctrl:hover, .textarea-ctrl:hover {
+      border-color: #64748b;
       background: #fcfdff;
-      border-color: #d2dce9;
-      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
     }
     .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
       background: #ffffff;
-      border-color: var(--brand-blue);
-      box-shadow: var(--ring);
+      border-color: #1B365D;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.13);
     }
     .right-preview {
-      background: radial-gradient(circle at 1px 1px, rgba(100, 116, 139, 0.18) 1px, transparent 0) 0 0 / 20px 20px, #d5dee9;
+      background: radial-gradient(circle at 1px 1px, rgba(100, 116, 139, 0.16) 1px, transparent 0) 0 0 / 20px 20px, #dde5ef;
+    }
+    .right-preview .a4-page {
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 2px;
     }
     .preview-bar {
-      background: rgba(248, 250, 252, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid #d5dfec;
+      border-bottom: 1px solid #dbe3ef;
     }
     .step-nav {
-      background: #fafcff;
-      border-top: 1px solid #dbe3ef;
-      padding: 9px 14px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 14px;
     }
 
     /* ===== DOCKED PREVIEW FOOTER STATUS STRIP (NON-FLOATING) ===== */
@@ -2673,9 +2720,9 @@
                 </div>
               </div>
 
-              <div style="text-align:center;margin:6px 0 10px 0;">
-                <div style="font-size:12.5pt;font-weight:800;text-decoration:underline;">BERITA ACARA PENGUJIAN TAHANAN ISOLASI (MEGGER TEST)</div>
-                <div style="font-size:10pt;font-weight:700;color:#1B365D;margin-top:3px;">Nomor : <span id="doc-ba-number">001/BA-MEGGER/MEP/XII/2026</span></div>
+              <div style="text-align:center;margin:7px 0 10px 0;">
+                <div style="display:inline-block;font-size:12.4pt;font-weight:800;color:#0f172a;letter-spacing:0.35px;border-bottom:2px solid #1B365D;padding-bottom:2px;">BERITA ACARA PENGUJIAN TAHANAN ISOLASI (MEGGER TEST)</div>
+                <div style="font-size:9.8pt;font-weight:700;color:#1B365D;margin-top:4px;letter-spacing:0.25px;">Nomor : <span id="doc-ba-number">001/BA-MEGGER/MEP/XII/2026</span></div>
               </div>
 
               <table class="doc-table" style="font-size:10pt;margin-bottom:10px;">
@@ -2786,15 +2833,15 @@
                 </tbody>
               </table>
 
-              <div id="doc-ba-qr-wrap" style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px dashed #cbd5e1;padding-top:6px;">
+              <div id="doc-ba-qr-wrap" class="ba-qr-card">
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:8.5pt;font-weight:800;color:#1B365D;letter-spacing:0.3px;text-transform:uppercase;">Verifikasi Keaslian Dokumen Digital</div>
-                  <div style="font-size:8pt;color:#475569;line-height:1.4;margin-top:2px;">
+                  <div style="font-size:8.4pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;text-transform:uppercase;">Verifikasi Keaslian Dokumen Digital</div>
+                  <div style="font-size:7.9pt;color:#475569;line-height:1.42;margin-top:2.5px;">
                     Pindai <strong>QR Code</strong> untuk memverifikasi keaslian Nomor Berita Acara serta mencocokkan rincian hasil pengujian tahanan isolasi secara online.
                   </div>
-                  <div id="doc-ba-qr-meta" style="font-size:7.6pt;font-family:Consolas,monospace;color:#1B365D;font-weight:700;margin-top:4px;"></div>
+                  <div id="doc-ba-qr-meta" style="display:inline-block;font-size:7.4pt;font-family:Consolas,monospace;color:#1B365D;font-weight:700;margin-top:5px;background:#ffffff;border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;"></div>
                 </div>
-                <div id="doc-ba-qr-box" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;"></div>
+                <div id="doc-ba-qr-box" class="ba-qr-frame"></div>
               </div>
             </div>
             <div class="doc-footer">
@@ -8707,12 +8754,12 @@
           this.buildUrlAsync().then(function (url) {
             if (seq !== self._renderSeq) return;
             self._lastUrl = url;
-            var svg = self.makeSvg(url, 132);
+            var svg = self.makeSvg(url, 114);
             if (!svg) {
-              box.innerHTML = '<div style="font-size:7pt;color:#dc2626;font-weight:700;max-width:132px;text-align:center;">Data terlalu panjang untuk QR</div>';
+              box.innerHTML = '<div style="font-size:7pt;color:#dc2626;font-weight:700;max-width:114px;text-align:center;">Data terlalu panjang untuk QR</div>';
               return;
             }
-            box.innerHTML = svg;
+            box.innerHTML = svg + '<span class="ba-qr-caption">Scan Verifikasi</span>';
             box.style.cursor = 'zoom-in';
             box.title = 'Klik untuk perbesar / sinkron QR';
             box.onclick = function () { self.showZoomModal(); };
@@ -8722,7 +8769,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.36',
+        APP_VERSION: '1.3.37',
         _updating: false,
 
         checkForUpdate: async function (manual) {
