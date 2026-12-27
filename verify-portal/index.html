@@ -3,310 +3,1081 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
   <title>Portal Verifikasi Dokumen — Megger Test &amp; Berita Acara</title>
   <style>
     :root {
-      --navy: #1B365D;
-      --navy-dark: #102442;
-      --sky: #0369a1;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #dbe3ee;
-      --text: #0f172a;
-      --muted: #475569;
-      --green: #059669;
-      --green-bg: #ecfdf5;
-      --green-bd: #6ee7b7;
-      --red: #dc2626;
-      --red-bg: #fef2f2;
-      --red-bd: #fca5a5;
-      --amber: #d97706;
+      --navy-950: #081529;
+      --navy-900: #0B1F3A;
+      --navy-800: #163663;
+      --navy-700: #1E4976;
+      --sky-600: #0284c7;
+      --sky-50: #f0f9ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --green-700: #047857;
+      --green-600: #059669;
+      --green-500: #10b981;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(11, 31, 58, 0.16);
     }
+
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.55;
       min-height: 100vh;
     }
+
+    /* Hero Topbar with subtle engineering blueprint grid */
     .topbar {
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #ffffff;
-      padding: 18px 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(8, 21, 41, 0.96) 0%, rgba(22, 54, 99, 0.94) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 24px);
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 26px 16px 64px;
+      overflow: hidden;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
     }
     .topbar-inner {
-      max-width: 860px;
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 12px; color: #bae6fd; font-weight: 600; margin-top: 2px; }
-    .pill-top {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .container {
-      max-width: 860px;
-      margin: 20px auto 40px;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .status-banner {
-      border-radius: 12px;
-      padding: 16px 18px;
+    .brand-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(186, 230, 253, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      color: var(--white);
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: #bae6fd;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
-    .status-banner.valid {
-      background: var(--green-bg);
-      border: 1.5px solid var(--green-bd);
-      color: #065f46;
+    .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #e0f2fe;
     }
-    .status-banner.invalid {
-      background: var(--red-bg);
-      border: 1.5px solid var(--red-bd);
-      color: #991b1b;
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
     }
-    .status-left { display: flex; align-items: center; gap: 12px; }
+
+    /* Main Container overlapping Hero */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: -40px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Demo Notice */
+    .demo-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--amber-50);
+      border: 1px solid #fcd34d;
+      color: var(--amber-700);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Hero Verification Status Card */
+    .status-banner {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-200);
+      border-top: 5px solid var(--green-500);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .status-banner.valid { border-top-color: var(--green-500); }
+    .status-banner.invalid { border-top-color: var(--red-600); }
+    .status-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .status-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
     .status-ico {
-      width: 44px; height: 44px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 900; flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .valid .status-ico { background: #10b981; color: #ffffff; }
-    .invalid .status-ico { background: #ef4444; color: #ffffff; }
-    .status-title { font-size: 16px; font-weight: 800; }
-    .status-sub { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+    .valid .status-ico {
+      background: var(--green-50);
+      color: var(--green-600);
+      border: 1.5px solid #a7f3d0;
+    }
+    .invalid .status-ico {
+      background: var(--red-50);
+      color: var(--red-600);
+      border: 1.5px solid #fecaca;
+    }
+    .status-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .valid .status-kicker { color: var(--green-600); }
+    .invalid .status-kicker { color: var(--red-600); }
+    .status-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+    .status-sub {
+      font-size: 13px;
+      color: var(--slate-600);
+      margin-top: 4px;
+    }
+    .status-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
     .badge-result {
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.4px;
       white-space: nowrap;
     }
-    .badge-pass { background: #059669; color: #ffffff; }
-    .badge-fail { background: #dc2626; color: #ffffff; }
-    .badge-warn { background: #d97706; color: #ffffff; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .card-title {
-      margin: 0 0 12px 0;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 7px;
+    .badge-pass { background: var(--green-600); color: var(--white); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
+    .badge-fail { background: var(--red-600); color: var(--white); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
+    .badge-warn { background: var(--amber-600); color: var(--white); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
+
+    .status-meta-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px dashed var(--slate-200);
+      font-size: 12px;
+      color: var(--slate-600);
     }
+    .hash-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+    .btn-mini-copy {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn-mini-copy:hover { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-value.ok { color: var(--green-600); }
+    .kpi-value.bad { color: var(--red-600); }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+    .kpi-bar-bg {
+      height: 5px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .kpi-bar-fill {
+      height: 100%;
+      background: var(--green-500);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--sky-50);
+      color: var(--navy-800);
+      border: 1px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.15px;
+    }
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sky-50);
+      border: 1px solid #bae6fd;
+      color: var(--sky-600);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Info Grid */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
-    .info-item { display: flex; flex-direction: column; gap: 2px; }
-    .info-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .info-val { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
-    .table-wrap { overflow-x: auto; }
+    .info-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .info-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .info-item.highlight {
+      background: linear-gradient(180deg, #f8fbff 0%, #f0f7ff 100%);
+      border-color: #bfdbfe;
+    }
+    .info-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .info-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      word-break: break-word;
+    }
+    .info-item.highlight .info-val {
+      color: var(--navy-900);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    /* Table Toolbar & Styled Data Tables */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+      min-width: 180px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-box input:focus {
+      background: var(--white);
+      border-color: var(--sky-600);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
     }
-    th, td {
-      border: 1px solid #cbd5e1;
-      padding: 7px 8px;
-      text-align: left;
-    }
-    th {
-      background: var(--navy);
-      color: #ffffff;
+    thead th {
+      background: var(--navy-900);
+      color: var(--white);
       font-weight: 700;
       font-size: 11.5px;
+      letter-spacing: 0.3px;
+      padding: 10px 10px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--navy-700);
+    }
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-900);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+    tbody tr:hover { background: #f0f9ff; }
+    .tc { text-align: center; }
+    .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .st-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-    .tc { text-align: center; }
-    .st-ok { color: var(--green); font-weight: 800; }
-    .st-no { color: var(--red); font-weight: 800; }
+    .st-ok { background: var(--green-100); color: var(--green-700); }
+    .st-no { background: var(--red-100); color: var(--red-700); }
+    .st-neutral { background: var(--slate-200); color: var(--slate-700); }
+
+    /* Sign-off Cards */
     .sig-box {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     .sig-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-      padding: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
     }
+    .sig-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy-900);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sig-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+    }
+    .sig-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 2px;
+    }
+    .sig-note {
+      font-size: 11.5px;
+      color: var(--green-600);
+      font-weight: 600;
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Action Bar */
     .actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .actions-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       border: none;
-      border-radius: 8px;
-      padding: 9px 15px;
+      border-radius: 10px;
+      padding: 10px 16px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      transition: all 0.15s ease;
     }
-    .btn-primary { background: var(--navy); color: #ffffff; }
-    .btn-primary:hover { background: var(--navy-dark); }
-    .btn-outline { background: #ffffff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+    .btn-primary {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.2);
+    }
+    .btn-primary:hover { background: var(--navy-800); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1.5px solid var(--slate-300);
+    }
+    .btn-outline:hover { background: var(--slate-50); border-color: var(--navy-800); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--sky-600);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover { background: var(--sky-50); }
+
+    /* Landing View */
+    .landing-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .landing-hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .landing-qr-art {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(11, 31, 58, 0.22);
+    }
+    .landing-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .landing-desc {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--slate-600);
+      max-width: 640px;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .landing-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 13px;
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 13.5px;
       font-family: inherit;
-      margin-bottom: 10px;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      outline: none;
+      transition: all 0.15s ease;
     }
+    .landing-input:focus {
+      background: var(--white);
+      border-color: var(--sky-600);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .err-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--red-50);
+      border: 1px solid #fecaca;
+      color: var(--red-700);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--slate-200);
+    }
+    .step-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 3px;
+    }
+    .step-text {
+      font-size: 12px;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .footer-note {
       text-align: center;
       font-size: 11.5px;
-      color: #64748b;
-      margin-top: 6px;
+      color: var(--slate-500);
+      margin-top: 8px;
+      padding: 0 12px;
     }
-    @media (max-width: 640px) {
-      .info-grid, .sig-box { grid-template-columns: 1fr; }
-      .brand-title { font-size: 16px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 560px) {
+      .topbar { padding: 20px 14px 54px; }
+      .brand-title { font-size: 16.5px; }
+      .info-grid, .info-grid.cols-2, .sig-box { grid-template-columns: 1fr; }
+      .status-right { align-items: flex-start; }
+      .card, .status-banner, .landing-card { padding: 16px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .actions-group { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    /* Print */
     @media print {
-      body { background: #ffffff; }
-      .actions, #landing-view { display: none !important; }
-      .card, .status-banner { box-shadow: none; break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: var(--white); }
+      .topbar { padding: 14px 16px 18px; }
+      .container { margin-top: 12px; }
+      .actions, #landing-view, .demo-bar, .table-toolbar, .btn-mini-copy, .toast { display: none !important; }
+      .card, .status-banner, .kpi-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div>
-        <div class="brand-title" id="top-company">PORTAL VERIFIKASI DOKUMEN PENGUJIAN</div>
-        <div class="brand-sub" id="top-tagline">Verifikasi Keaslian Berita Acara &amp; Hasil Pengujian Tahanan Isolasi (Megger Test)</div>
+      <div class="brand-wrap">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4" stroke="#34d399"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="top-company">PORTAL VERIFIKASI DOKUMEN PENGUJIAN</div>
+          <div class="brand-sub" id="top-tagline">Verifikasi Keaslian Berita Acara &amp; Hasil Pengujian Tahanan Isolasi (Megger Test)</div>
+        </div>
       </div>
-      <div class="pill-top">DIGITAL VERIFICATION</div>
+      <div class="top-badges">
+        <div class="pill-top"><span class="pill-dot"></span>Digital Verification</div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div id="result-view" style="display:none;flex-direction:column;gap:14px;">
+    <div id="demo-bar" class="demo-bar">
+      <span>Mode Pratinjau Contoh — Data di bawah ini adalah simulasi contoh Berita Acara terverifikasi.</span>
+      <button type="button" class="btn-mini-copy" id="btn-exit-demo">Kembali ke Beranda</button>
+    </div>
+
+    <div id="result-view" style="display:none;flex-direction:column;gap:16px;">
+      <!-- Status Verification Hero -->
       <div id="status-banner" class="status-banner valid">
-        <div class="status-left">
-          <div class="status-ico" id="status-ico">&#10003;</div>
-          <div>
-            <div class="status-title" id="status-title">DOKUMEN ASLI TERVERIFIKASI</div>
-            <div class="status-sub" id="status-sub">Integritas data digital cocok dengan Berita Acara yang diterbitkan.</div>
+        <div class="status-top">
+          <div class="status-left">
+            <div class="status-ico" id="status-ico">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <div class="status-kicker" id="status-kicker">VERIFIKASI INTEGRITAS DIGITAL</div>
+              <div class="status-title" id="status-title">DOKUMEN ASLI TERVERIFIKASI</div>
+              <div class="status-sub" id="status-sub">Integritas data digital cocok dengan Berita Acara yang diterbitkan.</div>
+            </div>
+          </div>
+          <div class="status-right">
+            <div id="overall-badge" class="badge-result badge-pass">LULUS / LAYAK</div>
           </div>
         </div>
-        <div id="overall-badge" class="badge-result badge-pass">LULUS / LAYAK</div>
+        <div class="status-meta-bar">
+          <div class="hash-chip">
+            <span>KODE:</span>
+            <span id="doc-hash-pill">-</span>
+            <button type="button" class="btn-mini-copy" id="btn-copy-sig">Salin</button>
+          </div>
+          <div id="verify-timestamp"></div>
+        </div>
       </div>
 
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <!-- 1. Identitas Berita Acara & Proyek -->
       <section class="card">
-        <h2 class="card-title">
-          <span>1. Identitas Berita Acara &amp; Proyek</span>
-          <span id="doc-hash-pill" style="font-size:11px;font-weight:700;color:#475569;text-transform:none;"></span>
-        </h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h2 class="card-title">1. Identitas Berita Acara &amp; Proyek</h2>
+          </div>
+          <span class="card-pill" id="sys-phase-pill">Instalasi Listrik</span>
+        </div>
         <div class="info-grid" id="doc-info-grid"></div>
       </section>
 
+      <!-- 2. Spesifikasi Alat Ukur & Kalibrasi -->
       <section class="card">
-        <h2 class="card-title"><span>2. Spesifikasi Alat Ukur &amp; Kalibrasi</span></h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h2 class="card-title">2. Spesifikasi Alat Ukur &amp; Kalibrasi</h2>
+          </div>
+          <span class="card-pill">Terkalibrasi</span>
+        </div>
         <div class="info-grid" id="meter-info-grid"></div>
       </section>
 
+      <!-- 3. Hasil Pengujian Tahanan Isolasi (Megger Test) -->
       <section class="card">
-        <h2 class="card-title">
-          <span>3. Hasil Pengujian Tahanan Isolasi (Megger Test)</span>
-          <span id="megger-count-pill" style="font-size:11.5px;color:#0369a1;"></span>
-        </h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h2 class="card-title">3. Hasil Pengujian Tahanan Isolasi (Megger Test)</h2>
+          </div>
+          <span class="card-pill" id="megger-count-pill">0 Jalur Diuji</span>
+        </div>
+        <div class="table-toolbar" id="megger-toolbar" style="display:none;">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="megger-filter-inp" placeholder="Cari jalur, grup, atau kabel..." />
+          </div>
+          <span id="megger-filter-info" style="font-size:12px;color:#64748b;font-weight:600;"></span>
+        </div>
         <div class="table-wrap">
           <table id="megger-table"></table>
         </div>
       </section>
 
+      <!-- 4. Hasil Pengujian Grounding -->
       <section class="card" id="grounding-card" style="display:none;">
-        <h2 class="card-title"><span>4. Hasil Pengujian Grounding (Earth Resistance)</span></h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="13"/><line x1="5" y1="13" x2="19" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="10.5" y1="21" x2="13.5" y2="21"/></svg>
+            </div>
+            <h2 class="card-title">4. Hasil Pengujian Grounding (Earth Resistance)</h2>
+          </div>
+          <span class="card-pill" id="gnd-count-pill"></span>
+        </div>
         <div class="table-wrap">
           <table id="grounding-table"></table>
         </div>
       </section>
 
+      <!-- 5. Hasil Pengujian Penangkal Petir -->
       <section class="card" id="lightning-card" style="display:none;">
-        <h2 class="card-title"><span>5. Hasil Pengujian Penangkal Petir (Lightning Protection)</span></h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <h2 class="card-title">5. Hasil Pengujian Penangkal Petir (Lightning Protection)</h2>
+          </div>
+          <span class="card-pill" id="lgt-count-pill"></span>
+        </div>
         <div class="table-wrap">
           <table id="lightning-table"></table>
         </div>
       </section>
 
+      <!-- Penanggung Jawab -->
       <section class="card">
-        <h2 class="card-title"><span>Penanggung Jawab Pengujian</span></h2>
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-ico" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h2 class="card-title">Penanggung Jawab Pengujian</h2>
+          </div>
+        </div>
         <div class="sig-box" id="sig-info-box"></div>
       </section>
 
+      <!-- Actions -->
       <div class="actions">
-        <button type="button" class="btn btn-outline" onclick="window.location.href=window.location.pathname">Cek Dokumen Lain</button>
-        <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Simpan Bukti Verifikasi</button>
+        <button type="button" class="btn btn-outline" onclick="window.location.href=window.location.pathname">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Cek Dokumen Lain
+        </button>
+        <div class="actions-group">
+          <button type="button" class="btn btn-outline" id="btn-copy-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin Link Verifikasi
+          </button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak / Simpan PDF Bukti
+          </button>
+        </div>
       </div>
     </div>
 
-    <section id="landing-view" class="card" style="display:none;">
-      <h2 class="card-title"><span>Verifikasi Dokumen Berita Acara &amp; Megger Test</span></h2>
-      <p style="margin:0 0 12px 0;font-size:13.5px;color:#334155;">
-        Scan <strong>QR Code</strong> yang tertera pada lembar Berita Acara untuk melihat hasil pengujian secara otomatis, atau tempelkan tautan / kode verifikasi di bawah ini:
-      </p>
-      <input type="text" id="manual-code-inp" class="landing-input" placeholder="Tempel URL hasil scan QR atau kode parameter d=..." />
-      <button type="button" class="btn btn-primary" id="btn-manual-verify">Verifikasi Sekarang</button>
-      <div id="landing-err" style="color:#dc2626;font-size:12.5px;font-weight:700;margin-top:8px;display:none;"></div>
+    <!-- Landing View -->
+    <section id="landing-view" class="landing-card" style="display:none;">
+      <div class="landing-hero">
+        <div class="landing-qr-art" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="landing-title">Verifikasi Keaslian Berita Acara &amp; Megger Test</h1>
+          <p class="landing-desc">
+            Pindai <strong>QR Code</strong> pada pojok kanan Kop Surat Berita Acara untuk menampilkan data hasil pengujian secara otomatis, atau tempel tautan / kode verifikasi di bawah ini.
+          </p>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="manual-code-inp" class="landing-input" placeholder="Tempel URL hasil scan QR atau kode parameter d=..." />
+        <button type="button" class="btn btn-primary" id="btn-manual-verify">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Verifikasi Sekarang
+        </button>
+      </div>
+      <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;color:#64748b;">Mendukung verifikasi dokumen Berita Acara Megger Test, Grounding, &amp; Penangkal Petir.</span>
+        <button type="button" class="btn btn-ghost" id="btn-load-demo" style="font-size:12.5px;">Lihat Contoh Dokumen &rarr;</button>
+      </div>
+      <div id="landing-err" class="err-box"></div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-title">Scan QR Code Dokumen</div>
+          <div class="step-text">Arahkan kamera HP ke QR Code yang tercetak pada Kop Surat Berita Acara asli.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-title">Validasi Anti-Modifikasi</div>
+          <div class="step-text">Sistem memeriksa tanda tangan integritas digital secara otomatis untuk memastikan data utuh.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-title">Cocokkan &amp; Simpan Bukti</div>
+          <div class="step-text">Cocokkan nomor dokumen, hasil tahanan isolasi (M&Omega;), serta cetak atau simpan bukti verifikasi PDF.</div>
+        </div>
+      </div>
     </section>
 
-    <div class="footer-note">
-      Portal Verifikasi Digital &bull; Data diverifikasi menggunakan tanda tangan integritas digital (anti-modifikasi).
-    </div>
+    <footer class="footer-note">
+      Portal Verifikasi Digital &bull; Integritas data divalidasi dengan tanda tangan kriptografis deterministik (anti-modifikasi).
+    </footer>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
+      var currentMeggerRows = [];
+      var currentIs3P = false;
+      var currentSig = '';
+
       function esc(s) {
         return String(s == null ? '' : s)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function copyText(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); }).catch(function () { fallbackCopy(txt, okMsg); });
+        } else {
+          fallbackCopy(txt, okMsg);
+        }
+      }
+
+      function fallbackCopy(txt, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(okMsg); } catch (e) {}
+        document.body.removeChild(ta);
       }
 
       // Deterministic integrity hash (must match MeggerReport Pro QRVerify.calcSig)
@@ -334,14 +1105,70 @@
         return new TextDecoder('utf-8').decode(bytes);
       }
 
-      function infoItem(lbl, val) {
-        return '<div class="info-item"><span class="info-lbl">' + esc(lbl) + '</span><span class="info-val">' + esc(val || '-') + '</span></div>';
+      function infoItem(lbl, val, isHighlight) {
+        return '<div class="info-item' + (isHighlight ? ' highlight' : '') + '">' +
+          '<span class="info-lbl">' + esc(lbl) + '</span>' +
+          '<span class="info-val">' + esc(val || '-') + '</span>' +
+        '</div>';
       }
 
-      function renderData(d) {
+      function statusPill(st) {
+        var up = String(st || '-').toUpperCase();
+        if (up === 'LULUS' || up === 'OK' || up === 'LAYAK') {
+          return '<span class="st-pill st-ok">&#10003; ' + esc(st) + '</span>';
+        }
+        if (up.indexOf('TIDAK') > -1 || up === 'GAGAL' || up === 'FAIL') {
+          return '<span class="st-pill st-no">&#10005; ' + esc(st) + '</span>';
+        }
+        return '<span class="st-pill st-neutral">' + esc(st || '-') + '</span>';
+      }
+
+      function parseReadingNum(val) {
+        if (val == null) return null;
+        var s = String(val).replace(',', '.').trim();
+        var m = s.match(/[\d]+(?:\.[\d]+)?/);
+        return m ? parseFloat(m[0]) : null;
+      }
+
+      function renderMeggerTable(filterQuery) {
+        var q = String(filterQuery || '').trim().toLowerCase();
+        var filtered = [];
+        for (var i = 0; i < currentMeggerRows.length; i++) {
+          var r = currentMeggerRows[i];
+          var hay = [r[0], r[1], r[5]].join(' ').toLowerCase();
+          if (!q || hay.indexOf(q) > -1) filtered.push({ idx: i + 1, row: r });
+        }
+
+        var thead = currentIs3P
+          ? '<thead><tr><th class="tc">No</th><th>Jalur / Grup</th><th>Kabel</th><th class="tc">L-L (M&Omega;)</th><th class="tc">L-N (M&Omega;)</th><th class="tc">L-PE (M&Omega;)</th><th class="tc">Status</th></tr></thead>'
+          : '<thead><tr><th class="tc">No</th><th>Jalur / Grup</th><th>Kabel</th><th class="tc">L-N (M&Omega;)</th><th class="tc">L-PE (M&Omega;)</th><th class="tc">N-PE (M&Omega;)</th><th class="tc">Status</th></tr></thead>';
+
+        var tbody = filtered.length ? filtered.map(function (item) {
+          var r = item.row;
+          return '<tr>' +
+            '<td class="tc"><strong>' + item.idx + '</strong></td>' +
+            '<td><strong>' + esc(r[0] || '-') + '</strong></td>' +
+            '<td>' + esc(r[1] || '-') + '</td>' +
+            '<td class="tc num">' + esc(r[2] || '-') + '</td>' +
+            '<td class="tc num">' + esc(r[3] || '-') + '</td>' +
+            '<td class="tc num">' + esc(r[4] || '-') + '</td>' +
+            '<td class="tc">' + statusPill(r[5]) + '</td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="7" class="tc" style="color:#64748b;padding:18px;">Tidak ada baris pengujian yang cocok.</td></tr>';
+
+        document.getElementById('megger-table').innerHTML = thead + '<tbody>' + tbody + '</tbody>';
+        var infoEl = document.getElementById('megger-filter-info');
+        if (infoEl) {
+          infoEl.textContent = q ? ('Menampilkan ' + filtered.length + ' dari ' + currentMeggerRows.length + ' jalur') : '';
+        }
+      }
+
+      function renderData(d, isDemo) {
         var expected = calcVerifySig(d);
         var isValid = !!(d.sig && d.sig === expected);
+        currentSig = d.sig || '';
 
+        document.getElementById('demo-bar').style.display = isDemo ? 'flex' : 'none';
         document.getElementById('landing-view').style.display = 'none';
         document.getElementById('result-view').style.display = 'flex';
 
@@ -353,20 +1180,23 @@
 
         var banner = document.getElementById('status-banner');
         var ico = document.getElementById('status-ico');
+        var kicker = document.getElementById('status-kicker');
         var title = document.getElementById('status-title');
         var sub = document.getElementById('status-sub');
         var badge = document.getElementById('overall-badge');
 
         if (isValid) {
           banner.className = 'status-banner valid';
-          ico.innerHTML = '&#10003;';
+          ico.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          kicker.textContent = 'VERIFIKASI INTEGRITAS DIGITAL BERHASIL';
           title.textContent = 'DOKUMEN ASLI TERVERIFIKASI';
-          sub.textContent = 'Data digital cocok 100% dengan Berita Acara nomor ' + (d.ba || '-') + '.';
+          sub.textContent = 'Data digital cocok 100% dengan Berita Acara nomor ' + (d.ba || '-') + ' tanpa indikasi modifikasi.';
         } else {
           banner.className = 'status-banner invalid';
-          ico.innerHTML = '!';
-          title.textContent = 'PERINGATAN: INTEGRITAS DATA TIDAK VALID';
-          sub.textContent = 'Tautan QR kemungkinan telah dimodifikasi atau tidak utuh. Pastikan scan ulang dari dokumen asli.';
+          ico.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+          kicker.textContent = 'PERINGATAN KEAMANAN DATA';
+          title.textContent = 'INTEGRITAS DATA TIDAK VALID';
+          sub.textContent = 'Tautan QR kemungkinan telah dimodifikasi atau terpotong. Pastikan memindai ulang QR dari dokumen asli.';
         }
 
         var stTxt = String(d.cat || d.ok || 'TERCATAT');
@@ -380,74 +1210,119 @@
           badge.className = 'badge-result badge-pass';
         }
 
-        document.getElementById('doc-hash-pill').textContent = 'Kode Verifikasi: ' + (d.sig || '-');
+        document.getElementById('doc-hash-pill').textContent = d.sig || '-';
+        try {
+          var nowStr = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
+          document.getElementById('verify-timestamp').textContent = 'Dicek pada ' + nowStr;
+        } catch (e) {
+          document.getElementById('verify-timestamp').textContent = '';
+        }
+
+        // Compute KPIs
+        var rows = Array.isArray(d.rows) ? d.rows : [];
+        var passCount = 0;
+        var minVal = null;
+        var minRaw = '';
+        rows.forEach(function (r) {
+          var st = String(r[5] || '').toUpperCase();
+          if (st === 'LULUS' || st === 'OK' || st === 'LAYAK') passCount++;
+          [r[2], r[3], r[4]].forEach(function (v) {
+            var n = parseReadingNum(v);
+            if (n !== null && (minVal === null || n < minVal)) {
+              minVal = n;
+              minRaw = String(v).trim();
+            }
+          });
+        });
+        var passPct = rows.length ? Math.round((passCount / rows.length) * 100) : 0;
+        var gndCount = Array.isArray(d.gnd) ? d.gnd.length : 0;
+        var lgtCount = Array.isArray(d.lgt) ? d.lgt.length : 0;
+        var extraCount = gndCount + lgtCount;
+
+        document.getElementById('kpi-grid').innerHTML = [
+          '<div class="kpi-card">' +
+            '<span class="kpi-label">Jalur Megger Diuji</span>' +
+            '<span class="kpi-value">' + rows.length + ' Jalur</span>' +
+            '<span class="kpi-sub">' + esc(d.ph || 'Instalasi Listrik') + '</span>' +
+          '</div>',
+          '<div class="kpi-card">' +
+            '<span class="kpi-label">Tingkat Kelulusan</span>' +
+            '<span class="kpi-value ' + (rows.length && passCount === rows.length ? 'ok' : (rows.length ? 'bad' : '')) + '">' + (rows.length ? (passPct + '%') : '-') + '</span>' +
+            '<span class="kpi-sub">' + passCount + ' dari ' + rows.length + ' jalur lulus</span>' +
+            '<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:' + passPct + '%;background:' + (passPct === 100 ? '#10b981' : '#f59e0b') + ';"></div></div>' +
+          '</div>',
+          '<div class="kpi-card">' +
+            '<span class="kpi-label">Isolasi Terendah</span>' +
+            '<span class="kpi-value">' + esc(minRaw ? (minRaw + ' M\u03A9') : '-') + '</span>' +
+            '<span class="kpi-sub">Standar PUIL &ge; 1 M&Omega;</span>' +
+          '</div>',
+          '<div class="kpi-card">' +
+            '<span class="kpi-label">Uji Tambahan</span>' +
+            '<span class="kpi-value">' + (extraCount ? (extraCount + ' Titik') : 'Megger Saja') + '</span>' +
+            '<span class="kpi-sub">' + (extraCount ? ('Grounding ' + gndCount + ' &bull; Petir ' + lgtCount) : 'Tanpa lampiran tambahan') + '</span>' +
+          '</div>'
+        ].join('');
+
+        document.getElementById('sys-phase-pill').textContent = d.ph || 'Instalasi Listrik';
 
         document.getElementById('doc-info-grid').innerHTML = [
-          infoItem('Nomor Berita Acara', d.ba),
-          infoItem('Nomor Laporan Megger', d.mg),
-          infoItem('Tanggal Pengujian', d.dt),
-          infoItem('Kategori Hasil', d.cat),
-          infoItem('Lokasi / Proyek', d.loc),
-          infoItem('Kode Panel / SLD', d.pnl),
-          infoItem('Sistem Instalasi', d.ph),
-          infoItem('MCB Utama / Daya Terpasang', [d.mcb, d.dy].filter(Boolean).join(' / ') || '-'),
-          infoItem('NIDI / ID Pelanggan PLN', d.nidi)
+          infoItem('Nomor Berita Acara', d.ba, true),
+          infoItem('Nomor Laporan Megger', d.mg, true),
+          infoItem('Tanggal Pengujian', d.dt, false),
+          infoItem('Lokasi / Proyek', d.loc, false),
+          infoItem('Kode Panel / SLD', d.pnl, false),
+          infoItem('Sistem Instalasi', d.ph, false),
+          infoItem('MCB Utama / Daya Terpasang', [d.mcb, d.dy].filter(Boolean).join(' / ') || '-', false),
+          infoItem('NIDI / ID Pelanggan PLN', d.nidi, false),
+          infoItem('Kategori Hasil', d.cat, false)
         ].join('');
 
         document.getElementById('meter-info-grid').innerHTML = [
-          infoItem('Alat Ukur Megger', d.mtr),
-          infoItem('Nomor Seri (S/N)', d.sn),
-          infoItem('Sertifikat Kalibrasi', d.cal)
+          infoItem('Alat Ukur Megger', d.mtr, false),
+          infoItem('Nomor Seri (S/N)', d.sn, true),
+          infoItem('Sertifikat Kalibrasi', d.cal, false)
         ].join('');
 
-        var rows = Array.isArray(d.rows) ? d.rows : [];
-        var is3P = String(d.ph || '').indexOf('3') > -1;
+        currentMeggerRows = rows;
+        currentIs3P = String(d.ph || '').indexOf('3') > -1;
         document.getElementById('megger-count-pill').textContent = rows.length + ' Jalur Diuji';
+        var toolbar = document.getElementById('megger-toolbar');
+        var filterInp = document.getElementById('megger-filter-inp');
+        filterInp.value = '';
+        toolbar.style.display = rows.length > 5 ? 'flex' : 'none';
+        renderMeggerTable('');
 
-        var thead = is3P
-          ? '<thead><tr><th class="tc">No</th><th>Jalur / Grup</th><th>Kabel</th><th class="tc">L-L (M&Omega;)</th><th class="tc">L-N (M&Omega;)</th><th class="tc">L-PE (M&Omega;)</th><th class="tc">Status</th></tr></thead>'
-          : '<thead><tr><th class="tc">No</th><th>Jalur / Grup</th><th>Kabel</th><th class="tc">L-N (M&Omega;)</th><th class="tc">L-PE (M&Omega;)</th><th class="tc">N-PE (M&Omega;)</th><th class="tc">Status</th></tr></thead>';
-
-        var tbody = rows.length ? rows.map(function (r, idx) {
-          var st = String(r[5] || '-');
-          var cls = st.toUpperCase() === 'LULUS' || st.toUpperCase() === 'OK' ? 'st-ok' : (st.toUpperCase().indexOf('TIDAK') > -1 || st.toUpperCase() === 'GAGAL' ? 'st-no' : '');
-          return '<tr>' +
-            '<td class="tc"><strong>' + (idx + 1) + '</strong></td>' +
-            '<td><strong>' + esc(r[0] || '-') + '</strong></td>' +
-            '<td>' + esc(r[1] || '-') + '</td>' +
-            '<td class="tc">' + esc(r[2] || '-') + '</td>' +
-            '<td class="tc">' + esc(r[3] || '-') + '</td>' +
-            '<td class="tc">' + esc(r[4] || '-') + '</td>' +
-            '<td class="tc ' + cls + '">' + esc(st) + '</td>' +
-          '</tr>';
-        }).join('') : '<tr><td colspan="7" class="tc" style="color:#64748b;">Tidak ada baris pengujian terlampir.</td></tr>';
-        document.getElementById('megger-table').innerHTML = thead + '<tbody>' + tbody + '</tbody>';
-
-        if (Array.isArray(d.gnd) && d.gnd.length) {
-          document.getElementById('grounding-card').style.display = 'block';
+        var gndCard = document.getElementById('grounding-card');
+        if (gndCount) {
+          gndCard.style.display = 'block';
+          document.getElementById('gnd-count-pill').textContent = gndCount + ' Titik';
           document.getElementById('grounding-table').innerHTML =
             '<thead><tr><th class="tc">No</th><th>Titik Pengukuran Grounding</th><th class="tc">Hasil (&Omega;)</th><th class="tc">Standar</th><th class="tc">Status</th></tr></thead><tbody>' +
             d.gnd.map(function (g, i) {
-              var st = String(g[3] || '-');
-              var cls = st === 'LULUS' ? 'st-ok' : (st === 'TIDAK LULUS' ? 'st-no' : '');
-              return '<tr><td class="tc">' + (i + 1) + '</td><td>' + esc(g[0]) + '</td><td class="tc"><strong>' + esc(g[1]) + '</strong></td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc ' + cls + '">' + esc(st) + '</td></tr>';
+              return '<tr><td class="tc"><strong>' + (i + 1) + '</strong></td><td><strong>' + esc(g[0]) + '</strong></td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
             }).join('') + '</tbody>';
+        } else {
+          gndCard.style.display = 'none';
         }
 
-        if (Array.isArray(d.lgt) && d.lgt.length) {
-          document.getElementById('lightning-card').style.display = 'block';
+        var lgtCard = document.getElementById('lightning-card');
+        if (lgtCount) {
+          lgtCard.style.display = 'block';
+          document.getElementById('lgt-count-pill').textContent = lgtCount + ' Titik';
           document.getElementById('lightning-table').innerHTML =
             '<thead><tr><th class="tc">No</th><th>Titik Pengukuran Penangkal Petir</th><th class="tc">Hasil (&Omega;)</th><th class="tc">Standar</th><th class="tc">Status</th></tr></thead><tbody>' +
             d.lgt.map(function (g, i) {
-              var st = String(g[3] || '-');
-              var cls = st === 'LULUS' ? 'st-ok' : (st === 'TIDAK LULUS' ? 'st-no' : '');
-              return '<tr><td class="tc">' + (i + 1) + '</td><td>' + esc(g[0]) + '</td><td class="tc"><strong>' + esc(g[1]) + '</strong></td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc ' + cls + '">' + esc(st) + '</td></tr>';
+              return '<tr><td class="tc"><strong>' + (i + 1) + '</strong></td><td><strong>' + esc(g[0]) + '</strong></td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
             }).join('') + '</tbody>';
+        } else {
+          lgtCard.style.display = 'none';
         }
 
+        var userIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+        var verifiedNote = isValid ? '<div class="sig-note">&#10003; Tercatat pada Berita Acara Terverifikasi</div>' : '';
         document.getElementById('sig-info-box').innerHTML =
-          '<div class="sig-card">' + infoItem('Pemeriksa / Pelaksana Pengujian', d.insp) + '</div>' +
-          '<div class="sig-card">' + infoItem('Mengetahui / Pengawas Lapangan / Klien', d.wit) + '</div>';
+          '<div class="sig-card"><div class="sig-avatar">' + userIco + '</div><div><div class="sig-role">Pemeriksa / Pelaksana Pengujian</div><div class="sig-name">' + esc(d.insp || '-') + '</div>' + verifiedNote + '</div></div>' +
+          '<div class="sig-card"><div class="sig-avatar">' + userIco + '</div><div><div class="sig-role">Mengetahui / Pengawas Lapangan / Klien</div><div class="sig-name">' + esc(d.wit || '-') + '</div>' + verifiedNote + '</div></div>';
       }
 
       function tryLoadToken(token) {
@@ -457,11 +1332,18 @@
           if (!parsed || typeof parsed !== 'object' || (!parsed.ba && !parsed.mg)) {
             throw new Error('Format data verifikasi tidak dikenali.');
           }
-          renderData(parsed);
+          renderData(parsed, false);
           return true;
         } catch (e) {
           return false;
         }
+      }
+
+      function extractToken(val) {
+        var m = val.match(/[?&#]d=([^&#\s]+)/);
+        if (m && m[1]) return decodeURIComponent(m[1]);
+        if (val.indexOf('d=') === 0) return decodeURIComponent(val.slice(2));
+        return val;
       }
 
       var params = new URLSearchParams(window.location.search);
@@ -481,24 +1363,80 @@
         document.getElementById('landing-view').style.display = 'block';
       }
 
-      document.getElementById('btn-manual-verify').addEventListener('click', function () {
+      function handleManualVerify() {
         var val = (document.getElementById('manual-code-inp').value || '').trim();
         var err = document.getElementById('landing-err');
         err.style.display = 'none';
-        if (!val) { err.style.display = 'block'; err.textContent = 'Masukkan URL atau kode verifikasi terlebih dahulu.'; return; }
-        var extracted = val;
-        try {
-          if (val.indexOf('http') === 0 || val.indexOf('?d=') > -1) {
-            var u = new URL(val.indexOf('http') === 0 ? val : ('https://x.local/' + val));
-            extracted = u.searchParams.get('d') || extracted;
-          } else if (val.indexOf('d=') === 0) {
-            extracted = val.slice(2);
-          }
-        } catch (e) {}
+        if (!val) {
+          err.style.display = 'block';
+          err.textContent = 'Masukkan URL atau kode verifikasi terlebih dahulu.';
+          return;
+        }
+        var extracted = extractToken(val);
         if (!tryLoadToken(extracted)) {
           err.style.display = 'block';
           err.textContent = 'Kode verifikasi tidak valid. Pastikan menyalin tautan QR secara utuh.';
         }
+      }
+
+      document.getElementById('btn-manual-verify').addEventListener('click', handleManualVerify);
+      document.getElementById('manual-code-inp').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') handleManualVerify();
+      });
+      document.getElementById('megger-filter-inp').addEventListener('input', function (e) {
+        renderMeggerTable(e.target.value);
+      });
+      document.getElementById('btn-copy-sig').addEventListener('click', function () {
+        if (currentSig) copyText(currentSig, 'Kode verifikasi disalin!');
+      });
+      document.getElementById('btn-copy-link').addEventListener('click', function () {
+        copyText(window.location.href, 'Link verifikasi disalin!');
+      });
+      document.getElementById('btn-exit-demo').addEventListener('click', function () {
+        document.getElementById('demo-bar').style.display = 'none';
+        document.getElementById('result-view').style.display = 'none';
+        document.getElementById('landing-view').style.display = 'block';
+        document.getElementById('top-company').textContent = 'PORTAL VERIFIKASI DOKUMEN PENGUJIAN';
+        document.getElementById('top-tagline').textContent = 'Verifikasi Keaslian Berita Acara & Hasil Pengujian Tahanan Isolasi (Megger Test)';
+        document.title = 'Portal Verifikasi Dokumen — Megger Test & Berita Acara';
+      });
+      document.getElementById('btn-load-demo').addEventListener('click', function () {
+        var sample = {
+          co: 'CONTOH PERUSAHAAN INSTALATIR MEP',
+          tg: 'KONTRAKTOR MEP, INSTALATIR LISTRIK & AUTOMATION',
+          ba: 'BA-IR/2026/XII/001',
+          mg: 'IR-2026-001',
+          dt: '27 Desember 2026',
+          cat: 'LULUS / LAYAK OPERASI',
+          loc: 'Gedung Utama — Panel LVMDP Lt. 1',
+          pnl: 'MDP-01 / SLD-A1',
+          ph: '3 Fasa (380/220V)',
+          mcb: 'MCCB 160A 3P',
+          dy: '105 kVA',
+          nidi: 'NIDI-5100-2026-00881',
+          mtr: 'Kyoritsu 3125A (500V / 1000V)',
+          sn: 'KY-3125A-99412',
+          cal: 'KAL-KAN-2026/0412 (Valid s.d. Des 2027)',
+          rows: [
+            ['Incomer Utama MDP', 'NYY 4x70mm²', '>1000', '>1000', '>1000', 'LULUS'],
+            ['Feeder SDP Lantai 1', 'NYY 4x25mm²', '850', '920', '910', 'LULUS'],
+            ['Feeder SDP Lantai 2', 'NYY 4x16mm²', '780', '810', '840', 'LULUS'],
+            ['Panel Pompa Hydrant', 'FRC 4x16mm²', '>1000', '980', '990', 'LULUS'],
+            ['Panel Chiller AC', 'NYY 4x35mm²', '640', '690', '710', 'LULUS'],
+            ['Penerangan & Stop Kontak', 'NYM 3x2.5mm²', '520', '560', '580', 'LULUS']
+          ],
+          gnd: [
+            ['Bak Kontrol Grounding MDP', '1.42', '5', 'LULUS'],
+            ['Grounding Panel Genset', '1.85', '5', 'LULUS']
+          ],
+          lgt: [
+            ['Bak Kontrol Penangkal Petir Utama', '2.10', '5', 'LULUS']
+          ],
+          insp: 'Ir. Pemeriksa Utama (SKTTK)',
+          wit: 'Pengawas Proyek / Perwakilan Klien'
+        };
+        sample.sig = calcVerifySig(sample);
+        renderData(sample, true);
       });
     })();
   </script>
