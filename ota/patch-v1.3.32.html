@@ -8062,6 +8062,41 @@
           while (this.bchDigit(d) - this.bchDigit(g) >= 0) d ^= (g << (this.bchDigit(d) - this.bchDigit(g)));
           return (ver << 12) | d;
         },
+        maskFn: function (id, r, c) {
+          switch (id) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          }
+        },
+        penalty: function (mat) {
+          var sz = mat.length, pen = 0, dark = 0;
+          for (var r = 0; r < sz; r++) {
+            var run = 1;
+            for (var c = 0; c < sz; c++) {
+              if (mat[r][c]) dark++;
+              if (c > 0) {
+                if (mat[r][c] === mat[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen += 1; }
+                else run = 1;
+              }
+              if (r > 0 && c > 0 && mat[r][c] === mat[r - 1][c] && mat[r][c] === mat[r][c - 1] && mat[r][c] === mat[r - 1][c - 1]) pen += 3;
+            }
+          }
+          for (var c2 = 0; c2 < sz; c2++) {
+            var run2 = 1;
+            for (var r2 = 1; r2 < sz; r2++) {
+              if (mat[r2][c2] === mat[r2 - 1][c2]) { run2++; if (run2 === 5) pen += 3; else if (run2 > 5) pen += 1; }
+              else run2 = 1;
+            }
+          }
+          var ratio = Math.abs(Math.round((dark * 100) / (sz * sz)) - 50);
+          return pen + Math.floor(ratio / 5) * 10;
+        },
         encodeMatrix: function (text) {
           var bytes = Array.from(new TextEncoder().encode(String(text || '')));
           var ver = 0;
@@ -8096,9 +8131,9 @@
           for (var ei = 0; ei < ecLen; ei++) for (var bl2 = 0; bl2 < ecs.length; bl2++) finalBytes.push(ecs[bl2][ei]);
 
           var sz = ver * 4 + 17;
-          var mat = [], func = [];
-          for (var r = 0; r < sz; r++) { mat.push(new Uint8Array(sz)); func.push(new Uint8Array(sz)); }
-          var setF = function (rr, cc, val) { if (rr >= 0 && rr < sz && cc >= 0 && cc < sz) { mat[rr][cc] = val ? 1 : 0; func[rr][cc] = 1; } };
+          var base = [], func = [];
+          for (var r = 0; r < sz; r++) { base.push(new Uint8Array(sz)); func.push(new Uint8Array(sz)); }
+          var setF = function (rr, cc, val) { if (rr >= 0 && rr < sz && cc >= 0 && cc < sz) { base[rr][cc] = val ? 1 : 0; func[rr][cc] = 1; } };
           var finder = function (tr, tc) {
             for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
               var inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
@@ -8119,7 +8154,6 @@
             if (!func[6][i]) setF(6, i, i % 2 === 0 ? 1 : 0);
             if (!func[i][6]) setF(i, 6, i % 2 === 0 ? 1 : 0);
           }
-          // Reserve format & version areas first, then set mandatory ISO-18004 dark module
           for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { setF(8, fi, 0); setF(fi, 8, 0); } }
           for (var fi2 = 0; fi2 < 8; fi2++) { setF(8, sz - 1 - fi2, 0); setF(sz - 1 - fi2, 8, 0); }
           setF(sz - 8, 8, 1);
@@ -8130,7 +8164,6 @@
               setF(vr, vc, bitV); setF(vc, vr, bitV);
             }
           }
-          // Place data bits + Mask 0 ((r + c) % 2 === 0)
           var bitIdx = 0, totalBits = finalBytes.length * 8, up = true;
           for (var col = sz - 1; col >= 1; col -= 2) {
             if (col === 6) col--;
@@ -8139,26 +8172,33 @@
               for (var dx = 0; dx < 2; dx++) {
                 var cc = col - dx;
                 if (!func[row][cc]) {
-                  var bVal = bitIdx < totalBits ? ((finalBytes[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) : 0;
+                  base[row][cc] = bitIdx < totalBits ? ((finalBytes[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) : 0;
                   bitIdx++;
-                  mat[row][cc] = bVal ^ (((row + cc) % 2 === 0) ? 1 : 0);
                 }
               }
             }
             up = !up;
           }
-          // Write format info (ECC L = 01, Mask 0 = 000)
-          var fb = this.formatBits(1, 0);
-          for (var k2 = 0; k2 < 15; k2++) {
-            var bitF = (fb >>> k2) & 1;
-            if (k2 < 6) mat[k2][8] = bitF;
-            else if (k2 < 8) mat[k2 + 1][8] = bitF;
-            else mat[sz - 15 + k2][8] = bitF;
-            if (k2 < 8) mat[8][sz - 1 - k2] = bitF;
-            else if (k2 < 9) mat[8][15 - k2] = bitF;
-            else mat[8][14 - k2] = bitF;
+          var bestMat = null, bestPen = 1e9;
+          for (var mId = 0; mId < 8; mId++) {
+            var mat = base.map(function (rArr) { return rArr.slice(); });
+            for (var mr = 0; mr < sz; mr++) for (var mc = 0; mc < sz; mc++) {
+              if (!func[mr][mc] && this.maskFn(mId, mr, mc)) mat[mr][mc] ^= 1;
+            }
+            var fb = this.formatBits(1, mId);
+            for (var k2 = 0; k2 < 15; k2++) {
+              var bitF = (fb >>> k2) & 1;
+              if (k2 < 6) mat[k2][8] = bitF;
+              else if (k2 < 8) mat[k2 + 1][8] = bitF;
+              else mat[sz - 15 + k2][8] = bitF;
+              if (k2 < 8) mat[8][sz - 1 - k2] = bitF;
+              else if (k2 < 9) mat[8][15 - k2] = bitF;
+              else mat[8][14 - k2] = bitF;
+            }
+            var pen = this.penalty(mat);
+            if (pen < bestPen) { bestPen = pen; bestMat = mat; }
           }
-          return mat;
+          return bestMat;
         },
         makeSvg: function (text, px) {
           var mat = this.encodeMatrix(text);
@@ -8170,7 +8210,7 @@
               if (mat[r][c]) paths.push('M' + (c + quiet) + ',' + (r + quiet) + 'h1v1h-1z');
             }
           }
-          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="' + (px || 118) + '" height="' + (px || 118) + '" shape-rendering="crispEdges" style="display:block;background:#ffffff;"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><path d="' + paths.join('') + '" fill="#000000"/></svg>';
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + ' ' + vb + '" width="' + (px || 132) + '" height="' + (px || 132) + '" style="display:block;background:#ffffff;"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><path d="' + paths.join('') + '" fill="#000000"/></svg>';
         },
         calcSig: function (obj) {
           var copy = {};
@@ -8184,22 +8224,46 @@
           }
           return ((h1 >>> 0).toString(36) + '-' + (h2 >>> 0).toString(36)).toUpperCase();
         },
-        toBase64Url: function (str) {
-          var bytes = new TextEncoder().encode(str), bin = '';
+        bytesToBase64Url: function (bytes) {
+          var bin = '';
           for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
           return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        },
+        toBase64Url: function (str) {
+          return this.bytesToBase64Url(new TextEncoder().encode(str));
+        },
+        compressToBase64Url: async function (str) {
+          var raw = new TextEncoder().encode(str);
+          if (typeof CompressionStream === 'undefined') return { param: 'd', token: this.bytesToBase64Url(raw) };
+          try {
+            var cs = new CompressionStream('deflate-raw');
+            var writer = cs.writable.getWriter();
+            writer.write(raw);
+            writer.close();
+            var buf = await new Response(cs.readable).arrayBuffer();
+            var comp = new Uint8Array(buf);
+            if (comp.length < raw.length) return { param: 'z', token: this.bytesToBase64Url(comp) };
+          } catch (e) {}
+          return { param: 'd', token: this.bytesToBase64Url(raw) };
+        },
+        compact3P: function (a, b, c) {
+          var arr = [a, b, c].map(function (v) { return String(v || '').trim(); }).filter(Boolean);
+          if (!arr.length) return '-';
+          if (arr.every(function (x) { return x === arr[0]; })) return arr[0];
+          return arr.join('/');
         },
         buildPayload: function () {
           var s = Store.state || {}, cfg = Store.settings || DEFAULT_SETTINGS;
           var is3P = s.phaseType !== '1 Phase';
           var grps = is3P ? (s.meggerGroups3P || []) : (s.meggerGroups1P || []);
+          var self = this;
           var rows = grps.slice(0, 14).map(function (g) {
             var cab = (g.cableType === 'Lainnya' && g.cableCustom) ? g.cableCustom : (g.cableType || '-');
             if (is3P) {
-              var ll = [g.rs, g.st, g.tr].filter(Boolean).join('/');
-              var ln = [g.rn, g.sn, g.tn].filter(Boolean).join('/');
-              var lg = [g.rg, g.sg, g.tg].filter(Boolean).join('/');
-              return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), ll || '-', ln || '-', lg || '-', g.status || '-'];
+              var ll = self.compact3P(g.rs, g.st, g.tr);
+              var ln = self.compact3P(g.rn, g.sn, g.tn);
+              var lg = self.compact3P(g.rg, g.sg, g.tg);
+              return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), ll, ln, lg, g.status || '-'];
             }
             return [String(g.groupName || '-').slice(0, 26), String(cab).slice(0, 18), g.ln || '-', g.lg || '-', g.ng || '-', g.status || '-'];
           });
@@ -8216,39 +8280,69 @@
           var payload = {
             v: 1,
             co: (cfg.companyName || DEFAULT_SETTINGS.companyName).trim(),
-            tg: (cfg.companyTagline || '').trim().slice(0, 90),
             ba: Store.baNo(s),
             mg: Store.meggerNo(s),
             dt: [s.day, s.date, s.month, s.year].filter(Boolean).join(' '),
             loc: (s.location || '-').trim().slice(0, 65),
-            pnl: (s.panelCode || '').trim().slice(0, 30),
-            nidi: (s.nidiPln || '').trim().slice(0, 25),
             ph: s.phaseType || '3 Phase',
             cat: s.baCategory || 'Instalasi Baru',
-            mcb: (s.mcbUtama || '').trim().slice(0, 20),
-            dy: (s.dayaTerpasang || '').trim().slice(0, 20),
             mtr: ((cfg.meterBrand || '') + ' ' + (cfg.meterModel || '')).trim(),
-            sn: (cfg.meterSn || '').trim(),
-            cal: ((cfg.meterCalNo || '') + (cfg.meterCalExp ? (' s.d. ' + cfg.meterCalExp) : '')).trim(),
             insp: (s.inspectorName || cfg.defaultInspector || '-').trim(),
             wit: (s.witnessName || '-').trim(),
             rows: rows
           };
+          var optFields = {
+            tg: (cfg.companyTagline || '').trim().slice(0, 90),
+            pnl: (s.panelCode || '').trim().slice(0, 30),
+            nidi: (s.nidiPln || '').trim().slice(0, 25),
+            mcb: (s.mcbUtama || '').trim().slice(0, 20),
+            dy: (s.dayaTerpasang || '').trim().slice(0, 20),
+            sn: (cfg.meterSn || '').trim(),
+            cal: ((cfg.meterCalNo || '') + (cfg.meterCalExp ? (' s.d. ' + cfg.meterCalExp) : '')).trim()
+          };
+          Object.keys(optFields).forEach(function (k) { if (optFields[k]) payload[k] = optFields[k]; });
           if (gnd.length) payload.gnd = gnd;
           if (lgt.length) payload.lgt = lgt;
           payload.sig = this.calcSig(payload);
           return payload;
         },
-        buildUrl: function () {
+        getBaseUrl: function () {
           var cfg = Store.settings || DEFAULT_SETTINGS;
           var rawBase = String(cfg.qrVerifyUrl || '').trim();
           if (!rawBase) rawBase = 'verifikasi-megger.vercel.app';
           if (rawBase.indexOf('http://') !== 0 && rawBase.indexOf('https://') !== 0) rawBase = 'https://' + rawBase;
-          rawBase = rawBase.replace(/\/+$/, '');
-          var token = this.toBase64Url(JSON.stringify(this.buildPayload()));
-          return rawBase + '/?d=' + token;
+          return rawBase.replace(/\/+$/, '');
+        },
+        buildUrl: function () {
+          return this.getBaseUrl() + '/?d=' + this.toBase64Url(JSON.stringify(this.buildPayload()));
+        },
+        buildUrlAsync: async function () {
+          var packed = await this.compressToBase64Url(JSON.stringify(this.buildPayload()));
+          return this.getBaseUrl() + '/?' + packed.param + '=' + packed.token;
+        },
+        _lastUrl: '',
+        showZoomModal: function () {
+          if (!this._lastUrl) return;
+          var ov = document.getElementById('qr-zoom-overlay');
+          if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'qr-zoom-overlay';
+            ov.className = 'no-print';
+            ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+            ov.addEventListener('click', function (e) { if (e.target === ov) ov.style.display = 'none'; });
+            document.body.appendChild(ov);
+          }
+          var bigSvg = this.makeSvg(this._lastUrl, 280);
+          ov.innerHTML = '<div style="background:#ffffff;border-radius:14px;padding:18px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
+            '<div style="font-size:13px;font-weight:800;color:#1B365D;margin-bottom:4px;">Pratinjau Scan QR Code</div>' +
+            '<div style="font-size:11.5px;color:#64748b;margin-bottom:12px;">Arahkan kamera HP ke QR di bawah ini untuk tes verifikasi langsung</div>' +
+            '<div style="display:flex;justify-content:center;">' + bigSvg + '</div>' +
+            '<button type="button" onclick="document.getElementById(\'qr-zoom-overlay\').style.display=\'none\'" style="margin-top:14px;background:#1B365D;color:#ffffff;border:none;border-radius:8px;padding:8px 18px;font-size:12.5px;font-weight:700;cursor:pointer;">Tutup</button>' +
+          '</div>';
+          ov.style.display = 'flex';
         },
         renderOnDoc: function () {
+          var self = this;
           var cfg = Store.settings || Store.loadSettings() || DEFAULT_SETTINGS;
           var on = cfg.qrVerifyEnabled !== false;
           var wrap = $('doc-ba-qr-wrap'), box = $('doc-ba-qr-box'), meta = $('doc-ba-qr-meta');
@@ -8259,18 +8353,29 @@
           }
           wrap.style.display = 'flex';
           var payload = this.buildPayload();
-          var url = this.buildUrl();
-          var svg = this.makeSvg(url, 132);
-          box.innerHTML = svg;
           if (meta) {
             meta.textContent = 'No. BA: ' + (payload.ba || '-') + '  |  Kode: ' + (payload.sig || '-');
           }
+          var seq = (this._renderSeq = (this._renderSeq || 0) + 1);
+          this.buildUrlAsync().then(function (url) {
+            if (seq !== self._renderSeq) return;
+            self._lastUrl = url;
+            var svg = self.makeSvg(url, 132);
+            if (!svg) {
+              box.innerHTML = '<div style="font-size:7pt;color:#dc2626;font-weight:700;max-width:132px;text-align:center;">Data terlalu panjang untuk QR</div>';
+              return;
+            }
+            box.innerHTML = svg;
+            box.style.cursor = 'zoom-in';
+            box.title = 'Klik untuk perbesar QR (tes scan dari layar)';
+            box.onclick = function () { self.showZoomModal(); };
+          });
         }
       };
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.31',
+        APP_VERSION: '1.3.32',
         _updating: false,
 
         checkForUpdate: async function (manual) {

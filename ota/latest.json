@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.31",
-    "fileName":  "patch-v1.3.31.html",
-    "sha256":  "763218ebaf81643ab12228ba4cc6c175e00227d2cdd79e9eea639229b91b0bea",
-    "notes":  "Perbaiki bug kritis encoder QR ISO-18004 versi 7+ (alignment pattern baris/kolom 6 tidak lagi ter-skip dan dark module tidak lagi tertimpa) agar QR langsung terbaca kamera HP",
-    "publishedAt":  "2026-12-27T09:36:01.1993639+08:00"
+    "version":  "1.3.32",
+    "fileName":  "patch-v1.3.32.html",
+    "sha256":  "cdb9dac706fcdc14fe3c4956bb8e350e84496d9b4e8901c068e9530d03c8b672",
+    "notes":  "Kompresi payload QR deflate-raw (?z=) + ISO-18004 best-mask 0..7 + klik QR untuk perbesar 280px agar scan kamera HP instan \u0026 anti-overflow",
+    "publishedAt":  "2026-12-27T09:47:13.7102502+08:00"
 }

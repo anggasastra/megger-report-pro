@@ -1096,13 +1096,26 @@
         return ((h1 >>> 0).toString(36) + '-' + (h2 >>> 0).toString(36)).toUpperCase();
       }
 
-      function decodeBase64Url(b64u) {
+      function decodeBase64UrlBytes(b64u) {
         var b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
         while (b64.length % 4) b64 += '=';
         var bin = atob(b64);
         var bytes = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return new TextDecoder('utf-8').decode(bytes);
+        return bytes;
+      }
+
+      function decodeBase64Url(b64u) {
+        return new TextDecoder('utf-8').decode(decodeBase64UrlBytes(b64u));
+      }
+
+      async function decompressDeflateRaw(bytes) {
+        var ds = new DecompressionStream('deflate-raw');
+        var writer = ds.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        var buf = await new Response(ds.readable).arrayBuffer();
+        return new TextDecoder('utf-8').decode(new Uint8Array(buf));
       }
 
       function infoItem(lbl, val, isHighlight) {
@@ -1325,9 +1338,11 @@
           '<div class="sig-card"><div class="sig-avatar">' + userIco + '</div><div><div class="sig-role">Mengetahui / Pengawas Lapangan / Klien</div><div class="sig-name">' + esc(d.wit || '-') + '</div>' + verifiedNote + '</div></div>';
       }
 
-      function tryLoadToken(token) {
+      async function tryLoadToken(token, isCompressed) {
         try {
-          var raw = decodeBase64Url(token.trim());
+          var raw = isCompressed
+            ? await decompressDeflateRaw(decodeBase64UrlBytes(token.trim()))
+            : decodeBase64Url(token.trim());
           var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object' || (!parsed.ba && !parsed.mg)) {
             throw new Error('Format data verifikasi tidak dikenali.');
@@ -1340,30 +1355,38 @@
       }
 
       function extractToken(val) {
-        var m = val.match(/[?&#]d=([^&#\s]+)/);
-        if (m && m[1]) return decodeURIComponent(m[1]);
-        if (val.indexOf('d=') === 0) return decodeURIComponent(val.slice(2));
-        return val;
+        var mz = val.match(/[?&#]z=([^&#\s]+)/);
+        if (mz && mz[1]) return { token: decodeURIComponent(mz[1]), z: true };
+        if (val.indexOf('z=') === 0) return { token: decodeURIComponent(val.slice(2)), z: true };
+        var md = val.match(/[?&#]d=([^&#\s]+)/);
+        if (md && md[1]) return { token: decodeURIComponent(md[1]), z: false };
+        if (val.indexOf('d=') === 0) return { token: decodeURIComponent(val.slice(2)), z: false };
+        return { token: val, z: null };
       }
 
-      var params = new URLSearchParams(window.location.search);
-      var token = params.get('d');
-      if (!token && window.location.hash && window.location.hash.indexOf('d=') > -1) {
-        token = new URLSearchParams(window.location.hash.slice(1)).get('d');
-      }
-
-      if (token) {
-        if (!tryLoadToken(token)) {
-          document.getElementById('landing-view').style.display = 'block';
-          var err = document.getElementById('landing-err');
-          err.style.display = 'block';
-          err.textContent = 'Kode QR tidak valid atau rusak. Pastikan memindai QR Code asli dari Berita Acara.';
+      (async function initPortal() {
+        var params = new URLSearchParams(window.location.search);
+        var zToken = params.get('z');
+        var dToken = params.get('d');
+        if (!zToken && !dToken && window.location.hash) {
+          var hp = new URLSearchParams(window.location.hash.slice(1));
+          zToken = hp.get('z');
+          dToken = hp.get('d');
         }
-      } else {
-        document.getElementById('landing-view').style.display = 'block';
-      }
+        if (zToken || dToken) {
+          var ok = zToken ? await tryLoadToken(zToken, true) : await tryLoadToken(dToken, false);
+          if (!ok) {
+            document.getElementById('landing-view').style.display = 'block';
+            var err = document.getElementById('landing-err');
+            err.style.display = 'block';
+            err.textContent = 'Kode QR tidak valid atau rusak. Pastikan memindai QR Code asli dari Berita Acara.';
+          }
+        } else {
+          document.getElementById('landing-view').style.display = 'block';
+        }
+      })();
 
-      function handleManualVerify() {
+      async function handleManualVerify() {
         var val = (document.getElementById('manual-code-inp').value || '').trim();
         var err = document.getElementById('landing-err');
         err.style.display = 'none';
@@ -1372,8 +1395,15 @@
           err.textContent = 'Masukkan URL atau kode verifikasi terlebih dahulu.';
           return;
         }
-        var extracted = extractToken(val);
-        if (!tryLoadToken(extracted)) {
+        var ex = extractToken(val);
+        var ok = false;
+        if (ex.z === true) ok = await tryLoadToken(ex.token, true);
+        else if (ex.z === false) ok = await tryLoadToken(ex.token, false);
+        else {
+          ok = await tryLoadToken(ex.token, true);
+          if (!ok) ok = await tryLoadToken(ex.token, false);
+        }
+        if (!ok) {
           err.style.display = 'block';
           err.textContent = 'Kode verifikasi tidak valid. Pastikan menyalin tautan QR secara utuh.';
         }
