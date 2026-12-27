@@ -8107,19 +8107,22 @@
             }
           };
           finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
-          for (var i = 8; i < sz - 8; i++) { setF(6, i, i % 2 === 0 ? 1 : 0); setF(i, 6, i % 2 === 0 ? 1 : 0); }
           var al = this.ALIGN[ver] || [];
           for (var ai = 0; ai < al.length; ai++) for (var aj = 0; aj < al.length; aj++) {
+            if ((ai === 0 && aj === 0) || (ai === 0 && aj === al.length - 1) || (ai === al.length - 1 && aj === 0)) continue;
             var ar = al[ai], ac = al[aj];
-            if (func[ar][ac]) continue;
             for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) {
               setF(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1 ? 1 : 0);
             }
           }
-          setF(sz - 8, 8, 1);
-          // Reserve format & version areas
+          for (var i = 8; i < sz - 8; i++) {
+            if (!func[6][i]) setF(6, i, i % 2 === 0 ? 1 : 0);
+            if (!func[i][6]) setF(i, 6, i % 2 === 0 ? 1 : 0);
+          }
+          // Reserve format & version areas first, then set mandatory ISO-18004 dark module
           for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { setF(8, fi, 0); setF(fi, 8, 0); } }
           for (var fi2 = 0; fi2 < 8; fi2++) { setF(8, sz - 1 - fi2, 0); setF(sz - 1 - fi2, 8, 0); }
+          setF(sz - 8, 8, 1);
           if (ver >= 7) {
             var vb = this.versionBits(ver);
             for (var vi = 0; vi < 18; vi++) {
@@ -8267,7 +8270,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.30',
+        APP_VERSION: '1.3.31',
         _updating: false,
 
         checkForUpdate: async function (manual) {
