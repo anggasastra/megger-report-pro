@@ -40,3 +40,7 @@ CREATE POLICY "App update megger verifications"
   FOR UPDATE
   USING (true)
   WITH CHECK (true);
+
+-- Wajib di Supabase versi baru: berikan hak akses tabel ke role anon & authenticated
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.megger_verifications TO anon, authenticated;
