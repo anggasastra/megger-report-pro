@@ -3,161 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B1F3A" />
-  <title>Portal Verifikasi Dokumen — Megger Test &amp; Berita Acara</title>
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Portal Verifikasi Dokumen Digital — CV. Tri Hasta Tunggalindo</title>
   <style>
     :root {
-      --navy-950: #081529;
-      --navy-900: #0B1F3A;
-      --navy-800: #163663;
-      --navy-700: #1E4976;
-      --sky-600: #0284c7;
-      --sky-50: #f0f9ff;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --green-700: #047857;
-      --green-600: #059669;
-      --green-500: #10b981;
-      --green-100: #d1fae5;
-      --green-50: #ecfdf5;
-      --red-700: #b91c1c;
-      --red-600: #dc2626;
-      --red-100: #fee2e2;
-      --red-50: #fef2f2;
-      --amber-700: #b45309;
-      --amber-600: #d97706;
-      --amber-100: #fef3c7;
-      --amber-50: #fffbeb;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --brand-navy: #1B365D;
+      --brand-blue: #0B5FA5;
+      --brand-red: #E03119;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-600: #475569;
+      --ink-500: #64748B;
+      --ink-400: #94A3B8;
+      --line-200: #E2E8F0;
+      --line-100: #F1F5F9;
+      --bg-page: #F8FAFC;
+      --bg-soft: #F8FAFC;
+      --white: #FFFFFF;
+      --ok-700: #047857;
+      --ok-600: #059669;
+      --ok-100: #D1FAE5;
+      --ok-50: #ECFDF5;
+      --err-700: #B91C1C;
+      --err-600: #DC2626;
+      --err-100: #FEE2E2;
+      --err-50: #FEF2F2;
+      --warn-700: #B45309;
+      --warn-600: #D97706;
+      --warn-50: #FFFBEB;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 40px -12px rgba(11, 31, 58, 0.16);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.07);
+      --shadow-hero: 0 2px 4px rgba(15, 23, 42, 0.04), 0 16px 36px -14px rgba(15, 23, 42, 0.10);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
-    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--slate-100);
-      color: var(--slate-900);
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink-900);
       line-height: 1.55;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Hero Topbar with subtle engineering blueprint grid */
-    .topbar {
-      position: relative;
-      background:
-        linear-gradient(135deg, rgba(8, 21, 41, 0.96) 0%, rgba(22, 54, 99, 0.94) 100%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 24px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 24px);
-      background-color: var(--navy-900);
-      color: var(--white);
-      padding: 26px 16px 64px;
-      overflow: hidden;
+    /* Subtle top brand accent bar */
+    .brand-accent-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-red) 18%, var(--brand-blue) 18%, var(--brand-navy) 100%);
     }
-    .topbar::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
+
+    /* Minimalist Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-200);
     }
     .topbar-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
+      text-decoration: none;
+      color: inherit;
     }
-    .brand-emblem {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22));
-      border: 1px solid rgba(186, 230, 253, 0.32);
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      background: var(--white);
+      border-radius: 8px;
     }
     .brand-text { min-width: 0; }
     .brand-title {
-      font-size: 19px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      line-height: 1.25;
-      color: var(--white);
+      letter-spacing: -0.01em;
+      color: var(--ink-900);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .brand-sub {
-      font-size: 12.5px;
-      color: #bae6fd;
+      font-size: 11.5px;
+      color: var(--ink-500);
       font-weight: 500;
-      margin-top: 3px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .top-badges {
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
-    .pill-top {
+    .pill-live {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
+      background: var(--ok-50);
+      border: 1px solid #A7F3D0;
+      color: var(--ok-700);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #e0f2fe;
+      letter-spacing: 0.2px;
     }
     .pill-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+      background: var(--ok-600);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    /* Main Container overlapping Hero */
+    /* Main Container */
     .container {
-      position: relative;
-      z-index: 2;
-      max-width: 920px;
-      margin: -40px auto 48px;
-      padding: 0 16px;
+      width: 100%;
+      max-width: 900px;
+      margin: 26px auto 48px;
+      padding: 0 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
+      flex: 1;
     }
 
     /* Demo Notice */
@@ -167,30 +164,36 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: var(--amber-50);
-      border: 1px solid #fcd34d;
-      color: var(--amber-700);
+      background: var(--warn-50);
+      border: 1px solid #FDE68A;
+      color: var(--warn-700);
       border-radius: var(--radius-md);
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
     }
 
     /* Hero Verification Status Card */
     .status-banner {
       background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--slate-200);
-      border-top: 5px solid var(--green-500);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid var(--line-200);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
-    .status-banner.valid { border-top-color: var(--green-500); }
-    .status-banner.invalid { border-top-color: var(--red-600); }
+    .status-banner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--ok-600);
+    }
+    .status-banner.invalid::before { background: var(--err-600); }
     .status-top {
       display: flex;
       align-items: flex-start;
@@ -201,13 +204,13 @@
     .status-left {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 15px;
       flex: 1;
       min-width: 240px;
     }
     .status-ico {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       display: flex;
       align-items: center;
@@ -215,33 +218,34 @@
       flex-shrink: 0;
     }
     .valid .status-ico {
-      background: var(--green-50);
-      color: var(--green-600);
-      border: 1.5px solid #a7f3d0;
+      background: var(--ok-50);
+      color: var(--ok-600);
+      border: 1px solid #A7F3D0;
     }
     .invalid .status-ico {
-      background: var(--red-50);
-      color: var(--red-600);
-      border: 1.5px solid #fecaca;
+      background: var(--err-50);
+      color: var(--err-600);
+      border: 1px solid #FECACA;
     }
     .status-kicker {
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
-    .valid .status-kicker { color: var(--green-600); }
-    .invalid .status-kicker { color: var(--red-600); }
+    .valid .status-kicker { color: var(--ok-600); }
+    .invalid .status-kicker { color: var(--err-600); }
     .status-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
-      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
       line-height: 1.25;
     }
     .status-sub {
-      font-size: 13px;
-      color: var(--slate-600);
+      font-size: 13.5px;
+      color: var(--ink-600);
       margin-top: 4px;
     }
     .status-right {
@@ -254,16 +258,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.4px;
       white-space: nowrap;
     }
-    .badge-pass { background: var(--green-600); color: var(--white); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
-    .badge-fail { background: var(--red-600); color: var(--white); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
-    .badge-warn { background: var(--amber-600); color: var(--white); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
+    .badge-pass { background: var(--ok-50); color: var(--ok-700); border: 1px solid #A7F3D0; }
+    .badge-fail { background: var(--err-50); color: var(--err-700); border: 1px solid #FECACA; }
+    .badge-warn { background: var(--warn-50); color: var(--warn-700); border: 1px solid #FDE68A; }
 
     .status-meta-bar {
       display: flex;
@@ -271,37 +275,41 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding-top: 14px;
-      border-top: 1px dashed var(--slate-200);
+      padding-top: 15px;
+      border-top: 1px solid var(--line-100);
       font-size: 12px;
-      color: var(--slate-600);
+      color: var(--ink-500);
     }
     .hash-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-soft);
+      border: 1px solid var(--line-200);
       border-radius: 8px;
       padding: 5px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
-      color: var(--navy-800);
+      font-weight: 600;
+      color: var(--brand-navy);
     }
     .btn-mini-copy {
       background: var(--white);
-      border: 1px solid var(--slate-300);
+      border: 1px solid #CBD5E1;
       border-radius: 6px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       font-size: 11px;
-      font-weight: 700;
-      color: var(--slate-700);
+      font-weight: 600;
+      color: var(--ink-700);
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--font-sans);
       transition: all 0.15s ease;
     }
-    .btn-mini-copy:hover { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+    .btn-mini-copy:hover {
+      background: var(--ink-900);
+      color: var(--white);
+      border-color: var(--ink-900);
+    }
 
     /* KPI Summary Strip */
     .kpi-grid {
@@ -311,44 +319,46 @@
     }
     .kpi-card {
       background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
     .kpi-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--slate-500);
+      letter-spacing: 0.45px;
+      color: var(--ink-500);
     }
     .kpi-value {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.25;
+      margin-top: 2px;
     }
-    .kpi-value.ok { color: var(--green-600); }
-    .kpi-value.bad { color: var(--red-600); }
+    .kpi-value.ok { color: var(--ok-600); }
+    .kpi-value.bad { color: var(--err-600); }
     .kpi-sub {
       font-size: 11.5px;
-      color: var(--slate-500);
+      color: var(--ink-500);
     }
     .kpi-bar-bg {
-      height: 5px;
-      background: var(--slate-200);
+      height: 4px;
+      background: var(--line-200);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .kpi-bar-fill {
       height: 100%;
-      background: var(--green-500);
+      background: var(--ok-600);
       border-radius: 999px;
       transition: width 0.4s ease;
     }
@@ -356,10 +366,10 @@
     /* Section Cards */
     .card {
       background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
     }
     .card-header {
       display: flex;
@@ -367,9 +377,9 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-100);
     }
     .card-title-wrap {
       display: flex;
@@ -380,9 +390,8 @@
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: var(--sky-50);
-      color: var(--navy-800);
-      border: 1px solid #bae6fd;
+      background: var(--line-100);
+      color: var(--brand-navy);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -390,21 +399,20 @@
     }
     .card-title {
       margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: 0.15px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-900);
     }
     .card-pill {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--sky-50);
-      border: 1px solid #bae6fd;
-      color: var(--sky-600);
+      background: var(--line-100);
+      color: var(--brand-navy);
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     /* Info Grid */
@@ -417,81 +425,82 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .info-item {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .info-item.highlight {
-      background: linear-gradient(180deg, #f8fbff 0%, #f0f7ff 100%);
-      border-color: #bfdbfe;
+      background: #F4F8FD;
+      border-color: #CBDDF5;
     }
     .info-lbl {
       font-size: 10.5px;
-      font-weight: 700;
-      color: var(--slate-500);
+      font-weight: 600;
+      color: var(--ink-500);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.45px;
     }
     .info-val {
       font-size: 13.5px;
-      font-weight: 700;
-      color: var(--slate-900);
+      font-weight: 600;
+      color: var(--ink-900);
       word-break: break-word;
     }
     .info-item.highlight .info-val {
-      color: var(--navy-900);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+      color: var(--brand-navy);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    /* Table Toolbar & Styled Data Tables */
+    /* Table Toolbar & Minimalist Tables */
     .table-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .search-box {
       position: relative;
       flex: 1;
-      max-width: 280px;
+      max-width: 300px;
       min-width: 180px;
     }
     .search-box input {
       width: 100%;
-      padding: 7px 12px 7px 32px;
-      border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      font-size: 12.5px;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--line-200);
+      border-radius: 9px;
+      font-size: 13px;
       font-family: inherit;
-      background: var(--slate-50);
-      color: var(--slate-900);
+      background: var(--bg-soft);
+      color: var(--ink-900);
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: all 0.15s ease;
     }
     .search-box input:focus {
       background: var(--white);
-      border-color: var(--sky-600);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
     }
     .search-box svg {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--slate-500);
+      color: var(--ink-400);
       pointer-events: none;
     }
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-md);
     }
     .grp-list {
       display: flex;
@@ -499,8 +508,8 @@
       gap: 14px;
     }
     .grp-block {
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--white);
     }
@@ -510,9 +519,9 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 11px 14px;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 15px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line-200);
     }
     .grp-title-wrap {
       display: flex;
@@ -524,10 +533,10 @@
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      background: var(--navy-900);
+      background: var(--brand-navy);
       color: var(--white);
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -535,12 +544,12 @@
     }
     .grp-name {
       font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy-900);
+      font-weight: 700;
+      color: var(--ink-900);
     }
     .grp-sub {
       font-size: 12px;
-      color: var(--slate-600);
+      color: var(--ink-500);
       font-weight: 500;
     }
     .grp-meta {
@@ -555,73 +564,75 @@
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       background: var(--white);
-      color: var(--navy-800);
-      border: 1px solid var(--slate-300);
+      color: var(--ink-700);
+      border: 1px solid var(--line-200);
     }
     .grp-block .table-wrap {
       border: none;
       border-radius: 0;
     }
     .note-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-left: 4px solid var(--sky-600);
-      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line-200);
+      border-left: 3.5px solid var(--brand-navy);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.65;
-      color: var(--slate-900);
+      color: var(--ink-700);
       white-space: pre-line;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     thead th {
-      background: var(--navy-900);
-      color: var(--white);
+      background: #F8FAFC;
+      color: var(--ink-500);
       font-weight: 700;
-      font-size: 11.5px;
-      letter-spacing: 0.3px;
-      padding: 10px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      padding: 10px 12px;
       text-align: left;
       white-space: nowrap;
-      border-bottom: 2px solid var(--navy-700);
+      border-bottom: 1px solid var(--line-200);
     }
     tbody td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--slate-200);
-      color: var(--slate-900);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-100);
+      color: var(--ink-900);
       vertical-align: middle;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:nth-child(even) { background: var(--slate-50); }
-    tbody tr:hover { background: #f0f9ff; }
+    tbody tr:hover { background: #FAFCFF; }
     .tc { text-align: center; }
     .num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      color: var(--navy-900);
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--brand-navy);
     }
     .st-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.2px;
       white-space: nowrap;
     }
-    .st-ok { background: var(--green-100); color: var(--green-700); }
-    .st-no { background: var(--red-100); color: var(--red-700); }
-    .st-neutral { background: var(--slate-200); color: var(--slate-700); }
+    .st-ok { background: var(--ok-50); color: var(--ok-700); border: 1px solid #A7F3D0; }
+    .st-no { background: var(--err-50); color: var(--err-700); border: 1px solid #FECACA; }
+    .st-neutral { background: var(--line-100); color: var(--ink-600); border: 1px solid var(--line-200); }
 
     /* Sign-off Cards */
     .sig-box {
@@ -630,10 +641,10 @@
       gap: 14px;
     }
     .sig-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -642,8 +653,9 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--navy-900);
-      color: var(--white);
+      background: var(--white);
+      border: 1px solid var(--line-200);
+      color: var(--brand-navy);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -651,20 +663,20 @@
     }
     .sig-role {
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: var(--slate-500);
+      color: var(--ink-500);
     }
     .sig-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--slate-900);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-900);
       margin-top: 2px;
     }
     .sig-note {
       font-size: 11.5px;
-      color: var(--green-600);
+      color: var(--ok-600);
       font-weight: 600;
       margin-top: 4px;
       display: inline-flex;
@@ -693,70 +705,69 @@
       gap: 7px;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 17px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
     .btn-primary {
-      background: var(--navy-900);
+      background: var(--brand-navy);
       color: var(--white);
-      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.2);
     }
-    .btn-primary:hover { background: var(--navy-800); transform: translateY(-1px); }
+    .btn-primary:hover { background: #132847; transform: translateY(-1px); }
     .btn-outline {
       background: var(--white);
-      color: var(--navy-900);
-      border: 1.5px solid var(--slate-300);
+      color: var(--ink-700);
+      border: 1px solid #CBD5E1;
     }
-    .btn-outline:hover { background: var(--slate-50); border-color: var(--navy-800); }
+    .btn-outline:hover { background: var(--bg-soft); border-color: var(--ink-900); color: var(--ink-900); }
     .btn-ghost {
       background: transparent;
-      color: var(--sky-600);
+      color: var(--brand-blue);
       padding: 8px 12px;
     }
-    .btn-ghost:hover { background: var(--sky-50); }
+    .btn-ghost:hover { background: #EFF6FF; }
 
-    /* Landing View */
+    /* Minimalist Landing View */
     .landing-card {
       background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line-200);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-hero);
     }
-    .landing-hero {
-      display: flex;
+    .landing-kicker {
+      display: inline-flex;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .landing-qr-art {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(11, 31, 58, 0.22);
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--brand-blue);
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
     .landing-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 26px;
       font-weight: 800;
-      color: var(--navy-900);
+      letter-spacing: -0.025em;
+      color: var(--ink-900);
+      line-height: 1.25;
     }
     .landing-desc {
-      margin: 5px 0 0;
-      font-size: 13.5px;
-      color: var(--slate-600);
-      max-width: 640px;
+      margin: 10px 0 24px;
+      font-size: 14.5px;
+      color: var(--ink-600);
+      max-width: 620px;
+      line-height: 1.65;
     }
     .input-row {
       display: flex;
@@ -765,71 +776,108 @@
     }
     .landing-input {
       flex: 1;
-      min-width: 220px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--slate-300);
+      min-width: 240px;
+      padding: 12px 15px;
+      border: 1.5px solid #CBD5E1;
       border-radius: 10px;
       font-size: 13.5px;
       font-family: inherit;
-      background: var(--slate-50);
-      color: var(--slate-900);
+      background: var(--white);
+      color: var(--ink-900);
       outline: none;
       transition: all 0.15s ease;
     }
     .landing-input:focus {
-      background: var(--white);
-      border-color: var(--sky-600);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.12);
     }
     .err-box {
       display: none;
       margin-top: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
-      background: var(--red-50);
-      border: 1px solid #fecaca;
-      color: var(--red-700);
+      background: var(--err-50);
+      border: 1px solid #FECACA;
+      color: var(--err-700);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 24px;
-      padding-top: 22px;
-      border-top: 1px solid var(--slate-200);
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-100);
     }
     .step-item {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 14px;
+      padding: 4px 2px;
     }
     .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--navy-900);
-      color: var(--white);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--line-100);
+      color: var(--brand-navy);
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .step-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--navy-900);
-      margin-bottom: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 4px;
     }
     .step-text {
-      font-size: 12px;
-      color: var(--slate-600);
-      line-height: 1.45;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      line-height: 1.55;
     }
+
+    /* Elegant Corporate Footer */
+    .site-footer {
+      border-top: 1px solid var(--line-200);
+      background: var(--white);
+      padding: 22px 18px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+    .footer-co {
+      font-weight: 700;
+      color: var(--ink-900);
+      font-size: 13px;
+    }
+    .footer-addr {
+      margin-top: 2px;
+      color: var(--ink-500);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--ink-600);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--brand-blue); }
 
     /* Toast */
     .toast {
@@ -837,43 +885,38 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--navy-950);
+      background: var(--ink-900);
       color: var(--white);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 99;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .footer-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--slate-500);
-      margin-top: 8px;
-      padding: 0 12px;
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Responsive */
     @media (max-width: 768px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; gap: 16px; }
     }
     @media (max-width: 560px) {
-      .topbar { padding: 20px 14px 54px; }
-      .brand-title { font-size: 16.5px; }
+      .topbar-inner { padding: 11px 14px; }
+      .container { margin-top: 18px; padding: 0 14px; gap: 14px; }
+      .pill-live { display: none; }
+      .landing-card { padding: 24px 18px; }
+      .landing-title { font-size: 21px; }
+      .status-banner, .card { padding: 18px 16px; border-radius: 14px; }
+      .status-title { font-size: 17.5px; }
       .info-grid, .info-grid.cols-2, .sig-box { grid-template-columns: 1fr; }
       .status-right { align-items: flex-start; }
-      .card, .status-banner, .landing-card { padding: 16px; }
       .actions { flex-direction: column; align-items: stretch; }
       .actions-group { flex-direction: column; }
       .btn { width: 100%; }
@@ -883,51 +926,55 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: var(--white); }
-      .topbar { padding: 14px 16px 18px; }
-      .container { margin-top: 12px; }
-      .actions, #landing-view, .demo-bar, .table-toolbar, .btn-mini-copy, .toast { display: none !important; }
+      .topbar { position: static; border-bottom: 1px solid #cbd5e1; }
+      .container { margin-top: 14px; }
+      .actions, #landing-view, .demo-bar, .table-toolbar, .btn-mini-copy, .toast, .top-actions { display: none !important; }
       .card, .status-banner, .kpi-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
+  <div class="brand-accent-bar"></div>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-wrap">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4" stroke="#34d399"/>
+      <a class="brand-wrap" href="./" title="Portal Verifikasi CV. Tri Hasta Tunggalindo">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 100 100" fill="none">
+            <rect x="4" y="4" width="92" height="92" rx="4" fill="#FFFFFF" stroke="#1565F5" stroke-width="5.5"/>
+            <path d="M50 16 L84 78 H16 Z" fill="none" stroke="#E03119" stroke-width="5.5" stroke-linejoin="round"/>
+            <path d="M50 32 L63 54 L50 61 L37 54 Z" fill="none" stroke="#E03119" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M34 57 L47 64 V75 H24 Z" fill="none" stroke="#E03119" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M66 57 L53 64 V75 H76 Z" fill="none" stroke="#E03119" stroke-width="4.2" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title" id="top-company">PORTAL VERIFIKASI DOKUMEN PENGUJIAN</div>
-          <div class="brand-sub" id="top-tagline">Verifikasi Keaslian Berita Acara &amp; Hasil Pengujian Tahanan Isolasi (Megger Test)</div>
+          <div class="brand-title" id="top-company">CV. TRI HASTA TUNGGALINDO</div>
+          <div class="brand-sub" id="top-tagline">Portal Verifikasi Digital &bull; Berita Acara &amp; Uji Megger</div>
         </div>
-      </div>
-      <div class="top-badges">
-        <div class="pill-top"><span class="pill-dot"></span>Digital Verification</div>
+      </a>
+      <div class="top-actions">
+        <span class="pill-live"><span class="pill-dot"></span>Verifikasi Aktif</span>
       </div>
     </div>
   </header>
 
   <main class="container">
     <div id="demo-bar" class="demo-bar">
-      <span>Mode Pratinjau Contoh — Data di bawah ini adalah simulasi contoh Berita Acara terverifikasi.</span>
+      <span>Mode Pratinjau Contoh — Data di bawah adalah simulasi Berita Acara terverifikasi.</span>
       <button type="button" class="btn-mini-copy" id="btn-exit-demo">Kembali ke Beranda</button>
     </div>
 
-    <div id="result-view" style="display:none;flex-direction:column;gap:16px;">
+    <div id="result-view" style="display:none;flex-direction:column;gap:18px;">
       <!-- Status Verification Hero -->
       <div id="status-banner" class="status-banner valid">
         <div class="status-top">
           <div class="status-left">
             <div class="status-ico" id="status-ico">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </div>
             <div>
               <div class="status-kicker" id="status-kicker">VERIFIKASI INTEGRITAS DIGITAL</div>
-              <div class="status-title" id="status-title">DOKUMEN ASLI TERVERIFIKASI</div>
+              <div class="status-title" id="status-title">Dokumen Asli Terverifikasi</div>
               <div class="status-sub" id="status-sub">Integritas data digital cocok dengan Berita Acara yang diterbitkan.</div>
             </div>
           </div>
@@ -937,7 +984,7 @@
         </div>
         <div class="status-meta-bar">
           <div class="hash-chip">
-            <span>KODE:</span>
+            <span style="color:#64748b;font-weight:600;">KODE</span>
             <span id="doc-hash-pill">-</span>
             <button type="button" class="btn-mini-copy" id="btn-copy-sig">Salin</button>
           </div>
@@ -953,9 +1000,9 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
-            <h2 class="card-title">1. Identitas Berita Acara &amp; Proyek</h2>
+            <h2 class="card-title">Identitas Berita Acara &amp; Proyek</h2>
           </div>
           <span class="card-pill" id="sys-phase-pill">Instalasi Listrik</span>
         </div>
@@ -967,9 +1014,9 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             </div>
-            <h2 class="card-title">2. Spesifikasi Alat Ukur &amp; Kalibrasi</h2>
+            <h2 class="card-title">Spesifikasi Alat Ukur &amp; Kalibrasi</h2>
           </div>
           <span class="card-pill">Terkalibrasi</span>
         </div>
@@ -981,9 +1028,9 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <h2 class="card-title">3. Hasil Pengujian Tahanan Isolasi (Megger Test)</h2>
+            <h2 class="card-title">Hasil Pengujian Tahanan Isolasi (Megger Test)</h2>
           </div>
           <span class="card-pill" id="megger-count-pill">0 Jalur Diuji</span>
         </div>
@@ -992,7 +1039,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" id="megger-filter-inp" placeholder="Cari grup, titik ukur, atau kabel..." />
           </div>
-          <span id="megger-filter-info" style="font-size:12px;color:#64748b;font-weight:600;"></span>
+          <span id="megger-filter-info" style="font-size:12px;color:#64748b;font-weight:500;"></span>
         </div>
         <div class="grp-list" id="megger-groups-wrap" style="display:none;"></div>
         <div class="table-wrap" id="megger-table-wrap">
@@ -1005,7 +1052,7 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <h2 class="card-title">Kondisi Instalasi &amp; Lingkungan</h2>
           </div>
@@ -1018,9 +1065,9 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="13"/><line x1="5" y1="13" x2="19" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="10.5" y1="21" x2="13.5" y2="21"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="13"/><line x1="5" y1="13" x2="19" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="10.5" y1="21" x2="13.5" y2="21"/></svg>
             </div>
-            <h2 class="card-title">4. Hasil Pengujian Grounding (Earth Resistance)</h2>
+            <h2 class="card-title">Hasil Pengujian Grounding (Earth Resistance)</h2>
           </div>
           <span class="card-pill" id="gnd-count-pill"></span>
         </div>
@@ -1034,9 +1081,9 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
             </div>
-            <h2 class="card-title">5. Hasil Pengujian Penangkal Petir (Lightning Protection)</h2>
+            <h2 class="card-title">Hasil Pengujian Penangkal Petir (Lightning Protection)</h2>
           </div>
           <span class="card-pill" id="lgt-count-pill"></span>
         </div>
@@ -1050,7 +1097,7 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </div>
             <h2 class="card-title">Kesimpulan &amp; Rekomendasi Pengujian</h2>
           </div>
@@ -1063,7 +1110,7 @@
         <div class="card-header">
           <div class="card-title-wrap">
             <div class="card-ico" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h2 class="card-title">Penanggung Jawab Pengujian</h2>
           </div>
@@ -1074,17 +1121,17 @@
       <!-- Actions -->
       <div class="actions">
         <button type="button" class="btn btn-outline" onclick="window.location.href=window.location.pathname">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           Cek Dokumen Lain
         </button>
         <div class="actions-group">
           <button type="button" class="btn btn-outline" id="btn-copy-link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             Salin Link Verifikasi
           </button>
           <button type="button" class="btn btn-primary" onclick="window.print()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Cetak / Simpan PDF Bukti
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak / Simpan PDF
           </button>
         </div>
       </div>
@@ -1092,66 +1139,66 @@
 
     <!-- Landing View -->
     <section id="landing-view" class="landing-card" style="display:none;">
-      <div class="landing-hero">
-        <div class="landing-qr-art" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="landing-title">Verifikasi Keaslian Berita Acara &amp; Megger Test</h1>
-          <p class="landing-desc">
-            Pindai <strong>QR Code</strong> pada pojok kanan Kop Surat Berita Acara untuk menampilkan data hasil pengujian secara otomatis, atau tempel tautan / kode verifikasi di bawah ini.
-          </p>
-        </div>
+      <div class="landing-kicker">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Verifikasi Keaslian Dokumen
       </div>
+      <h1 class="landing-title">Cek Keaslian Berita Acara &amp; Hasil Uji Megger</h1>
+      <p class="landing-desc">
+        Pindai <strong>QR Code</strong> pada Berita Acara untuk melihat rincian hasil pengujian secara langsung, atau masukkan Nomor Berita Acara / tautan verifikasi pada kolom di bawah ini.
+      </p>
 
       <div class="input-row">
-        <input type="text" id="manual-code-inp" class="landing-input" placeholder="Masukkan Nomor Berita Acara (contoh: 029/BA-MEGGER/MEP/XII/2026) atau tempel URL QR..." />
+        <input type="text" id="manual-code-inp" class="landing-input" placeholder="Masukkan Nomor Berita Acara (contoh: 001/BA-MEGGER/MEP/XII/2026) atau tempel URL QR..." />
         <button type="button" class="btn btn-primary" id="btn-manual-verify">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          Verifikasi Sekarang
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Verifikasi
         </button>
       </div>
-      <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-size:12px;color:#64748b;">Mendukung verifikasi dokumen Berita Acara Megger Test, Grounding, &amp; Penangkal Petir.</span>
+      <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:12px;color:#64748b;">Mendukung Berita Acara Megger Test, Grounding, &amp; Penangkal Petir.</span>
         <button type="button" class="btn btn-ghost" id="btn-load-demo" style="font-size:12.5px;">Lihat Contoh Dokumen &rarr;</button>
       </div>
       <div id="landing-err" class="err-box"></div>
 
       <div class="steps-grid">
         <div class="step-item">
-          <div class="step-num">1</div>
-          <div class="step-title">Scan QR Code Dokumen</div>
-          <div class="step-text">Arahkan kamera HP ke QR Code yang tercetak pada Berita Acara asli.</div>
+          <div class="step-num">01</div>
+          <div class="step-title">Pindai QR Code</div>
+          <div class="step-text">Arahkan kamera ponsel ke QR Code resmi yang tercetak pada Berita Acara.</div>
         </div>
         <div class="step-item">
-          <div class="step-num">2</div>
-          <div class="step-title">Validasi Anti-Modifikasi</div>
-          <div class="step-text">Sistem memeriksa tanda tangan integritas digital secara otomatis untuk memastikan data utuh.</div>
+          <div class="step-num">02</div>
+          <div class="step-title">Validasi Otomatis</div>
+          <div class="step-text">Sistem memeriksa kode integritas digital untuk memastikan dokumen asli dan tidak diubah.</div>
         </div>
         <div class="step-item">
-          <div class="step-num">3</div>
-          <div class="step-title">Cocokkan &amp; Simpan Bukti</div>
-          <div class="step-text">Cocokkan nomor dokumen, hasil tahanan isolasi (M&Omega;), serta cetak atau simpan bukti verifikasi PDF.</div>
+          <div class="step-num">03</div>
+          <div class="step-title">Cocokkan &amp; Simpan</div>
+          <div class="step-text">Cocokkan hasil ukur tahanan isolasi (M&Omega;), grounding, serta cetak bukti verifikasi.</div>
         </div>
       </div>
     </section>
 
-    <div id="loading-view" class="landing-card" style="display:none;text-align:center;padding:38px 24px;">
-      <div style="width:36px;height:36px;border:3.5px solid #cbd5e1;border-top-color:#0B1F3A;border-radius:50%;margin:0 auto 14px;animation:spin 0.8s linear infinite;"></div>
-      <div style="font-size:15px;font-weight:800;color:#0B1F3A;">Memverifikasi Dokumen...</div>
-      <div style="font-size:12.5px;color:#64748b;margin-top:4px;">Mengambil data Berita Acara terverifikasi dari server.</div>
+    <div id="loading-view" class="landing-card" style="display:none;text-align:center;padding:44px 24px;">
+      <div style="width:34px;height:34px;border:3px solid #E2E8F0;border-top-color:#1B365D;border-radius:50%;margin:0 auto 14px;animation:spin 0.75s linear infinite;"></div>
+      <div style="font-size:15px;font-weight:700;color:#0F172A;">Memverifikasi Dokumen...</div>
+      <div style="font-size:12.5px;color:#64748B;margin-top:4px;">Mengambil data Berita Acara terverifikasi dari server.</div>
     </div>
-    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-
-    <footer class="footer-note">
-      Portal Verifikasi Digital &bull; Integritas data divalidasi dengan tanda tangan kriptografis deterministik (anti-modifikasi).
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-co">CV. TRI HASTA TUNGGALINDO</div>
+        <div class="footer-addr">Jl. Danau Toba No. 29 Terusan, Kel. Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214</div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+6281805580462">Telp/WA: 0818-0558-0462</a>
+        <a href="mailto:cv.trihastatunggalindo@gmail.com">cv.trihastatunggalindo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1159,6 +1206,7 @@
   <script>
     (function () {
       var currentMeggerRows = [];
+      var currentMeggerGroups = [];
       var currentIs3P = false;
       var currentSig = '';
 
@@ -1260,8 +1308,6 @@
         return m ? parseFloat(m[0]) : null;
       }
 
-      var currentMeggerGroups = [];
-
       function renderMeggerTable(filterQuery) {
         var q = String(filterQuery || '').trim().toLowerCase();
         var grpWrap = document.getElementById('megger-groups-wrap');
@@ -1300,8 +1346,8 @@
               var valTxt = String(p[1] || '-').trim();
               if (valTxt && valTxt !== '-' && !/M\u03A9|MOhm/i.test(valTxt) && !/OL/i.test(valTxt)) valTxt = valTxt + ' M\u03A9';
               return '<tr>' +
-                '<td class="tc" style="width:48px;"><strong>' + item.idx + '</strong></td>' +
-                '<td><strong>' + esc(p[0] || '-') + '</strong></td>' +
+                '<td class="tc" style="width:48px;color:#64748b;font-weight:600;">' + item.idx + '</td>' +
+                '<td style="font-weight:600;">' + esc(p[0] || '-') + '</td>' +
                 '<td class="tc num" style="width:130px;">' + esc(valTxt) + '</td>' +
                 '<td class="tc" style="width:135px;">' + statusPill(p[2]) + '</td>' +
               '</tr>';
@@ -1329,7 +1375,7 @@
               '</div>'
             );
           });
-          grpWrap.innerHTML = html.length ? html.join('') : '<div style="text-align:center;color:#64748b;padding:22px;border:1px solid var(--slate-200);border-radius:10px;">Tidak ada grup atau titik pengukuran yang cocok.</div>';
+          grpWrap.innerHTML = html.length ? html.join('') : '<div style="text-align:center;color:#64748b;padding:24px;border:1px solid var(--line-200);border-radius:10px;">Tidak ada grup atau titik pengukuran yang cocok.</div>';
           if (infoEl) {
             infoEl.textContent = q ? ('Menampilkan ' + shownPts + ' dari ' + totalPts + ' titik (' + shownGrps + ' grup)') : '';
           }
@@ -1352,8 +1398,8 @@
         var tbody = filtered.length ? filtered.map(function (item) {
           var r = item.row;
           return '<tr>' +
-            '<td class="tc"><strong>' + item.idx + '</strong></td>' +
-            '<td><strong>' + esc(r[0] || '-') + '</strong></td>' +
+            '<td class="tc" style="color:#64748b;font-weight:600;">' + item.idx + '</td>' +
+            '<td style="font-weight:600;">' + esc(r[0] || '-') + '</td>' +
             '<td>' + esc(r[1] || '-') + '</td>' +
             '<td class="tc num">' + esc(r[2] || '-') + '</td>' +
             '<td class="tc num">' + esc(r[3] || '-') + '</td>' +
@@ -1392,15 +1438,15 @@
 
         if (isValid) {
           banner.className = 'status-banner valid';
-          ico.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          ico.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
           kicker.textContent = 'VERIFIKASI INTEGRITAS DIGITAL BERHASIL';
-          title.textContent = 'DOKUMEN ASLI TERVERIFIKASI';
+          title.textContent = 'Dokumen Asli Terverifikasi';
           sub.textContent = 'Data digital cocok 100% dengan Berita Acara nomor ' + (d.ba || '-') + ' tanpa indikasi modifikasi.';
         } else {
           banner.className = 'status-banner invalid';
-          ico.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+          ico.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
           kicker.textContent = 'PERINGATAN KEAMANAN DATA';
-          title.textContent = 'INTEGRITAS DATA TIDAK VALID';
+          title.textContent = 'Integritas Data Tidak Valid';
           sub.textContent = 'Tautan QR kemungkinan telah dimodifikasi atau terpotong. Pastikan memindai ulang QR dari dokumen asli.';
         }
 
@@ -1423,7 +1469,6 @@
           document.getElementById('verify-timestamp').textContent = '';
         }
 
-        // Compute KPIs (supports v2 detailed groups & v1 legacy rows)
         var groups = Array.isArray(d.groups) ? d.groups : [];
         var rows = Array.isArray(d.rows) ? d.rows : [];
         var passCount = 0;
@@ -1488,7 +1533,7 @@
             '<span class="kpi-label">Tingkat Kelulusan</span>' +
             '<span class="kpi-value ' + (totalChecked && passCount === totalChecked ? 'ok' : (totalChecked ? 'bad' : '')) + '">' + (totalChecked ? (passPct + '%') : '-') + '</span>' +
             '<span class="kpi-sub">' + passCount + ' dari ' + totalChecked + (groups.length ? ' titik lulus' : ' jalur lulus') + '</span>' +
-            '<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:' + passPct + '%;background:' + (passPct === 100 ? '#10b981' : '#f59e0b') + ';"></div></div>' +
+            '<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:' + passPct + '%;background:' + (passPct === 100 ? '#059669' : '#d97706') + ';"></div></div>' +
           '</div>',
           '<div class="kpi-card">' +
             '<span class="kpi-label">Isolasi Terendah</span>' +
@@ -1566,7 +1611,7 @@
           document.getElementById('grounding-table').innerHTML =
             '<thead><tr><th class="tc">No</th><th>Titik Pengukuran Grounding</th><th class="tc">Hasil (&Omega;)</th><th class="tc">Standar</th><th class="tc">Status</th></tr></thead><tbody>' +
             d.gnd.map(function (g, i) {
-              return '<tr><td class="tc"><strong>' + (i + 1) + '</strong></td><td><strong>' + esc(g[0]) + '</strong></td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
+              return '<tr><td class="tc" style="color:#64748b;font-weight:600;">' + (i + 1) + '</td><td style="font-weight:600;">' + esc(g[0]) + '</td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
             }).join('') + '</tbody>';
         } else {
           gndCard.style.display = 'none';
@@ -1579,13 +1624,13 @@
           document.getElementById('lightning-table').innerHTML =
             '<thead><tr><th class="tc">No</th><th>Titik Pengukuran Penangkal Petir</th><th class="tc">Hasil (&Omega;)</th><th class="tc">Standar</th><th class="tc">Status</th></tr></thead><tbody>' +
             d.lgt.map(function (g, i) {
-              return '<tr><td class="tc"><strong>' + (i + 1) + '</strong></td><td><strong>' + esc(g[0]) + '</strong></td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
+              return '<tr><td class="tc" style="color:#64748b;font-weight:600;">' + (i + 1) + '</td><td style="font-weight:600;">' + esc(g[0]) + '</td><td class="tc num">' + esc(g[1]) + '</td><td class="tc">&le; ' + esc(g[2]) + ' &Omega;</td><td class="tc">' + statusPill(g[3]) + '</td></tr>';
             }).join('') + '</tbody>';
         } else {
           lgtCard.style.display = 'none';
         }
 
-        var userIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+        var userIco = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
         var verifiedNote = isValid ? '<div class="sig-note">&#10003; Tercatat pada Berita Acara Terverifikasi</div>' : '';
         document.getElementById('sig-info-box').innerHTML =
           '<div class="sig-card"><div class="sig-avatar">' + userIco + '</div><div><div class="sig-role">Pemeriksa / Pelaksana Pengujian</div><div class="sig-name">' + esc(d.insp || '-') + '</div>' + verifiedNote + '</div></div>' +
@@ -1743,34 +1788,61 @@
         document.getElementById('demo-bar').style.display = 'none';
         document.getElementById('result-view').style.display = 'none';
         document.getElementById('landing-view').style.display = 'block';
-        document.getElementById('top-company').textContent = 'PORTAL VERIFIKASI DOKUMEN PENGUJIAN';
-        document.getElementById('top-tagline').textContent = 'Verifikasi Keaslian Berita Acara & Hasil Pengujian Tahanan Isolasi (Megger Test)';
-        document.title = 'Portal Verifikasi Dokumen — Megger Test & Berita Acara';
+        document.getElementById('top-company').textContent = 'CV. TRI HASTA TUNGGALINDO';
+        document.getElementById('top-tagline').textContent = 'Portal Verifikasi Digital \u2022 Berita Acara & Uji Megger';
+        document.title = 'Portal Verifikasi Dokumen Digital — CV. Tri Hasta Tunggalindo';
       });
       document.getElementById('btn-load-demo').addEventListener('click', function () {
         var sample = {
-          co: 'CONTOH PERUSAHAAN INSTALATIR MEP',
-          tg: 'KONTRAKTOR MEP, INSTALATIR LISTRIK & AUTOMATION',
-          ba: 'BA-IR/2026/XII/001',
-          mg: 'IR-2026-001',
+          v: 2,
+          co: 'CV. TRI HASTA TUNGGALINDO',
+          tg: 'KONTRAKTOR MEP, PERDAGANGAN UMUM, INSTALATIR LISTRIK & PENGUJIAN INSTALASI',
+          ba: '001/BA-MEGGER/THT/XII/2026',
+          mg: '001/TES-MEGGER/THT/XII/2026',
           dt: '27 Desember 2026',
           cat: 'LULUS / LAYAK OPERASI',
           loc: 'Gedung Utama — Panel LVMDP Lt. 1',
           pnl: 'MDP-01 / SLD-A1',
-          ph: '3 Fasa (380/220V)',
-          mcb: 'MCCB 160A 3P',
+          ph: '3 Phase',
+          tv: '500 V',
+          mcb: 'Schneider 3P 160A',
           dy: '105 kVA',
           nidi: 'NIDI-5100-2026-00881',
-          mtr: 'Kyoritsu 3125A (500V / 1000V)',
-          sn: 'KY-3125A-99412',
-          cal: 'KAL-KAN-2026/0412 (Valid s.d. Des 2027)',
-          rows: [
-            ['Incomer Utama MDP', 'NYY 4x70mm²', '>1000', '>1000', '>1000', 'LULUS'],
-            ['Feeder SDP Lantai 1', 'NYY 4x25mm²', '850', '920', '910', 'LULUS'],
-            ['Feeder SDP Lantai 2', 'NYY 4x16mm²', '780', '810', '840', 'LULUS'],
-            ['Panel Pompa Hydrant', 'FRC 4x16mm²', '>1000', '980', '990', 'LULUS'],
-            ['Panel Chiller AC', 'NYY 4x35mm²', '640', '690', '710', 'LULUS'],
-            ['Penerangan & Stop Kontak', 'NYM 3x2.5mm²', '520', '560', '580', 'LULUS']
+          mtr: 'Kyoritsu 3005A',
+          sn: 'KY-3005A-99412',
+          mcap: '1000 M\u03A9',
+          mdur: '1 mnt',
+          cal: 'KAL-KAN-2026/0412 (s.d. Des 2027)',
+          kp: 'Baik & Rapi',
+          kk: 'Baik & Kencang',
+          kpe: 'Terpasang Baik',
+          note: 'Seluruh nilai tahanan isolasi memenuhi standar PUIL 2011 / IEC 60364-6 (\u2265 0,5 M\u03A9 pada tegangan uji 500V DC). Instalasi dinyatakan layak operasi.',
+          groups: [
+            {
+              name: 'INCOMER UTAMA MDP',
+              sub: 'Kabel Feeder Utama',
+              cab: 'NYY 4x70mm\u00B2',
+              cat: 'Sangat Baik',
+              pts: [
+                ['R - S', '>1000', 'LULUS'],
+                ['S - T', '>1000', 'LULUS'],
+                ['R - T', '>1000', 'LULUS'],
+                ['R - N', '980', 'LULUS'],
+                ['S - N', '960', 'LULUS'],
+                ['T - N', '990', 'LULUS']
+              ]
+            },
+            {
+              name: 'SDP LANTAI 1',
+              sub: 'Penerangan & Stop Kontak',
+              cab: 'NYM 3x2.5mm\u00B2',
+              cat: 'Sangat Baik',
+              pts: [
+                ['L - N', '820', 'LULUS'],
+                ['L - PE', '790', 'LULUS'],
+                ['N - PE', '840', 'LULUS']
+              ]
+            }
           ],
           gnd: [
             ['Bak Kontrol Grounding MDP', '1.42', '5', 'LULUS'],
@@ -1779,7 +1851,7 @@
           lgt: [
             ['Bak Kontrol Penangkal Petir Utama', '2.10', '5', 'LULUS']
           ],
-          insp: 'Ir. Pemeriksa Utama (SKTTK)',
+          insp: 'Tim Teknis CV. Tri Hasta Tunggalindo',
           wit: 'Pengawas Proyek / Perwakilan Klien'
         };
         sample.sig = calcVerifySig(sample);
