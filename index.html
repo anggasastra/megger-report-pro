@@ -2579,7 +2579,7 @@
               <div><label class="field-label" for="inp-dayaTerpasang">Daya Terpasang</label><input type="text" id="inp-dayaTerpasang" class="input-ctrl" placeholder="23.000 VA" /></div>
             </div>
             <div class="grid-2">
-              <div><label class="field-label" for="inp-dayaTerpakai">Daya Terpakai (Est.)</label><input type="text" id="inp-dayaTerpakai" class="input-ctrl" placeholder="12.500 VA (±54%)" /></div>
+              <div><label class="field-label" for="inp-dayaTerpakai">Daya Terpakai (Opsional)</label><input type="text" id="inp-dayaTerpakai" class="input-ctrl" placeholder="Kosongkan jika belum diukur" /></div>
               <div><label class="field-label" for="inp-groundingPE">Pertanahan / PE</label><select id="inp-groundingPE" class="select-ctrl"></select></div>
             </div>
             <div class="grid-2">
@@ -4919,13 +4919,17 @@
               '<td style="padding:4px;"><div style="font-weight:700;">' + wit + '</div><div style="font-size:10pt;color:#475569;">' + esc(witRole) + '</div></td>' +
             '</tr></tbody></table>';
 
+          var dayaTerpakaiTxt = (s.dayaTerpakai || '').trim();
+          var rowDayaPe = dayaTerpakaiTxt
+            ? ('<tr><td style="font-weight:700;background:#f8fafc;">Daya Terpakai (Perkiraan)</td><td style="font-weight:800;">' + esc(dayaTerpakaiTxt) + '</td>' +
+               '<td style="font-weight:700;background:#f8fafc;">Pertanahan / PE</td><td style="font-weight:700;">' + esc(s.groundingPE || '-') + '</td></tr>')
+            : ('<tr><td style="font-weight:700;background:#f8fafc;">Pertanahan / PE</td><td colspan="3" style="font-weight:700;">' + esc(s.groundingPE || '-') + '</td></tr>');
           var installHtml =
             '<table class="doc-table" style="font-size:10pt;margin-bottom:8px;">' +
               '<tr><td colspan="4" style="background:#1B365D;color:#fff;font-weight:800;padding:4px 8px;">DATA INSTALASI &amp; KONDISI PANEL</td></tr>' +
               '<tr><td style="width:22%;font-weight:700;background:#f8fafc;">MCB Utama</td><td style="width:28%;font-weight:800;color:#1B365D;">' + (esc((s.mcbUtama || '').trim()) || '-') + '</td>' +
                   '<td style="width:22%;font-weight:700;background:#f8fafc;">Daya Terpasang</td><td style="width:28%;font-weight:800;">' + (esc((s.dayaTerpasang || '').trim()) || '-') + '</td></tr>' +
-              '<tr><td style="font-weight:700;background:#f8fafc;">Daya Terpakai (Perkiraan)</td><td style="font-weight:800;">' + (esc((s.dayaTerpakai || '').trim()) || '-') + '</td>' +
-                  '<td style="font-weight:700;background:#f8fafc;">Pertanahan / PE</td><td style="font-weight:700;">' + esc(s.groundingPE || '-') + '</td></tr>' +
+              rowDayaPe +
               '<tr><td style="font-weight:700;background:#f8fafc;">Kondisi Panel</td><td style="font-weight:700;">' + esc(s.kondisiPanel || '-') + '</td>' +
                   '<td style="font-weight:700;background:#f8fafc;">Kondisi Kabel &amp; Terminasi</td><td style="font-weight:700;">' + esc(s.kondisiKabel || '-') + '</td></tr>' +
               (installNoteTxt ? '<tr><td style="font-weight:700;background:#f8fafc;">Catatan</td><td colspan="3">' + esc(installNoteTxt) + '</td></tr>' : '') +
@@ -8866,7 +8870,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.39',
+        APP_VERSION: '1.3.40',
         _updating: false,
 
         checkForUpdate: async function (manual) {

@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.39",
-    "fileName":  "patch-v1.3.39.html",
-    "sha256":  "405dcaacfc3b3c19b0d78cbb88a74bb13b5f96fa11453030e75c84faf3bd1745",
-    "notes":  "Tambah lightbox pratinjau foto besar saat foto di Tab Langkah 3 diklik, lengkap dengan tombol geser urutan, putar 90 derajat, edit judul, ganti foto, hapus, dan navigasi panah",
-    "publishedAt":  "2026-12-27T11:12:44.1902090+08:00"
+    "version":  "1.3.40",
+    "fileName":  "patch-v1.3.40.html",
+    "sha256":  "a05c19d86808c3094e20b75f55c4fab246b62b6ee13bc5dee0e454208e7a46e2",
+    "notes":  "Sembunyikan otomatis kolom Daya Terpakai di PDF jika dikosongkan agar tabel Data Instalasi tetap rapi tanpa tanda strip",
+    "publishedAt":  "2026-12-27T11:29:23.0167282+08:00"
 }
