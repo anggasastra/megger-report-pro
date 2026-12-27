@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.32",
-    "fileName":  "patch-v1.3.32.html",
-    "sha256":  "cdb9dac706fcdc14fe3c4956bb8e350e84496d9b4e8901c068e9530d03c8b672",
-    "notes":  "Kompresi payload QR deflate-raw (?z=) + ISO-18004 best-mask 0..7 + klik QR untuk perbesar 280px agar scan kamera HP instan \u0026 anti-overflow",
-    "publishedAt":  "2026-12-27T09:47:13.7102502+08:00"
+    "version":  "1.3.33",
+    "fileName":  "patch-v1.3.33.html",
+    "sha256":  "31ce1807fe469b632bb8a11ce9d5df0e82cc79f24281089e5627e3a8b724f6aa",
+    "notes":  "Tambahkan dukungan QR Short-Link Supabase (?id=) agar QR super renggang \u0026 instan di-scan di kertas A4, auto-sinkron saat Export PDF, serta skema SQL \u0026 config.js untuk portal Vercel",
+    "publishedAt":  "2026-12-27T09:57:33.4298251+08:00"
 }

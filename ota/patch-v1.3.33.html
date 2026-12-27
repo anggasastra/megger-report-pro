@@ -2805,18 +2805,31 @@
           </div>
 
           <div class="settings-group">
-            <h4 class="settings-group-title">Verifikasi QR Code Online (Portal Vercel)</h4>
+            <h4 class="settings-group-title">Verifikasi QR Code Online (Vercel + Supabase Short-Link)</h4>
             <label class="ui-check-item" style="cursor:pointer;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
               <input type="checkbox" id="set-qrVerifyEnabled" style="width:16px;height:16px;accent-color:var(--navy);cursor:pointer;flex-shrink:0;" />
               <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Tampilkan QR Code Verifikasi Digital pada Berita Acara</span>
             </label>
-            <div>
-              <label class="field-label" for="set-qrVerifyUrl">URL Portal Verifikasi (Hasil Deploy Vercel)</label>
-              <div style="display:flex;gap:6px;">
-                <input type="text" id="set-qrVerifyUrl" class="input-ctrl" placeholder="Contoh: megger-verify.vercel.app" />
-                <button type="button" id="btn-copy-qr-url" class="btn btn-outline btn-sm" style="white-space:nowrap;">Salin Link QR</button>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <label class="field-label" for="set-qrVerifyUrl">URL Portal Verifikasi (Domain Vercel)</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="text" id="set-qrVerifyUrl" class="input-ctrl" placeholder="Contoh: megger-verify.vercel.app" />
+                  <button type="button" id="btn-copy-qr-url" class="btn btn-outline btn-sm" style="white-space:nowrap;">Salin Link QR</button>
+                </div>
               </div>
-              <div class="field-hint" style="margin-top:4px;">Deploy folder <code>verify-portal</code> dari repo GitHub Anda ke Vercel, lalu tempel domain Vercel di sini. Saat QR di-scan HP, klien langsung melihat seluruh data Megger + badge <strong>Terverifikasi</strong>.</div>
+              <div>
+                <label class="field-label" for="set-sbUrl">Supabase Project URL (untuk QR Short-Link Super Renggang)</label>
+                <input type="text" id="set-sbUrl" class="input-ctrl" placeholder="Contoh: https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div>
+                <label class="field-label" for="set-sbKey">Supabase Anon / Publishable Key</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="password" id="set-sbKey" class="input-ctrl" placeholder="Tempel Anon Key / sb_publishable_..." />
+                  <button type="button" id="btn-sync-qr-sb" class="btn btn-navy btn-sm" style="white-space:nowrap;">Sinkron QR</button>
+                </div>
+              </div>
+              <div class="field-hint">Jika Supabase diisi, QR Code memakai <strong>Link Pendek (?id=...)</strong> yang super renggang (mudah di-scan di kertas A4/fotokopi) dan otomatis tersinkron saat Export PDF. Jalankan <code>verify-portal/supabase-schema.sql</code> di SQL Editor Supabase.</div>
             </div>
           </div>
         </div>
@@ -3438,7 +3451,9 @@
         watermarkText: 'DRAFT',
         watermarkOpacity: '0.10',
         qrVerifyEnabled: true,
-        qrVerifyUrl: ''
+        qrVerifyUrl: '',
+        supabaseUrl: '',
+        supabaseAnonKey: ''
       };
 
       var CFG = {
@@ -5205,6 +5220,9 @@
               danger: true
             });
             if (!okDup) return;
+          }
+          if (typeof QRVerify !== 'undefined' && QRVerify.hasSupabase()) {
+            try { await QRVerify.syncToSupabase({ silent: true }); } catch (e) {}
           }
           var orig = document.title;
           document.title = this.baseFileName();
@@ -8306,6 +8324,14 @@
           payload.sig = this.calcSig(payload);
           return payload;
         },
+        hasSupabase: function () {
+          var cfg = Store.settings || DEFAULT_SETTINGS;
+          return !!(String(cfg.supabaseUrl || '').trim() && String(cfg.supabaseAnonKey || '').trim());
+        },
+        docId: function (baNo) {
+          var raw = String(baNo || Store.baNo(Store.state || {}) || '').trim();
+          return raw.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'DOC-MEGGER';
+        },
         getBaseUrl: function () {
           var cfg = Store.settings || DEFAULT_SETTINGS;
           var rawBase = String(cfg.qrVerifyUrl || '').trim();
@@ -8313,16 +8339,71 @@
           if (rawBase.indexOf('http://') !== 0 && rawBase.indexOf('https://') !== 0) rawBase = 'https://' + rawBase;
           return rawBase.replace(/\/+$/, '');
         },
+        buildShortUrl: function (baNo) {
+          return this.getBaseUrl() + '/?id=' + encodeURIComponent(this.docId(baNo));
+        },
         buildUrl: function () {
+          if (this.hasSupabase()) return this.buildShortUrl();
           return this.getBaseUrl() + '/?d=' + this.toBase64Url(JSON.stringify(this.buildPayload()));
         },
         buildUrlAsync: async function () {
+          if (this.hasSupabase()) return this.buildShortUrl();
           var packed = await this.compressToBase64Url(JSON.stringify(this.buildPayload()));
           return this.getBaseUrl() + '/?' + packed.param + '=' + packed.token;
+        },
+        syncToSupabase: async function (opts) {
+          var silent = !!(opts && opts.silent);
+          var cfg = Store.settings || DEFAULT_SETTINGS;
+          var sbUrl = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+          var sbKey = String(cfg.supabaseAnonKey || '').trim();
+          if (!sbUrl || !sbKey) {
+            if (!silent && typeof App !== 'undefined') App.toast('Isi Supabase Project URL & Anon Key dulu di Pengaturan.');
+            return { ok: false, error: 'Supabase belum dikonfigurasi.' };
+          }
+          var payload = this.buildPayload();
+          var id = this.docId(payload.ba);
+          var row = {
+            id: id,
+            ba_number: payload.ba || id,
+            megger_number: payload.mg || '',
+            company_name: payload.co || '',
+            location: payload.loc || '',
+            sig: payload.sig || '',
+            payload: payload,
+            updated_at: new Date().toISOString()
+          };
+          try {
+            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+            var res = await fetch(sbUrl + '/rest/v1/megger_verifications?on_conflict=id', {
+              method: 'POST',
+              headers: {
+                'apikey': sbKey,
+                'Authorization': 'Bearer ' + sbKey,
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates,return=minimal'
+              },
+              body: JSON.stringify(row),
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (timer) clearTimeout(timer);
+            if (!res.ok) {
+              var errTxt = '';
+              try { errTxt = await res.text(); } catch (e2) {}
+              if (!silent && typeof App !== 'undefined') App.toast('Gagal sinkron Supabase (HTTP ' + res.status + '). Cek SQL/RLS.');
+              return { ok: false, error: 'HTTP ' + res.status + ' ' + errTxt };
+            }
+            if (!silent && typeof App !== 'undefined') App.toast('Data QR tersinkron ke Supabase (' + id + ') — siap di-scan!');
+            return { ok: true, id: id, url: this.buildShortUrl(payload.ba) };
+          } catch (e) {
+            if (!silent && typeof App !== 'undefined') App.toast('Gagal terhubung ke Supabase: ' + (e.message || e));
+            return { ok: false, error: String(e.message || e) };
+          }
         },
         _lastUrl: '',
         showZoomModal: function () {
           if (!this._lastUrl) return;
+          var self = this;
           var ov = document.getElementById('qr-zoom-overlay');
           if (!ov) {
             ov = document.createElement('div');
@@ -8332,13 +8413,20 @@
             ov.addEventListener('click', function (e) { if (e.target === ov) ov.style.display = 'none'; });
             document.body.appendChild(ov);
           }
-          var bigSvg = this.makeSvg(this._lastUrl, 280);
-          ov.innerHTML = '<div style="background:#ffffff;border-radius:14px;padding:18px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
+          var bigSvg = this.makeSvg(this._lastUrl, 260);
+          var sbBtn = this.hasSupabase()
+            ? '<button type="button" id="btn-modal-sb-sync" style="background:#059669;color:#ffffff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">Sinkron ke Supabase</button>'
+            : '';
+          ov.innerHTML = '<div style="background:#ffffff;border-radius:14px;padding:18px 20px;max-width:350px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
             '<div style="font-size:13px;font-weight:800;color:#1B365D;margin-bottom:4px;">Pratinjau Scan QR Code</div>' +
-            '<div style="font-size:11.5px;color:#64748b;margin-bottom:12px;">Arahkan kamera HP ke QR di bawah ini untuk tes verifikasi langsung</div>' +
+            '<div style="font-size:11.5px;color:#64748b;margin-bottom:10px;">' + (this.hasSupabase() ? 'Mode Link Pendek Supabase (QR Super Renggang)' : 'Mode Offline Terkompresi') + '</div>' +
             '<div style="display:flex;justify-content:center;">' + bigSvg + '</div>' +
-            '<button type="button" onclick="document.getElementById(\'qr-zoom-overlay\').style.display=\'none\'" style="margin-top:14px;background:#1B365D;color:#ffffff;border:none;border-radius:8px;padding:8px 18px;font-size:12.5px;font-weight:700;cursor:pointer;">Tutup</button>' +
+            '<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' + sbBtn +
+              '<button type="button" onclick="document.getElementById(\'qr-zoom-overlay\').style.display=\'none\'" style="background:#1B365D;color:#ffffff;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>' +
+            '</div>' +
           '</div>';
+          var sbEl = document.getElementById('btn-modal-sb-sync');
+          if (sbEl) sbEl.onclick = function () { self.syncToSupabase({ silent: false }); };
           ov.style.display = 'flex';
         },
         renderOnDoc: function () {
@@ -8367,7 +8455,7 @@
             }
             box.innerHTML = svg;
             box.style.cursor = 'zoom-in';
-            box.title = 'Klik untuk perbesar QR (tes scan dari layar)';
+            box.title = 'Klik untuk perbesar / sinkron QR';
             box.onclick = function () { self.showZoomModal(); };
           });
         }
@@ -8375,7 +8463,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.32',
+        APP_VERSION: '1.3.33',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -9135,6 +9223,8 @@
           if ($('set-watermarkOpacity')) $('set-watermarkOpacity').value = String(cfg.watermarkOpacity || '0.10');
           if ($('set-qrVerifyEnabled')) $('set-qrVerifyEnabled').checked = cfg.qrVerifyEnabled !== false;
           if ($('set-qrVerifyUrl')) $('set-qrVerifyUrl').value = cfg.qrVerifyUrl || '';
+          if ($('set-sbUrl')) $('set-sbUrl').value = cfg.supabaseUrl || '';
+          if ($('set-sbKey')) $('set-sbKey').value = cfg.supabaseAnonKey || '';
           if ($('lbl-sys-version')) $('lbl-sys-version').textContent = 'v' + this.APP_VERSION;
 
           this.renderSettingsLists();
@@ -9239,6 +9329,8 @@
           cfg.watermarkOpacity = ($('set-watermarkOpacity') ? $('set-watermarkOpacity').value : '0.10') || '0.10';
           cfg.qrVerifyEnabled = !!($('set-qrVerifyEnabled') && $('set-qrVerifyEnabled').checked);
           cfg.qrVerifyUrl = ($('set-qrVerifyUrl') ? $('set-qrVerifyUrl').value : '').trim();
+          cfg.supabaseUrl = ($('set-sbUrl') ? $('set-sbUrl').value : '').trim();
+          cfg.supabaseAnonKey = ($('set-sbKey') ? $('set-sbKey').value : '').trim();
 
           if (!(Store.state.inspectorName || '').trim()) Store.state.inspectorName = cfg.defaultInspector;
           if (!Store.state.sigInspector && cfg.defaultSigInspector) Store.state.sigInspector = cfg.defaultSigInspector;
@@ -9970,15 +10062,30 @@
             $('btn-copy-qr-url').addEventListener('click', function () {
               if (typeof QRVerify === 'undefined') return;
               var tmpUrl = ($('set-qrVerifyUrl') ? $('set-qrVerifyUrl').value : '').trim();
-              var prev = Store.settings.qrVerifyUrl;
+              var tmpSbUrl = ($('set-sbUrl') ? $('set-sbUrl').value : '').trim();
+              var tmpSbKey = ($('set-sbKey') ? $('set-sbKey').value : '').trim();
+              var prev = [Store.settings.qrVerifyUrl, Store.settings.supabaseUrl, Store.settings.supabaseAnonKey];
               if (tmpUrl) Store.settings.qrVerifyUrl = tmpUrl;
+              if (tmpSbUrl) Store.settings.supabaseUrl = tmpSbUrl;
+              if (tmpSbKey) Store.settings.supabaseAnonKey = tmpSbKey;
               var full = QRVerify.buildUrl();
-              Store.settings.qrVerifyUrl = prev;
+              Store.settings.qrVerifyUrl = prev[0]; Store.settings.supabaseUrl = prev[1]; Store.settings.supabaseAnonKey = prev[2];
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(full).then(function () { self.toast('Link verifikasi QR disalin ke clipboard.'); });
               } else {
                 prompt('Salin link verifikasi QR:', full);
               }
+            });
+          }
+          if ($('btn-sync-qr-sb')) {
+            $('btn-sync-qr-sb').addEventListener('click', async function () {
+              if (typeof QRVerify === 'undefined') return;
+              Store.settings.qrVerifyUrl = ($('set-qrVerifyUrl') ? $('set-qrVerifyUrl').value : '').trim();
+              Store.settings.supabaseUrl = ($('set-sbUrl') ? $('set-sbUrl').value : '').trim();
+              Store.settings.supabaseAnonKey = ($('set-sbKey') ? $('set-sbKey').value : '').trim();
+              Store.saveSettings();
+              QRVerify.renderOnDoc();
+              await QRVerify.syncToSupabase({ silent: false });
             });
           }
           if ($('inp-includeLightning')) {

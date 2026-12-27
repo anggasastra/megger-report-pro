@@ -1001,7 +1001,7 @@
       </div>
 
       <div class="input-row">
-        <input type="text" id="manual-code-inp" class="landing-input" placeholder="Tempel URL hasil scan QR atau kode parameter d=..." />
+        <input type="text" id="manual-code-inp" class="landing-input" placeholder="Masukkan Nomor Berita Acara (contoh: 029/BA-MEGGER/MEP/XII/2026) atau tempel URL QR..." />
         <button type="button" class="btn btn-primary" id="btn-manual-verify">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           Verifikasi Sekarang
@@ -1017,7 +1017,7 @@
         <div class="step-item">
           <div class="step-num">1</div>
           <div class="step-title">Scan QR Code Dokumen</div>
-          <div class="step-text">Arahkan kamera HP ke QR Code yang tercetak pada Kop Surat Berita Acara asli.</div>
+          <div class="step-text">Arahkan kamera HP ke QR Code yang tercetak pada Berita Acara asli.</div>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
@@ -1032,6 +1032,13 @@
       </div>
     </section>
 
+    <div id="loading-view" class="landing-card" style="display:none;text-align:center;padding:38px 24px;">
+      <div style="width:36px;height:36px;border:3.5px solid #cbd5e1;border-top-color:#0B1F3A;border-radius:50%;margin:0 auto 14px;animation:spin 0.8s linear infinite;"></div>
+      <div style="font-size:15px;font-weight:800;color:#0B1F3A;">Memverifikasi Dokumen...</div>
+      <div style="font-size:12.5px;color:#64748b;margin-top:4px;">Mengambil data Berita Acara terverifikasi dari server.</div>
+    </div>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
     <footer class="footer-note">
       Portal Verifikasi Digital &bull; Integritas data divalidasi dengan tanda tangan kriptografis deterministik (anti-modifikasi).
     </footer>
@@ -1039,6 +1046,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="./config.js"></script>
   <script>
     (function () {
       var currentMeggerRows = [];
@@ -1338,6 +1346,39 @@
           '<div class="sig-card"><div class="sig-avatar">' + userIco + '</div><div><div class="sig-role">Mengetahui / Pengawas Lapangan / Klien</div><div class="sig-name">' + esc(d.wit || '-') + '</div>' + verifiedNote + '</div></div>';
       }
 
+      function toDocSlug(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
+      }
+
+      async function fetchFromSupabase(idOrBa) {
+        var cfg = window.PORTAL_CONFIG || {};
+        var sbUrl = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var sbKey = String(cfg.supabaseAnonKey || '').trim();
+        if (!sbUrl || !sbKey) {
+          return { ok: false, error: 'Portal belum terhubung ke Supabase (isi supabaseUrl & supabaseAnonKey di verify-portal/config.js).' };
+        }
+        var slug = toDocSlug(idOrBa);
+        try {
+          var endpoint = sbUrl + '/rest/v1/megger_verifications?id=eq.' + encodeURIComponent(slug) + '&select=payload,updated_at&limit=1';
+          var res = await fetch(endpoint, {
+            headers: {
+              'apikey': sbKey,
+              'Authorization': 'Bearer ' + sbKey,
+              'Accept': 'application/json'
+            }
+          });
+          if (!res.ok) return { ok: false, error: 'Gagal menghubungi server verifikasi (HTTP ' + res.status + ').' };
+          var rows = await res.json();
+          if (!Array.isArray(rows) || !rows.length || !rows[0].payload) {
+            return { ok: false, error: 'Dokumen dengan kode "' + idOrBa + '" tidak ditemukan di database verifikasi.' };
+          }
+          renderData(rows[0].payload, false);
+          return { ok: true };
+        } catch (e) {
+          return { ok: false, error: 'Koneksi ke server verifikasi gagal. Periksa jaringan internet Anda.' };
+        }
+      }
+
       async function tryLoadToken(token, isCompressed) {
         try {
           var raw = isCompressed
@@ -1354,32 +1395,49 @@
         }
       }
 
-      function extractToken(val) {
+      function extractInput(val) {
+        var mi = val.match(/[?&#]id=([^&#\s]+)/);
+        if (mi && mi[1]) return { kind: 'id', val: decodeURIComponent(mi[1]) };
+        if (val.indexOf('id=') === 0) return { kind: 'id', val: decodeURIComponent(val.slice(3)) };
         var mz = val.match(/[?&#]z=([^&#\s]+)/);
-        if (mz && mz[1]) return { token: decodeURIComponent(mz[1]), z: true };
-        if (val.indexOf('z=') === 0) return { token: decodeURIComponent(val.slice(2)), z: true };
+        if (mz && mz[1]) return { kind: 'z', val: decodeURIComponent(mz[1]) };
+        if (val.indexOf('z=') === 0) return { kind: 'z', val: decodeURIComponent(val.slice(2)) };
         var md = val.match(/[?&#]d=([^&#\s]+)/);
-        if (md && md[1]) return { token: decodeURIComponent(md[1]), z: false };
-        if (val.indexOf('d=') === 0) return { token: decodeURIComponent(val.slice(2)), z: false };
-        return { token: val, z: null };
+        if (md && md[1]) return { kind: 'd', val: decodeURIComponent(md[1]) };
+        if (val.indexOf('d=') === 0) return { kind: 'd', val: decodeURIComponent(val.slice(2)) };
+        if (val.length <= 72 && val.indexOf('http') !== 0) return { kind: 'id', val: val };
+        return { kind: 'auto', val: val };
       }
 
       (async function initPortal() {
         var params = new URLSearchParams(window.location.search);
+        var idParam = params.get('id');
         var zToken = params.get('z');
         var dToken = params.get('d');
-        if (!zToken && !dToken && window.location.hash) {
+        if (!idParam && !zToken && !dToken && window.location.hash) {
           var hp = new URLSearchParams(window.location.hash.slice(1));
+          idParam = hp.get('id');
           zToken = hp.get('z');
           dToken = hp.get('d');
         }
-        if (zToken || dToken) {
-          var ok = zToken ? await tryLoadToken(zToken, true) : await tryLoadToken(dToken, false);
-          if (!ok) {
+        var loadEl = document.getElementById('loading-view');
+        if (idParam) {
+          if (loadEl) loadEl.style.display = 'block';
+          var r = await fetchFromSupabase(idParam);
+          if (loadEl) loadEl.style.display = 'none';
+          if (!r.ok) {
             document.getElementById('landing-view').style.display = 'block';
             var err = document.getElementById('landing-err');
             err.style.display = 'block';
-            err.textContent = 'Kode QR tidak valid atau rusak. Pastikan memindai QR Code asli dari Berita Acara.';
+            err.textContent = r.error;
+          }
+        } else if (zToken || dToken) {
+          var ok = zToken ? await tryLoadToken(zToken, true) : await tryLoadToken(dToken, false);
+          if (!ok) {
+            document.getElementById('landing-view').style.display = 'block';
+            var err2 = document.getElementById('landing-err');
+            err2.style.display = 'block';
+            err2.textContent = 'Kode QR tidak valid atau rusak. Pastikan memindai QR Code asli dari Berita Acara.';
           }
         } else {
           document.getElementById('landing-view').style.display = 'block';
@@ -1392,20 +1450,33 @@
         err.style.display = 'none';
         if (!val) {
           err.style.display = 'block';
-          err.textContent = 'Masukkan URL atau kode verifikasi terlebih dahulu.';
+          err.textContent = 'Masukkan Nomor Berita Acara, URL QR, atau kode verifikasi terlebih dahulu.';
           return;
         }
-        var ex = extractToken(val);
+        var ex = extractInput(val);
+        if (ex.kind === 'id') {
+          var loadEl = document.getElementById('loading-view');
+          document.getElementById('landing-view').style.display = 'none';
+          if (loadEl) loadEl.style.display = 'block';
+          var r = await fetchFromSupabase(ex.val);
+          if (loadEl) loadEl.style.display = 'none';
+          if (!r.ok) {
+            document.getElementById('landing-view').style.display = 'block';
+            err.style.display = 'block';
+            err.textContent = r.error;
+          }
+          return;
+        }
         var ok = false;
-        if (ex.z === true) ok = await tryLoadToken(ex.token, true);
-        else if (ex.z === false) ok = await tryLoadToken(ex.token, false);
+        if (ex.kind === 'z') ok = await tryLoadToken(ex.val, true);
+        else if (ex.kind === 'd') ok = await tryLoadToken(ex.val, false);
         else {
-          ok = await tryLoadToken(ex.token, true);
-          if (!ok) ok = await tryLoadToken(ex.token, false);
+          ok = await tryLoadToken(ex.val, true);
+          if (!ok) ok = await tryLoadToken(ex.val, false);
         }
         if (!ok) {
           err.style.display = 'block';
-          err.textContent = 'Kode verifikasi tidak valid. Pastikan menyalin tautan QR secara utuh.';
+          err.textContent = 'Kode verifikasi tidak valid. Pastikan memasukkan Nomor Berita Acara atau tautan QR yang benar.';
         }
       }
 
