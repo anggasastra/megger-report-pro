@@ -12,6 +12,8 @@
       --navy-hover: #234575;
       --navy-dark: #102442;
       --navy-tint: #eff4fb;
+      --pdf-accent: #1B365D;
+      --pdf-accent-tint: #eff6ff;
       --brand-blue: #0066FF;
       --brand-orange: #F23805;
       --bg-canvas: #e2e8f0;
@@ -993,7 +995,7 @@
       height: 13px;
       min-width: 13px;
       min-height: 13px;
-      border: 1.6px solid #1B365D;
+      border: 1.6px solid var(--pdf-accent);
       border-radius: 4px;
       background: #ffffff;
       vertical-align: -1px;
@@ -1001,7 +1003,7 @@
       position: relative;
       overflow: visible;
     }
-    .doc-sq.checked { background: #ffffff; border-color: #1B365D; }
+    .doc-sq.checked { background: #ffffff; border-color: var(--pdf-accent); }
     .doc-sq svg {
       position: absolute;
       left: 62%;
@@ -1009,7 +1011,7 @@
       width: 21px;
       height: 21px;
       transform: translate(-50%, -50%);
-      stroke: #1B365D;
+      stroke: var(--pdf-accent);
       stroke-width: 3.4;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -1020,16 +1022,16 @@
 
     .doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .doc-table th, .doc-table td { border: 1px solid #94a3b8; padding: 4.5px 7px; vertical-align: middle; word-wrap: break-word; }
-    .doc-table th { background-color: #f1f5f9; color: #1B365D; font-weight: 800; text-align: center; border-bottom: 1.5px solid #64748b; }
+    .doc-table th { background-color: #f1f5f9; color: var(--pdf-accent); font-weight: 800; text-align: center; border-bottom: 1.5px solid #64748b; }
     .doc-section-title {
-      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
-      color: #1B365D;
+      background: linear-gradient(90deg, var(--pdf-accent-tint) 0%, #f8fafc 100%);
+      color: var(--pdf-accent);
       font-weight: 800;
       font-size: 8.6pt;
       letter-spacing: 0.45px;
       padding: 4.5px 9px;
-      border-left: 3.5px solid #1B365D;
-      border-bottom: 1px solid #dbeafe;
+      border-left: 3.5px solid var(--pdf-accent);
+      border-bottom: 1px solid #e2e8f0;
       border-radius: 0 3px 3px 0;
       margin: 8px 0 5px 0;
       text-transform: uppercase;
@@ -1051,14 +1053,14 @@
       gap: 14px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 3.5px solid #1B365D;
+      border-left: 3.5px solid var(--pdf-accent);
       border-radius: 5px;
       padding: 7px 10px 7px 12px;
     }
     .ba-qr-frame {
       flex-shrink: 0;
       background: #ffffff;
-      border: 1.25px solid #1B365D;
+      border: 1.25px solid var(--pdf-accent);
       border-radius: 5px;
       padding: 5px 5px 4px;
       display: flex;
@@ -1071,7 +1073,7 @@
     .ba-qr-caption {
       font-size: 6.1pt;
       font-weight: 800;
-      color: #1B365D;
+      color: var(--pdf-accent);
       letter-spacing: 0.75px;
       text-transform: uppercase;
       line-height: 1;
@@ -2567,7 +2569,6 @@
               <div id="voltage-selector-box" class="check-grid"></div>
             </div>
             <div id="voltage-note-box" class="volt-note"></div>
-            <div id="toggle-testno-box"></div>
           </div>
 
           <div class="form-card">
@@ -2807,26 +2808,26 @@
           <!-- LEMBAR 1: BERITA ACARA -->
           <section id="a4-sheet-1" class="a4-page">
             <div>
-              <div style="border-bottom:3.5px double #1B365D;padding-bottom:9px;margin-bottom:10px;display:flex;align-items:stretch;gap:14px;">
+              <div style="border-bottom:3.5px double var(--pdf-accent);padding-bottom:9px;margin-bottom:10px;display:flex;align-items:stretch;gap:14px;">
                 <div class="logo-slot" style="width:90px;height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
                 <div id="doc-kop-box" style="display:flex;flex-direction:column;justify-content:space-between;min-width:0;flex:1;height:88px;text-align:left;overflow:hidden;">
                   <div style="font-size:20pt;font-weight:800;color:#1B365D;letter-spacing:0.25px;line-height:0.86;white-space:nowrap;text-align:left;"><span id="doc-kop-company" style="display:inline-block;">NAMA PERUSAHAAN ANDA</span></div>
                   <div style="font-size:10.5pt;font-weight:800;color:#0369a1;line-height:1.02;white-space:nowrap;text-align:left;"><span id="doc-kop-tagline" style="display:inline-block;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</span></div>
                   <div style="font-size:9.8pt;color:#334155;line-height:1.06;white-space:nowrap;text-align:left;"><span id="doc-kop-address" style="display:inline-block;">Alamat Lengkap Perusahaan Anda</span></div>
-                  <div style="font-size:9.8pt;color:#334155;line-height:0.90;white-space:nowrap;text-align:left;"><span id="doc-kop-contact" style="display:inline-block;">Telp/WA: <b style="color:#1B365D;">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email: <b style="color:#1B365D;">email@perusahaan.com</b></span></div>
+                  <div style="font-size:9.8pt;color:#334155;line-height:0.90;white-space:nowrap;text-align:left;"><span id="doc-kop-contact" style="display:inline-block;">Telp/WA: <b style="color:var(--pdf-accent);">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">email@perusahaan.com</b></span></div>
                 </div>
               </div>
 
               <div style="text-align:center;margin:7px 0 10px 0;">
-                <div style="display:inline-block;font-size:12.4pt;font-weight:800;color:#0f172a;letter-spacing:0.35px;border-bottom:2px solid #1B365D;padding-bottom:2px;">BERITA ACARA PENGUJIAN TAHANAN ISOLASI (MEGGER TEST)</div>
-                <div style="font-size:9.8pt;font-weight:700;color:#1B365D;margin-top:4px;letter-spacing:0.25px;">Nomor : <span id="doc-ba-number">001/BA-MEGGER/MEP/XII/2026</span></div>
+                <div style="display:inline-block;font-size:12.4pt;font-weight:800;color:#0f172a;letter-spacing:0.35px;border-bottom:2px solid var(--pdf-accent);padding-bottom:2px;">BERITA ACARA PENGUJIAN TAHANAN ISOLASI (MEGGER TEST)</div>
+                <div style="font-size:9.8pt;font-weight:700;color:var(--pdf-accent);margin-top:4px;letter-spacing:0.25px;">Nomor : <span id="doc-ba-number">001/BA-MEGGER/MEP/XII/2026</span></div>
               </div>
 
               <table class="doc-table" style="font-size:10pt;margin-bottom:10px;">
                 <tr>
                   <td style="width:26%;font-weight:700;background:#f8fafc;">Jenis Pekerjaan</td>
                   <td style="width:3%;text-align:center;font-weight:700;">:</td>
-                  <td style="width:71%;font-weight:800;color:#1B365D;">ELEKTRIKAL</td>
+                  <td style="width:71%;font-weight:800;color:var(--pdf-accent);">ELEKTRIKAL</td>
                 </tr>
                 <tr>
                   <td style="font-weight:700;background:#f8fafc;">Lokasi Pengetesan</td>
@@ -2885,7 +2886,7 @@
                     <td id="doc-meter-model" style="font-weight:800;padding:5px;">3005A</td>
                     <td id="doc-meter-cap" style="font-weight:800;padding:5px;">1000 M&Omega;</td>
                     <td id="doc-meter-sn" style="font-weight:800;padding:5px;">-</td>
-                    <td id="doc-meter-dur" style="font-weight:800;color:#1B365D;padding:5px;">1 mnt</td>
+                    <td id="doc-meter-dur" style="font-weight:800;color:var(--pdf-accent);padding:5px;">1 mnt</td>
                     <td id="doc-meter-cal" style="font-weight:700;padding:5px;font-size:9pt;">-</td>
                   </tr>
                 </tbody>
@@ -2932,11 +2933,11 @@
 
               <div id="doc-ba-qr-wrap" class="ba-qr-card">
                 <div style="flex:1;min-width:0;">
-                  <div style="font-size:8.4pt;font-weight:800;color:#1B365D;letter-spacing:0.4px;text-transform:uppercase;">Verifikasi Keaslian Dokumen Digital</div>
+                  <div style="font-size:8.4pt;font-weight:800;color:var(--pdf-accent);letter-spacing:0.4px;text-transform:uppercase;">Verifikasi Keaslian Dokumen Digital</div>
                   <div style="font-size:7.9pt;color:#475569;line-height:1.42;margin-top:2.5px;">
                     Pindai <strong>QR Code</strong> untuk memverifikasi keaslian Nomor Berita Acara serta mencocokkan rincian hasil pengujian tahanan isolasi secara online.
                   </div>
-                  <div id="doc-ba-qr-meta" style="display:inline-block;font-size:7.4pt;font-family:Consolas,monospace;color:#1B365D;font-weight:700;margin-top:5px;background:#ffffff;border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;"></div>
+                  <div id="doc-ba-qr-meta" style="display:inline-block;font-size:7.4pt;font-family:Consolas,monospace;color:var(--pdf-accent);font-weight:700;margin-top:5px;background:#ffffff;border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;"></div>
                 </div>
                 <div id="doc-ba-qr-box" class="ba-qr-frame"></div>
               </div>
@@ -3031,6 +3032,54 @@
             <div class="grid-2">
               <div><label class="field-label" for="set-baCode">Kode Tengah Nomor BA</label><input type="text" id="set-baCode" class="input-ctrl" placeholder="BA-MEGGER/MEP" /></div>
               <div><label class="field-label" for="set-meggerCode">Kode Tengah Nomor Form Megger</label><input type="text" id="set-meggerCode" class="input-ctrl" placeholder="TES-MEGGER/MEP" /></div>
+            </div>
+            <div style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.3px;">Warna &amp; Ukuran Teks Kop Surat</div>
+                <button type="button" class="btn btn-outline btn-xs" data-action="reset-pdf-theme">Reset Default</button>
+              </div>
+              <div class="grid-3">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
+                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Nama Perusahaan</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="color" id="set-kopCompanyColor" value="#1B365D" title="Warna Nama Perusahaan" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                    <input type="number" id="set-kopCompanySize" class="input-ctrl" placeholder="Auto" min="10" max="36" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
+                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
+                  </div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
+                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Bidang Usaha</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="color" id="set-kopTaglineColor" value="#0369a1" title="Warna Bidang Usaha" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                    <input type="number" id="set-kopTaglineSize" class="input-ctrl" placeholder="Auto" min="7" max="20" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
+                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
+                  </div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
+                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Alamat &amp; Kontak</div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="color" id="set-kopSubColor" value="#334155" title="Warna Alamat & Kontak" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                    <input type="number" id="set-kopSubSize" class="input-ctrl" placeholder="Auto" min="7" max="16" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
+                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-hint">Kosongkan ukuran (Auto) agar teks kop otomatis menyesuaikan lebar halaman.</div>
+            </div>
+            <div style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:2px;display:flex;flex-direction:column;gap:7px;">
+              <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.3px;">Warna Aksen Dokumen PDF</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <input type="color" id="set-pdfAccentColor" value="#1B365D" title="Warna Aksen PDF" style="width:36px;height:30px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;" />
+                <span id="lbl-pdfAccentHex" style="font-size:11.5px;font-family:Consolas,monospace;font-weight:700;color:#334155;background:#f1f5f9;padding:3px 7px;border-radius:4px;border:1px solid #cbd5e1;">#1B365D</span>
+                <div style="display:flex;align-items:center;gap:5px;margin-left:4px;">
+                  <button type="button" data-action="pick-pdf-accent" data-val="#1B365D" title="Navy Korporat" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;background:#1B365D;cursor:pointer;"></button>
+                  <button type="button" data-action="pick-pdf-accent" data-val="#0369a1" title="Biru Profesional" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;background:#0369a1;cursor:pointer;"></button>
+                  <button type="button" data-action="pick-pdf-accent" data-val="#047857" title="Hijau Zamrud" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;background:#047857;cursor:pointer;"></button>
+                  <button type="button" data-action="pick-pdf-accent" data-val="#991b1b" title="Merah Marun" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;background:#991b1b;cursor:pointer;"></button>
+                  <button type="button" data-action="pick-pdf-accent" data-val="#1e293b" title="Slate Gelap" style="width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;background:#1e293b;cursor:pointer;"></button>
+                </div>
+              </div>
+              <div class="field-hint">Mengubah warna garis kop, header tabel, judul seksi, kotak QR, dan banner lembar PDF.</div>
             </div>
           </div>
         </div>
@@ -3739,6 +3788,13 @@
         companyEmail: 'email@perusahaan.com',
         baCode: 'BA-MEGGER/MEP',
         meggerCode: 'TES-MEGGER/MEP',
+        kopCompanyColor: '#1B365D',
+        kopTaglineColor: '#0369a1',
+        kopSubColor: '#334155',
+        kopCompanySize: '',
+        kopTaglineSize: '',
+        kopSubSize: '',
+        pdfAccentColor: '#1B365D',
         companyLogo: '',
         meterBrand: 'Kyoritsu',
         meterModel: '3005A',
@@ -4468,7 +4524,7 @@
             return Tpl.uiCheck(s.baCategory === c, c, 'data-action="set-bacat" data-val="' + c + '"', catTone[c]);
           }).join('');
 
-          $('toggle-testno-box').innerHTML = Tpl.uiCheck(s.showTestNo, 'Tampilkan Baris Nomor Tes Megger di Tabel Header Lembar 2', 'data-action="toggle-testno"');
+          if ($('toggle-testno-box')) $('toggle-testno-box').innerHTML = '';
 
           var ccBox = $('custom-cables-box');
           if (ccBox) {
@@ -4784,9 +4840,9 @@
                   tr1 += '<td rowspan="' + span + '" style="text-align:center;font-weight:800;background:#fff;">' + (bIdx === 0 ? (gIdx + 1) : '') + '</td>';
                   if (sub && bIdx === 0) {
                     tr1 += '<td style="background:#dbe5f1;text-align:center;font-weight:800;padding:3px 4px;font-size:10pt;">' + esc(sub) + '</td>';
-                    tr2 += '<td rowspan="' + (span - 1) + '" style="text-align:center;font-weight:800;color:#1B365D;background:#fff;padding:4px;">' + esc(dispName) + '</td>';
+                    tr2 += '<td rowspan="' + (span - 1) + '" style="text-align:center;font-weight:800;color:var(--pdf-accent);background:#fff;padding:4px;">' + esc(dispName) + '</td>';
                   } else {
-                    tr1 += '<td rowspan="' + span + '" style="text-align:center;font-weight:800;color:#1B365D;background:#fff;padding:4px;">' + esc(dispName) + '</td>';
+                    tr1 += '<td rowspan="' + span + '" style="text-align:center;font-weight:800;color:var(--pdf-accent);background:#fff;padding:4px;">' + esc(dispName) + '</td>';
                   }
                   tr1 += '<td rowspan="' + span + '" style="text-align:center;font-weight:700;background:#fff;padding:4px;font-size:10pt;">' + esc(cable) + '</td>';
                 }
@@ -4829,9 +4885,7 @@
           var dateTxt = esc(s.date + ' ' + s.month + ' ' + s.year);
           var phaseHtml = Tpl.docCheck(s.phaseType === '1 Phase', '1 Phase') + Tpl.docCheck(s.phaseType === '3 Phase', '3 Phase');
           var voltHtml = ['250 V', '500 V', '1000 V'].map(function (v) { return Tpl.docCheck(s.testVoltage === v, v); }).join('');
-          var testNoCells = s.showTestNo
-            ? '<td style="font-weight:700;background:#f8fafc;">No. Tes Megger</td><td style="font-weight:800;color:#1B365D;">' + esc(meggerNum) + '</td>'
-            : '<td style="background:#f8fafc;"></td><td></td>';
+          var testNoCells = '<td style="background:#f8fafc;"></td><td></td>';
 
           var groundingHtml = '';
           if (s.includeGrounding) {
@@ -4849,7 +4903,7 @@
               return '<tr>' +
                 '<td style="text-align:center;font-weight:700;">' + (idx + 1) + '</td>' +
                 '<td style="font-weight:600;">' + esc((it && it.point) || '-') + '</td>' +
-                '<td style="text-align:center;font-weight:800;color:#1B365D;">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
+                '<td style="text-align:center;font-weight:800;color:var(--pdf-accent);">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
                 '<td style="text-align:center;">&le; ' + esc(String(lim)) + ' &Omega;</td>' +
                 '<td style="text-align:center;">' + stHtml + '</td>' +
               '</tr>';
@@ -4858,7 +4912,7 @@
               '<div class="doc-section-title" style="margin-top:8px;">Hasil Pengujian Tahanan Pentanahan (Grounding Test)</div>' +
               '<table class="doc-table" style="font-size:9.5pt;margin-bottom:8px;">' +
                 '<tr><td colspan="5" style="background:#f8fafc;padding:4px 7px;font-size:9pt;"><strong>Alat Ukur:</strong> ' + esc(s.groundingMeter || '-') + ' &nbsp;&bull;&nbsp; <strong>Metode:</strong> ' + esc(s.groundingMethod || '-') + '</td></tr>' +
-                '<thead><tr style="background:#1B365D;color:#ffffff;">' +
+                '<thead><tr style="background:var(--pdf-accent);color:#ffffff;">' +
                   '<th style="width:7%;padding:4px;">No</th>' +
                   '<th style="width:43%;padding:4px;text-align:left;">Titik Pengukuran Grounding</th>' +
                   '<th style="width:18%;padding:4px;">Hasil (&Omega;)</th>' +
@@ -4883,7 +4937,7 @@
               return '<tr>' +
                 '<td style="text-align:center;font-weight:700;">' + (idx + 1) + '</td>' +
                 '<td style="font-weight:600;">' + esc((it && it.point) || '-') + '</td>' +
-                '<td style="text-align:center;font-weight:800;color:#1B365D;">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
+                '<td style="text-align:center;font-weight:800;color:var(--pdf-accent);">' + (rawV ? (esc(rawV) + ' &Omega;') : '-') + '</td>' +
                 '<td style="text-align:center;">&le; ' + esc(String(lim)) + ' &Omega;</td>' +
                 '<td style="text-align:center;">' + stHtml + '</td>' +
               '</tr>';
@@ -4892,7 +4946,7 @@
               '<div class="doc-section-title" style="margin-top:8px;">Hasil Pengujian Penangkal Petir (Lightning Protection Test)</div>' +
               '<table class="doc-table" style="font-size:9.5pt;margin-bottom:8px;">' +
                 '<tr><td colspan="5" style="background:#f8fafc;padding:4px 7px;font-size:9pt;"><strong>Alat Ukur:</strong> ' + esc(s.lightningMeter || '-') + ' &nbsp;&bull;&nbsp; <strong>Jenis:</strong> ' + esc(s.lightningType || '-') + '</td></tr>' +
-                '<thead><tr style="background:#1B365D;color:#ffffff;">' +
+                '<thead><tr style="background:var(--pdf-accent);color:#ffffff;">' +
                   '<th style="width:7%;padding:4px;">No</th>' +
                   '<th style="width:43%;padding:4px;text-align:left;">Titik Pengukuran Penangkal Petir</th>' +
                   '<th style="width:18%;padding:4px;">Hasil (&Omega;)</th>' +
@@ -4920,18 +4974,37 @@
             '</tr></tbody></table>';
 
           var dayaTerpakaiTxt = (s.dayaTerpakai || '').trim();
-          var rowDayaPe = dayaTerpakaiTxt
-            ? ('<tr><td style="font-weight:700;background:#f8fafc;">Daya Terpakai (Perkiraan)</td><td style="font-weight:800;">' + esc(dayaTerpakaiTxt) + '</td>' +
-               '<td style="font-weight:700;background:#f8fafc;">Pertanahan / PE</td><td style="font-weight:700;">' + esc(s.groundingPE || '-') + '</td></tr>')
-            : ('<tr><td style="font-weight:700;background:#f8fafc;">Pertanahan / PE</td><td colspan="3" style="font-weight:700;">' + esc(s.groundingPE || '-') + '</td></tr>');
+          var installItems = [
+            { label: 'MCB Utama', val: esc((s.mcbUtama || '').trim()) || '-', valStyle: 'font-weight:800;color:var(--pdf-accent);' },
+            { label: 'Daya Terpasang', val: esc((s.dayaTerpasang || '').trim()) || '-', valStyle: 'font-weight:800;' }
+          ];
+          if (dayaTerpakaiTxt) {
+            installItems.push({ label: 'Daya Terpakai (Perkiraan)', val: esc(dayaTerpakaiTxt), valStyle: 'font-weight:800;' });
+          }
+          installItems.push(
+            { label: 'Pertanahan / PE', val: esc(s.groundingPE || '-'), valStyle: 'font-weight:700;' },
+            { label: 'Kondisi Panel', val: esc(s.kondisiPanel || '-'), valStyle: 'font-weight:700;' },
+            { label: 'Kondisi Kabel &amp; Terminasi', val: esc(s.kondisiKabel || '-'), valStyle: 'font-weight:700;' }
+          );
+          var installRowsHtml = '';
+          for (var ii = 0; ii < installItems.length; ii += 2) {
+            var leftIt = installItems[ii];
+            var rightIt = installItems[ii + 1];
+            var wL1 = ii === 0 ? 'width:22%;' : '';
+            var wL2 = ii === 0 ? 'width:28%;' : '';
+            installRowsHtml += '<tr>' +
+              '<td style="' + wL1 + 'font-weight:700;background:#f8fafc;">' + leftIt.label + '</td>' +
+              '<td style="' + wL2 + leftIt.valStyle + '">' + leftIt.val + '</td>' +
+              (rightIt
+                ? ('<td style="' + wL1 + 'font-weight:700;background:#f8fafc;">' + rightIt.label + '</td>' +
+                   '<td style="' + wL2 + rightIt.valStyle + '">' + rightIt.val + '</td>')
+                : ('<td style="background:#f8fafc;"></td><td></td>')) +
+            '</tr>';
+          }
           var installHtml =
             '<table class="doc-table" style="font-size:10pt;margin-bottom:8px;">' +
-              '<tr><td colspan="4" style="background:#1B365D;color:#fff;font-weight:800;padding:4px 8px;">DATA INSTALASI &amp; KONDISI PANEL</td></tr>' +
-              '<tr><td style="width:22%;font-weight:700;background:#f8fafc;">MCB Utama</td><td style="width:28%;font-weight:800;color:#1B365D;">' + (esc((s.mcbUtama || '').trim()) || '-') + '</td>' +
-                  '<td style="width:22%;font-weight:700;background:#f8fafc;">Daya Terpasang</td><td style="width:28%;font-weight:800;">' + (esc((s.dayaTerpasang || '').trim()) || '-') + '</td></tr>' +
-              rowDayaPe +
-              '<tr><td style="font-weight:700;background:#f8fafc;">Kondisi Panel</td><td style="font-weight:700;">' + esc(s.kondisiPanel || '-') + '</td>' +
-                  '<td style="font-weight:700;background:#f8fafc;">Kondisi Kabel &amp; Terminasi</td><td style="font-weight:700;">' + esc(s.kondisiKabel || '-') + '</td></tr>' +
+              '<tr><td colspan="4" style="background:var(--pdf-accent);color:#fff;font-weight:800;padding:4px 8px;">DATA INSTALASI &amp; KONDISI PANEL</td></tr>' +
+              installRowsHtml +
               (installNoteTxt ? '<tr><td style="font-weight:700;background:#f8fafc;">Catatan</td><td colspan="3">' + esc(installNoteTxt) + '</td></tr>' : '') +
             '</table>';
 
@@ -4967,21 +5040,21 @@
               ? (
                   '<table class="doc-table" style="margin-bottom:8px;"><tr>' +
                     '<td style="width:14%;text-align:center;background:#ffffff;padding:4px;"><div class="logo-slot" style="width:58px;height:58px;margin:0 auto;display:flex;align-items:center;justify-content:center;"></div></td>' +
-                    '<td style="width:58%;background:#1B365D;color:#ffffff;padding:8px 12px;">' +
+                    '<td style="width:58%;background:var(--pdf-accent);color:#ffffff;padding:8px 12px;">' +
                       '<div style="font-size:16pt;font-weight:800;line-height:1.14;">FORM HASIL TES MEGGER</div>' +
                       '<div style="font-size:11pt;font-weight:700;color:#fde68a;margin-top:3px;">' + esc(compName) + ' &bull; INSULATION RESISTANCE TEST REPORT</div>' +
                     '</td>' +
                     '<td style="width:28%;background:#f8fafc;text-align:center;padding:6px;">' +
-                      '<div style="font-size:12pt;font-weight:800;color:#1B365D;">FORM TES MEGGER</div>' +
+                      '<div style="font-size:12pt;font-weight:800;color:var(--pdf-accent);">FORM TES MEGGER</div>' +
                       '<div style="font-size:10.5pt;font-weight:800;color:#0369a1;margin-top:3px;">' + esc(meggerNum) + '</div>' +
                     '</td>' +
                   '</tr></table>' +
                   '<table class="doc-table" style="font-size:10pt;margin-bottom:8px;">' +
                     '<tr><td style="width:17%;font-weight:700;background:#f8fafc;">Project</td><td style="width:35%;font-weight:600;">' + locHtml + '</td><td style="width:18%;font-weight:700;background:#f8fafc;">Merek Alat</td><td style="width:30%;font-weight:800;">' + esc(cfg.meterBrand) + '</td></tr>' +
-                    '<tr><td style="font-weight:700;background:#f8fafc;">Lantai</td><td style="font-weight:800;color:#1B365D;">' + floorTxt + '</td><td style="font-weight:700;background:#f8fafc;">Tipe</td><td style="font-weight:800;">' + esc(cfg.meterModel) + '</td></tr>' +
-                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Pekerjaan</td><td style="font-weight:800;color:#1B365D;">ELEKTRIKAL</td><td style="font-weight:700;background:#f8fafc;">Kapasitas</td><td style="font-weight:800;">' + esc(cfg.meterCap) + '</td></tr>' +
+                    '<tr><td style="font-weight:700;background:#f8fafc;">Lantai</td><td style="font-weight:800;color:var(--pdf-accent);">' + floorTxt + '</td><td style="font-weight:700;background:#f8fafc;">Tipe</td><td style="font-weight:800;">' + esc(cfg.meterModel) + '</td></tr>' +
+                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Pekerjaan</td><td style="font-weight:800;color:var(--pdf-accent);">ELEKTRIKAL</td><td style="font-weight:700;background:#f8fafc;">Kapasitas</td><td style="font-weight:800;">' + esc(cfg.meterCap) + '</td></tr>' +
                     '<tr><td style="font-weight:700;background:#f8fafc;">Tanggal Test</td><td style="font-weight:600;">' + dateTxt + '</td><td style="font-weight:700;background:#f8fafc;">No. Seri</td><td style="font-weight:800;">' + esc(cfg.meterSn) + '</td></tr>' +
-                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Instalasi</td><td>' + phaseHtml + '</td><td style="font-weight:700;background:#f8fafc;">Waktu Pengujian</td><td style="font-weight:800;color:#1B365D;">' + esc(cfg.meterDur) + '</td></tr>' +
+                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Instalasi</td><td>' + phaseHtml + '</td><td style="font-weight:700;background:#f8fafc;">Waktu Pengujian</td><td style="font-weight:800;color:var(--pdf-accent);">' + esc(cfg.meterDur) + '</td></tr>' +
                     '<tr><td style="font-weight:700;background:#f8fafc;">Tegangan Uji DC</td><td>' + voltHtml + '</td>' + testNoCells + '</tr>' +
                   '</table>' +
                   installHtml +
@@ -4990,12 +5063,12 @@
               : (
                   '<table class="doc-table" style="margin-bottom:6px;"><tr>' +
                     '<td style="width:12%;text-align:center;background:#ffffff;padding:4px;"><div class="logo-slot" style="width:46px;height:46px;margin:0 auto;display:flex;align-items:center;justify-content:center;"></div></td>' +
-                    '<td style="width:60%;background:#1B365D;color:#ffffff;padding:7px 11px;">' +
+                    '<td style="width:60%;background:var(--pdf-accent);color:#ffffff;padding:7px 11px;">' +
                       '<div style="font-size:13.8pt;font-weight:800;line-height:1.14;">FORM HASIL TES MEGGER (LANJUTAN)</div>' +
                       '<div style="font-size:10.5pt;font-weight:700;color:#fde68a;margin-top:2px;">' + esc(compName) + ' &bull; LAMPIRAN HASIL PENGUKURAN</div>' +
                     '</td>' +
                     '<td style="width:28%;background:#f8fafc;text-align:center;padding:5px;">' +
-                      '<div style="font-size:11pt;font-weight:800;color:#1B365D;">LANJUTAN #' + pIdx + '</div>' +
+                      '<div style="font-size:11pt;font-weight:800;color:var(--pdf-accent);">LANJUTAN #' + pIdx + '</div>' +
                       '<div style="font-size:10.3pt;font-weight:800;color:#0369a1;margin-top:2px;">' + esc(meggerNum) + '</div>' +
                     '</td>' +
                   '</tr></table>' +
@@ -5089,18 +5162,18 @@
                 '<div>' +
                   '<table class="doc-table" style="margin-bottom:8px;"><tr>' +
                     '<td style="width:14%;text-align:center;background:#ffffff;padding:4px;"><div class="logo-slot" style="width:58px;height:58px;margin:0 auto;display:flex;align-items:center;justify-content:center;"></div></td>' +
-                    '<td style="width:58%;background:#1B365D;color:#ffffff;padding:8px 12px;">' +
+                    '<td style="width:58%;background:var(--pdf-accent);color:#ffffff;padding:8px 12px;">' +
                       '<div style="font-size:15pt;font-weight:800;line-height:1.14;">LAMPIRAN DOKUMENTASI FOTO TEST' + (isFirst ? '' : ' (LANJUTAN)') + '</div>' +
                       '<div style="font-size:11pt;font-weight:700;color:#fde68a;margin-top:3px;">' + esc(compName) + ' &bull; LAMPIRAN 2 BERITA ACARA</div>' +
                     '</td>' +
                     '<td style="width:28%;background:#f8fafc;text-align:center;padding:6px;">' +
-                      '<div style="font-size:12pt;font-weight:800;color:#1B365D;">DOKUMENTASI FOTO</div>' +
+                      '<div style="font-size:12pt;font-weight:800;color:var(--pdf-accent);">DOKUMENTASI FOTO</div>' +
                       '<div style="font-size:10.5pt;font-weight:700;color:#475569;margin-top:3px;">' + (isFirst ? 'LAMPIRAN FOTO' : 'LANJUTAN #' + p) + '</div>' +
                     '</td>' +
                   '</tr></table>' +
                   '<table class="doc-table" style="font-size:10pt;margin-bottom:9px;">' +
                     '<tr><td style="width:17%;font-weight:700;background:#f8fafc;">Project / Lokasi</td><td style="width:35%;font-weight:600;">' + locHtml + '</td><td style="width:18%;font-weight:700;background:#f8fafc;">Nomor BA</td><td style="width:30%;font-weight:700;">' + esc(baNum) + '</td></tr>' +
-                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Pekerjaan</td><td style="font-weight:800;color:#1B365D;">ELEKTRIKAL (' + esc(s.phaseType) + ')</td><td style="font-weight:700;background:#f8fafc;">No. Tes Megger</td><td style="font-weight:700;color:#0369a1;">' + esc(meggerNum) + '</td></tr>' +
+                    '<tr><td style="font-weight:700;background:#f8fafc;">Jenis Pekerjaan</td><td style="font-weight:800;color:var(--pdf-accent);">ELEKTRIKAL (' + esc(s.phaseType) + ')</td><td style="font-weight:700;background:#f8fafc;">No. Tes Megger</td><td style="font-weight:700;color:#0369a1;">' + esc(meggerNum) + '</td></tr>' +
                   '</table>' +
                   gHtml + sigHtml +
                 '</div>' +
@@ -5115,7 +5188,25 @@
           $('photo-sheets-mount').innerHTML = out.join('');
         },
 
-        fitKopLines: function () {
+        applyPdfTheme: function (cfg) {
+          var accent = (cfg && cfg.pdfAccentColor) || DEFAULT_SETTINGS.pdfAccentColor;
+          var tint = '#eff6ff';
+          var m = /^#([0-9a-fA-F]{6})$/.exec(accent);
+          if (m) {
+            var r = parseInt(m[1].slice(0, 2), 16);
+            var g = parseInt(m[1].slice(2, 4), 16);
+            var b = parseInt(m[1].slice(4, 6), 16);
+            tint = 'rgba(' + r + ',' + g + ',' + b + ',0.08)';
+          }
+          document.documentElement.style.setProperty('--pdf-accent', accent);
+          document.documentElement.style.setProperty('--pdf-accent-tint', tint);
+        },
+
+        fitKopLines: function (cfg) {
+          var c = cfg || Store.settings || DEFAULT_SETTINGS;
+          var coCustom = parseFloat(c.kopCompanySize);
+          var tgCustom = parseFloat(c.kopTaglineSize);
+          var subCustom = parseFloat(c.kopSubSize);
           var run = function () {
             var box = $('doc-kop-box');
             if (!box) return;
@@ -5137,12 +5228,33 @@
               spanEl.parentNode.style.fontSize = best.toFixed(2) + 'pt';
               return best;
             };
-            var coPt = fit($('doc-kop-company'), 13, 27);
-            var tgMax = Math.min(13.5, coPt * 0.62);
-            var tgPt = fit($('doc-kop-tagline'), 7.2, Math.max(7.2, tgMax));
-            var subMax = Math.min(11.5, tgPt * 1.05);
-            fit($('doc-kop-address'), 7.2, Math.max(7.2, subMax));
-            fit($('doc-kop-contact'), 7.2, Math.max(7.2, subMax));
+            var coEl = $('doc-kop-company');
+            var tgEl = $('doc-kop-tagline');
+            var adEl = $('doc-kop-address');
+            var ctEl = $('doc-kop-contact');
+            var coPt;
+            if (!isNaN(coCustom) && coCustom > 0 && coEl && coEl.parentNode) {
+              coPt = coCustom;
+              coEl.parentNode.style.fontSize = coPt + 'pt';
+            } else {
+              coPt = fit(coEl, 13, 27);
+            }
+            var tgPt;
+            if (!isNaN(tgCustom) && tgCustom > 0 && tgEl && tgEl.parentNode) {
+              tgPt = tgCustom;
+              tgEl.parentNode.style.fontSize = tgPt + 'pt';
+            } else {
+              var tgMax = Math.min(13.5, coPt * 0.62);
+              tgPt = fit(tgEl, 7.2, Math.max(7.2, tgMax));
+            }
+            if (!isNaN(subCustom) && subCustom > 0) {
+              if (adEl && adEl.parentNode) adEl.parentNode.style.fontSize = subCustom + 'pt';
+              if (ctEl && ctEl.parentNode) ctEl.parentNode.style.fontSize = subCustom + 'pt';
+            } else {
+              var subMax = Math.min(11.5, tgPt * 1.05);
+              fit(adEl, 7.2, Math.max(7.2, subMax));
+              fit(ctEl, 7.2, Math.max(7.2, subMax));
+            }
           };
           run();
           if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
@@ -5185,14 +5297,24 @@
           var insp = esc((s.inspectorName || '').trim() || cfg.defaultInspector || '( .................................................. )');
           var wit = (s.witnessName || '').trim() ? '( ' + esc(s.witnessName.trim()) + ' )' : '( .................................................. )';
 
+          // Apply PDF Theme Accent & Kop Text Colors/Sizes
+          if (typeof this.applyPdfTheme === 'function') this.applyPdfTheme(cfg);
+          var kopCoColor = cfg.kopCompanyColor || DEFAULT_SETTINGS.kopCompanyColor;
+          var kopTgColor = cfg.kopTaglineColor || DEFAULT_SETTINGS.kopTaglineColor;
+          var kopSubColor = cfg.kopSubColor || DEFAULT_SETTINGS.kopSubColor;
+
           // Dynamic Kop & Meter on Sheet 1
           $('doc-kop-company').textContent = compName;
+          $('doc-kop-company').parentNode.style.color = kopCoColor;
           $('doc-kop-tagline').textContent = cfg.companyTagline || DEFAULT_SETTINGS.companyTagline;
+          $('doc-kop-tagline').parentNode.style.color = kopTgColor;
           $('doc-kop-address').textContent = cfg.companyAddress || DEFAULT_SETTINGS.companyAddress;
+          $('doc-kop-address').parentNode.style.color = kopSubColor;
+          $('doc-kop-contact').parentNode.style.color = kopSubColor;
           $('doc-kop-contact').innerHTML =
-            'Telp/WA: <b style="color:#1B365D;">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
-            (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email: <b style="color:#1B365D;">' + esc(cfg.companyEmail) + '</b>') : '');
-          if (typeof this.fitKopLines === 'function') this.fitKopLines();
+            'Telp/WA: <b style="color:var(--pdf-accent);">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
+            (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">' + esc(cfg.companyEmail) + '</b>') : '');
+          if (typeof this.fitKopLines === 'function') this.fitKopLines(cfg);
           $('doc-ba-company-inline').textContent = compName;
           $('doc-ba-sig-company').textContent = compName;
           $('doc-ba-footer-company').textContent = compName + ' — Berita Acara Pengujian Tahanan Isolasi (Megger Test)';
@@ -8870,7 +8992,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.40',
+        APP_VERSION: '1.3.41',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -9614,6 +9736,15 @@
           $('set-companyEmail').value = cfg.companyEmail || '';
           $('set-baCode').value = cfg.baCode || DEFAULT_SETTINGS.baCode;
           $('set-meggerCode').value = cfg.meggerCode || DEFAULT_SETTINGS.meggerCode;
+          if ($('set-kopCompanyColor')) $('set-kopCompanyColor').value = cfg.kopCompanyColor || DEFAULT_SETTINGS.kopCompanyColor;
+          if ($('set-kopTaglineColor')) $('set-kopTaglineColor').value = cfg.kopTaglineColor || DEFAULT_SETTINGS.kopTaglineColor;
+          if ($('set-kopSubColor')) $('set-kopSubColor').value = cfg.kopSubColor || DEFAULT_SETTINGS.kopSubColor;
+          if ($('set-kopCompanySize')) $('set-kopCompanySize').value = cfg.kopCompanySize || '';
+          if ($('set-kopTaglineSize')) $('set-kopTaglineSize').value = cfg.kopTaglineSize || '';
+          if ($('set-kopSubSize')) $('set-kopSubSize').value = cfg.kopSubSize || '';
+          var pdfAcc = cfg.pdfAccentColor || DEFAULT_SETTINGS.pdfAccentColor;
+          if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = pdfAcc;
+          if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = pdfAcc.toUpperCase();
           $('set-meterBrand').value = cfg.meterBrand || '';
           $('set-meterModel').value = cfg.meterModel || '';
           $('set-meterCap').value = cfg.meterCap || '';
@@ -9720,6 +9851,13 @@
           cfg.companyEmail = ($('set-companyEmail').value || '').trim();
           cfg.baCode = ($('set-baCode').value || '').trim().replace(/^\/+|\/+$/g, '') || DEFAULT_SETTINGS.baCode;
           cfg.meggerCode = ($('set-meggerCode').value || '').trim().replace(/^\/+|\/+$/g, '') || DEFAULT_SETTINGS.meggerCode;
+          cfg.kopCompanyColor = ($('set-kopCompanyColor') && $('set-kopCompanyColor').value) || DEFAULT_SETTINGS.kopCompanyColor;
+          cfg.kopTaglineColor = ($('set-kopTaglineColor') && $('set-kopTaglineColor').value) || DEFAULT_SETTINGS.kopTaglineColor;
+          cfg.kopSubColor = ($('set-kopSubColor') && $('set-kopSubColor').value) || DEFAULT_SETTINGS.kopSubColor;
+          cfg.kopCompanySize = ($('set-kopCompanySize') ? $('set-kopCompanySize').value : '').trim();
+          cfg.kopTaglineSize = ($('set-kopTaglineSize') ? $('set-kopTaglineSize').value : '').trim();
+          cfg.kopSubSize = ($('set-kopSubSize') ? $('set-kopSubSize').value : '').trim();
+          cfg.pdfAccentColor = ($('set-pdfAccentColor') && $('set-pdfAccentColor').value) || DEFAULT_SETTINGS.pdfAccentColor;
           cfg.meterBrand = ($('set-meterBrand').value || '').trim() || 'Kyoritsu';
           cfg.meterModel = ($('set-meterModel').value || '').trim() || '3005A';
           cfg.meterCap = ($('set-meterCap').value || '').trim() || '1000 M\u03a9';
@@ -10127,6 +10265,11 @@
           $('btn-open-settings').addEventListener('click', function () { self.openSettingsModal('1'); });
           $('btn-settings-close').addEventListener('click', function () { $('settings-modal').classList.remove('open'); });
           $('btn-settings-save').addEventListener('click', function () { self.saveSettingsFromModal(); });
+          if ($('set-pdfAccentColor')) {
+            $('set-pdfAccentColor').addEventListener('input', function () {
+              if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = String(this.value || '#1B365D').toUpperCase();
+            });
+          }
           $('btn-settings-upload-logo').addEventListener('click', function () {
             self.pickImage('Pilih Gambar Logo Perusahaan', applyLogoFile, 'inp-logo-file');
           });
@@ -10736,6 +10879,20 @@
             else if (act === 'del-preset-grp1p') {
               var i1 = Store.settings.presetGroups1P.indexOf(val);
               if (i1 > -1) { Store.settings.presetGroups1P.splice(i1, 1); Store.saveSettings(); self.renderSettingsLists(); EditorView.renderCheckboxes(); DocView.render(); }
+            }
+            else if (act === 'pick-pdf-accent') {
+              if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = val;
+              if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = String(val || '#1B365D').toUpperCase();
+            }
+            else if (act === 'reset-pdf-theme') {
+              if ($('set-kopCompanyColor')) $('set-kopCompanyColor').value = DEFAULT_SETTINGS.kopCompanyColor;
+              if ($('set-kopTaglineColor')) $('set-kopTaglineColor').value = DEFAULT_SETTINGS.kopTaglineColor;
+              if ($('set-kopSubColor')) $('set-kopSubColor').value = DEFAULT_SETTINGS.kopSubColor;
+              if ($('set-kopCompanySize')) $('set-kopCompanySize').value = '';
+              if ($('set-kopTaglineSize')) $('set-kopTaglineSize').value = '';
+              if ($('set-kopSubSize')) $('set-kopSubSize').value = '';
+              if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = DEFAULT_SETTINGS.pdfAccentColor;
+              if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = DEFAULT_SETTINGS.pdfAccentColor.toUpperCase();
             }
             else if (act === 'archive-open-file' || act === 'archive-clone-file') {
               if (!(window.meggerApi && window.meggerApi.archiveLoad)) return;

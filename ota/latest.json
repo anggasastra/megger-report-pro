@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.40",
-    "fileName":  "patch-v1.3.40.html",
-    "sha256":  "a05c19d86808c3094e20b75f55c4fab246b62b6ee13bc5dee0e454208e7a46e2",
-    "notes":  "Sembunyikan otomatis kolom Daya Terpakai di PDF jika dikosongkan agar tabel Data Instalasi tetap rapi tanpa tanda strip",
-    "publishedAt":  "2026-12-27T11:29:23.0167282+08:00"
+    "version":  "1.3.41",
+    "fileName":  "patch-v1.3.41.html",
+    "sha256":  "53e07cb884cd56490cd82ccf0f14712ff287cffb58fb713a5c355a34cb5e38d5",
+    "notes":  "Rapikan tabel Data Instalasi (slot kosong selalu di kanan bawah), hapus duplikat No. Tes Megger di Lembar 2, tambah pengaturan warna \u0026 ukuran teks Kop Surat, serta kustomisasi warna aksen PDF",
+    "publishedAt":  "2026-12-27T11:49:51.2671019+08:00"
 }
