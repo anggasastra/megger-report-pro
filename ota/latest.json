@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.22",
-    "fileName":  "patch-v1.3.22.html",
-    "sha256":  "21a4815566894353a67091bf8c2f3c7f48fe19aea457fb8484ac1252e7cdc5e8",
-    "notes":  "Tambah Pengaturan Watermark PDF (preset \u0026 transparansi) dan fitur Pengetesan Penangkal Petir (independen/gabung dengan Grounding Test)",
-    "publishedAt":  "2026-12-27T07:57:07.5401245+08:00"
+    "version":  "1.3.23",
+    "fileName":  "patch-v1.3.23.html",
+    "sha256":  "e889f14078d42527f1a1407fcdb66a991ab52320f35a4ed08db6b7ace2889c27",
+    "notes":  "Perbaikan watermark diagonal (-45 deg) dengan auto-scale ukuran font \u0026 wrapping agar teks panjang tidak terpotong",
+    "publishedAt":  "2026-12-27T08:03:51.5865270+08:00"
 }

@@ -1927,9 +1927,10 @@
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .pdf-watermark-layer span {
-      font-size: 56pt; font-weight: 900; letter-spacing: 0.14em; color: #1B365D;
-      text-transform: uppercase; transform: rotate(-32deg); white-space: nowrap;
-      user-select: none; text-align: center;
+      font-size: 52pt; font-weight: 900; letter-spacing: 0.12em; color: #1B365D;
+      text-transform: uppercase; transform: rotate(-45deg); white-space: normal;
+      max-width: 120%; line-height: 1.1; word-break: break-word;
+      user-select: none; text-align: center; padding: 0 8px;
     }
   </style>
 </head>
@@ -7967,7 +7968,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.22',
+        APP_VERSION: '1.3.23',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -8270,168 +8271,6 @@
 
         renderSignaturePreviews: function () {
           var s = Store.state;
-          var fill = function (id, data, label) {
-            var box = $(id);
-            if (!box) return;
-            box.innerHTML = data
-              ? '<img src="' + esc(data) + '" alt="TTD" />'
-              : '<span class="sig-empty">Belum ada TTD ' + label + '</span>';
-          };
-          fill('sig-preview-inspector', s.sigInspector, 'pemeriksa');
-          fill('sig-preview-witness', s.sigWitness, 'pengawas');
-          if (Store.settings) fill('set-sig-default-preview', Store.settings.defaultSigInspector, 'default');
-        },
-
-        trimSignature: function (img) {
-          var MAXW = 1000;
-          var w = img.naturalWidth || img.width;
-          var h = img.naturalHeight || img.height;
-          if (!w || !h) return '';
-          var scale = Math.min(1, MAXW / w);
-          var cw = Math.max(1, Math.round(w * scale));
-          var ch = Math.max(1, Math.round(h * scale));
-          var c = document.createElement('canvas');
-          c.width = cw; c.height = ch;
-          var ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, cw, ch);
-
-          var data;
-          try { data = ctx.getImageData(0, 0, cw, ch).data; } catch (e) { return c.toDataURL('image/png'); }
-
-          var minX = cw, minY = ch, maxX = -1, maxY = -1;
-          for (var y = 0; y < ch; y++) {
-            for (var x = 0; x < cw; x++) {
-              var i = (y * cw + x) * 4;
-              if (data[i + 3] < 18) continue;
-              if (data[i] > 244 && data[i + 1] > 244 && data[i + 2] > 244) continue;
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-              if (y > maxY) maxY = y;
-            }
-          }
-          if (maxX < 0) return c.toDataURL('image/png');
-
-          var pad = Math.round(Math.min(cw, ch) * 0.02) + 2;
-          minX = Math.max(0, minX - pad);
-          minY = Math.max(0, minY - pad);
-          maxX = Math.min(cw - 1, maxX + pad);
-          maxY = Math.min(ch - 1, maxY + pad);
-
-          var bw = maxX - minX + 1;
-          var bh = maxY - minY + 1;
-          var ow = Math.min(700, bw);
-          var oh = Math.max(1, Math.round(bh * (ow / bw)));
-          var out = document.createElement('canvas');
-          out.width = ow; out.height = oh;
-          var octx = out.getContext('2d');
-          if ('imageSmoothingQuality' in octx) octx.imageSmoothingQuality = 'high';
-          octx.drawImage(c, minX, minY, bw, bh, 0, 0, ow, oh);
-          return out.toDataURL('image/png');
-        },
-
-        dataUrlToFile: function (dataUrl, name) {
-          var parts = String(dataUrl || '').split(',');
-          var mime = (String(parts[0]).match(/data:([^;]+)/) || [])[1] || 'image/png';
-          var bin = atob(parts[1] || '');
-          var arr = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-          try { return new File([arr], name || 'gambar', { type: mime }); }
-          catch (e) { var b = new Blob([arr], { type: mime }); b.name = name || 'gambar'; return b; }
-        },
-
-        pickImage: function (title, onFile, fallbackInputId) {
-          var self = this;
-          if (window.meggerApi && window.meggerApi.pickImage) {
-            window.meggerApi.pickImage({ title: title || 'Pilih Gambar' }).then(function (r) {
-              if (!r || r.canceled || !r.dataUrl) {
-                if (r && r.ok === false) self.toast('Gagal membuka file: ' + (r.error || 'tidak diketahui'));
-                return;
-              }
-              onFile(self.dataUrlToFile(r.dataUrl, r.name));
-            }).catch(function () { self.toast('Gagal membuka dialog file.'); });
-            return;
-          }
-          var fb = fallbackInputId ? document.getElementById(fallbackInputId) : null;
-          if (fb) { fb._customHandler = onFile; fb.value = ''; fb.click(); }
-        },
-
-        pickImages: function (title, onFiles, fallbackInputId) {
-          var self = this;
-          if (window.meggerApi && window.meggerApi.pickImages) {
-            window.meggerApi.pickImages({ title: title || 'Pilih Gambar (bisa banyak)' }).then(function (r) {
-              if (!r || r.canceled || !r.files || !r.files.length) {
-                if (r && r.ok === false) self.toast('Gagal membuka file: ' + (r.error || 'tidak diketahui'));
-                return;
-              }
-              onFiles(r.files.map(function (f) { return self.dataUrlToFile(f.dataUrl, f.name); }));
-            }).catch(function () { self.toast('Gagal membuka dialog file.'); });
-            return;
-          }
-          var fb = fallbackInputId ? document.getElementById(fallbackInputId) : null;
-          if (fb) { fb.value = ''; fb.click(); }
-        },
-
-        processSignatureFile: function (file, cb) {
-          if (!file || !/^image\//.test(file.type || '')) { this.toast('Pilih file gambar (PNG / JPG).'); return; }
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var dataUrl = '';
-              try { dataUrl = App.trimSignature(img); } catch (e) { dataUrl = ''; }
-              if (!dataUrl) { App.toast('Gambar TTD gagal diproses.'); return; }
-              cb(dataUrl);
-            };
-            img.onerror = function () { App.toast('File gambar tidak bisa dibaca.'); };
-            img.src = ev.target.result;
-          };
-          reader.onerror = function () { App.toast('Gagal membaca file.'); };
-          reader.readAsDataURL(file);
-        },
-
-        processImageFile: function (file, opts, cb) {
-          opts = opts || {};
-          if (!file || !/^image\//.test(file.type || '')) { this.toast('Pilih file gambar (PNG / JPG).'); return; }
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var origW = img.naturalWidth || img.width || 1;
-              var origH = img.naturalHeight || img.height || 1;
-              var meta = { width: origW, height: origH, portrait: origH > origW, ar: origW / Math.max(1, origH) };
-              try {
-                var MAX = opts.max || 800;
-                var w = origW, h = origH;
-                if (w > MAX || h > MAX) { if (w > h) { h = Math.round(h * MAX / w); w = MAX; } else { w = Math.round(w * MAX / h); h = MAX; } }
-                var c = document.createElement('canvas'); c.width = w; c.height = h;
-                var ctx = c.getContext('2d');
-                var usePng = !!opts.png;
-                if (!usePng) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
-                ctx.drawImage(img, 0, 0, w, h);
-                cb(usePng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', opts.quality || 0.75), meta);
-              } catch (err) { cb(ev.target.result, meta); }
-            };
-            img.onerror = function () { App.toast('File gambar tidak bisa dibaca.'); };
-            img.src = ev.target.result;
-          };
-          reader.onerror = function () { App.toast('Gagal membaca file gambar.'); };
-          reader.readAsDataURL(file);
-        },
-
-        /* ===== SMART HELPER: AUTO-EVALUATE CATEGORIES & CONCLUSION ===== */
-        autoEvaluateResults: function () {
-          var s = Store.state;
-          var groups = Store.syncMeggerGroups();
-          if (!groups.length) { this.toast('Belum ada group aktif untuk dievaluasi.'); return; }
-          var vInfo = CFG.VOLTAGE_INFO[s.testVoltage] || CFG.VOLTAGE_INFO['1000 V'];
-          var totalFilled = 0, totalLow = 0, totalFailPu = 0, lowDetails = [];
-          var catRank = { 'Sangat Baik': 4, 'Baik': 3, 'Kurang Baik': 2, 'Buruk': 1 };
-          var minGroupRank = 4;
-
-          groups.forEach(function (grp) {
-            var gFilled = 0, gHigh = 0, gLow = 0, gFailPu = 0;
-            (grp.items || []).forEach(function (pt) {
               var st = EditorView.parsePointStatus(pt.measuredValue, s.testVoltage);
               if (st.empty) return;
               gFilled++; totalFilled++;
@@ -8916,6 +8755,9 @@
             var span = document.createElement('span');
             span.textContent = text;
             span.style.opacity = String(opacity);
+            if (text.length > 26) span.style.fontSize = '30pt';
+            else if (text.length > 18) span.style.fontSize = '38pt';
+            else if (text.length > 12) span.style.fontSize = '44pt';
             layer.appendChild(span);
             page.appendChild(layer);
           });
