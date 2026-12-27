@@ -2808,14 +2808,17 @@
           <!-- LEMBAR 1: BERITA ACARA -->
           <section id="a4-sheet-1" class="a4-page">
             <div>
-              <div style="border-bottom:3.5px double var(--pdf-accent);padding-bottom:9px;margin-bottom:10px;display:flex;align-items:stretch;gap:14px;">
-                <div class="logo-slot" style="width:90px;height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
-                <div id="doc-kop-box" style="display:flex;flex-direction:column;justify-content:space-between;min-width:0;flex:1;height:88px;text-align:left;overflow:hidden;">
-                  <div style="font-size:20pt;font-weight:800;color:#1B365D;letter-spacing:0.25px;line-height:0.86;white-space:nowrap;text-align:left;"><span id="doc-kop-company" style="display:inline-block;">NAMA PERUSAHAAN ANDA</span></div>
-                  <div style="font-size:10.5pt;font-weight:800;color:#0369a1;line-height:1.02;white-space:nowrap;text-align:left;"><span id="doc-kop-tagline" style="display:inline-block;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</span></div>
-                  <div style="font-size:9.8pt;color:#334155;line-height:1.06;white-space:nowrap;text-align:left;"><span id="doc-kop-address" style="display:inline-block;">Alamat Lengkap Perusahaan Anda</span></div>
-                  <div style="font-size:9.8pt;color:#334155;line-height:0.90;white-space:nowrap;text-align:left;"><span id="doc-kop-contact" style="display:inline-block;">Telp/WA: <b style="color:var(--pdf-accent);">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">email@perusahaan.com</b></span></div>
+              <div id="doc-kop-text-wrap" style="border-bottom:3.5px double var(--pdf-accent);padding-bottom:9px;margin-bottom:10px;display:flex;align-items:center;gap:14px;">
+                <div class="logo-slot" style="width:88px;height:88px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+                <div id="doc-kop-box" style="display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:1;min-height:88px;text-align:left;overflow:visible;">
+                  <div style="font-family:Arial,'Segoe UI',sans-serif;font-size:20pt;font-weight:700;color:#1B365D;letter-spacing:0.3px;line-height:1.08;white-space:nowrap;text-align:left;"><span id="doc-kop-company" style="display:inline-block;">NAMA PERUSAHAAN ANDA</span></div>
+                  <div style="font-size:10.2pt;font-weight:700;color:#0369a1;line-height:1.15;white-space:nowrap;text-align:left;"><span id="doc-kop-tagline" style="display:inline-block;">KONTRAKTOR MEP, INSTALATIR LISTRIK &amp; PENGUJIAN INSTALASI</span></div>
+                  <div style="font-size:9.4pt;color:#334155;line-height:1.24;white-space:nowrap;text-align:left;"><span id="doc-kop-address" style="display:inline-block;">Alamat Lengkap Perusahaan Anda</span></div>
+                  <div style="font-size:9.4pt;color:#334155;line-height:1.24;white-space:nowrap;text-align:left;"><span id="doc-kop-contact" style="display:inline-block;">Telp/WA: <b style="color:var(--pdf-accent);">08xx-xxxx-xxxx</b> &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">email@perusahaan.com</b></span></div>
                 </div>
+              </div>
+              <div id="doc-kop-image-wrap" style="display:none;margin-bottom:10px;text-align:center;">
+                <img id="doc-kop-img" alt="Kop Surat Perusahaan" style="width:100%;max-height:118px;object-fit:contain;display:block;margin:0 auto;" />
               </div>
 
               <div style="text-align:center;margin:7px 0 10px 0;">
@@ -3019,6 +3022,29 @@
           </div>
 
           <div class="settings-group">
+            <h4 class="settings-group-title">Mode Tampilan Kop Surat (Lembar Berita Acara)</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-kop-mode-text" class="btn btn-navy btn-sm" data-action="set-kop-mode" data-val="text">Teks &amp; Logo (Otomatis)</button>
+              <button type="button" id="btn-kop-mode-image" class="btn btn-outline btn-sm" data-action="set-kop-mode" data-val="image">Import Gambar Kop Lengkap (PNG / JPG)</button>
+            </div>
+            <div id="settings-kop-image-panel" class="hidden" style="margin-top:4px;padding:10px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;display:flex;flex-direction:column;gap:8px;">
+              <div id="settings-kop-img-preview" style="min-height:60px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                <span class="field-hint">Belum ada gambar kop surat diunggah.</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-settings-upload-kop" class="btn btn-navy btn-sm">Unggah Gambar Kop (PNG / JPG)</button>
+                <button type="button" id="btn-settings-clear-kop" class="btn btn-outline btn-sm">Hapus Gambar</button>
+                <input type="file" id="inp-kop-file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">
+                <input type="checkbox" id="set-kopImageBorder" style="width:14px;height:14px;accent-color:var(--navy);" />
+                Tampilkan garis pembatas ganda di bawah gambar kop
+              </label>
+              <div class="field-hint">Gunakan file PNG/JPG kop surat memanjang (misal 2000&times;320 px). Identitas perusahaan di bawah tetap digunakan untuk isi Berita Acara, tanda tangan, dan footer.</div>
+            </div>
+          </div>
+
+          <div class="settings-group">
             <h4 class="settings-group-title">Identitas Kop Surat &amp; Format Nomor</h4>
             <div class="grid-2">
               <div><label class="field-label" for="set-companyName">Nama Perusahaan</label><input type="text" id="set-companyName" class="input-ctrl" /></div>
@@ -3033,38 +3059,25 @@
               <div><label class="field-label" for="set-baCode">Kode Tengah Nomor BA</label><input type="text" id="set-baCode" class="input-ctrl" placeholder="BA-MEGGER/MEP" /></div>
               <div><label class="field-label" for="set-meggerCode">Kode Tengah Nomor Form Megger</label><input type="text" id="set-meggerCode" class="input-ctrl" placeholder="TES-MEGGER/MEP" /></div>
             </div>
-            <div style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px;">
+            <div id="settings-kop-colors-wrap" style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.3px;">Warna &amp; Ukuran Teks Kop Surat</div>
-                <button type="button" class="btn btn-outline btn-xs" data-action="reset-pdf-theme">Reset Default</button>
+                <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.3px;">Warna Teks Kop Surat (Mode Teks)</div>
+                <button type="button" class="btn btn-outline btn-xs" data-action="reset-pdf-theme">Reset Warna Default</button>
               </div>
               <div class="grid-3">
-                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
-                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Nama Perusahaan</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <input type="color" id="set-kopCompanyColor" value="#1B365D" title="Warna Nama Perusahaan" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
-                    <input type="number" id="set-kopCompanySize" class="input-ctrl" placeholder="Auto" min="10" max="36" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
-                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
-                  </div>
-                </div>
-                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
-                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Bidang Usaha</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <input type="color" id="set-kopTaglineColor" value="#0369a1" title="Warna Bidang Usaha" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
-                    <input type="number" id="set-kopTaglineSize" class="input-ctrl" placeholder="Auto" min="7" max="20" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
-                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
-                  </div>
-                </div>
-                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:7px;">
-                  <div style="font-size:10.5px;font-weight:700;color:#334155;margin-bottom:5px;">Alamat &amp; Kontak</div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <input type="color" id="set-kopSubColor" value="#334155" title="Warna Alamat & Kontak" style="width:30px;height:28px;border:1px solid #cbd5e1;border-radius:5px;padding:2px;cursor:pointer;background:#fff;flex-shrink:0;" />
-                    <input type="number" id="set-kopSubSize" class="input-ctrl" placeholder="Auto" min="7" max="16" step="0.5" style="padding:4px 6px;font-size:11.5px;" />
-                    <span style="font-size:10.5px;font-weight:700;color:#64748b;">pt</span>
-                  </div>
-                </div>
+                <label style="display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;cursor:pointer;">
+                  <input type="color" id="set-kopCompanyColor" value="#1B365D" title="Warna Nama Perusahaan" style="width:28px;height:26px;border:1px solid #cbd5e1;border-radius:5px;padding:1px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                  <span style="font-size:11px;font-weight:700;color:#334155;">Nama Perusahaan</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;cursor:pointer;">
+                  <input type="color" id="set-kopTaglineColor" value="#0369a1" title="Warna Bidang Usaha" style="width:28px;height:26px;border:1px solid #cbd5e1;border-radius:5px;padding:1px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                  <span style="font-size:11px;font-weight:700;color:#334155;">Bidang Usaha</span>
+                </label>
+                <label style="display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;cursor:pointer;">
+                  <input type="color" id="set-kopSubColor" value="#334155" title="Warna Alamat & Kontak" style="width:28px;height:26px;border:1px solid #cbd5e1;border-radius:5px;padding:1px;cursor:pointer;background:#fff;flex-shrink:0;" />
+                  <span style="font-size:11px;font-weight:700;color:#334155;">Alamat &amp; Kontak</span>
+                </label>
               </div>
-              <div class="field-hint">Kosongkan ukuran (Auto) agar teks kop otomatis menyesuaikan lebar halaman.</div>
             </div>
             <div style="border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:2px;display:flex;flex-direction:column;gap:7px;">
               <div style="font-size:11px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.3px;">Warna Aksen Dokumen PDF</div>
@@ -3788,12 +3801,12 @@
         companyEmail: 'email@perusahaan.com',
         baCode: 'BA-MEGGER/MEP',
         meggerCode: 'TES-MEGGER/MEP',
+        kopMode: 'text',
+        kopImage: '',
+        kopImageBorder: false,
         kopCompanyColor: '#1B365D',
         kopTaglineColor: '#0369a1',
         kopSubColor: '#334155',
-        kopCompanySize: '',
-        kopTaglineSize: '',
-        kopSubSize: '',
         pdfAccentColor: '#1B365D',
         companyLogo: '',
         meterBrand: 'Kyoritsu',
@@ -5202,11 +5215,7 @@
           document.documentElement.style.setProperty('--pdf-accent-tint', tint);
         },
 
-        fitKopLines: function (cfg) {
-          var c = cfg || Store.settings || DEFAULT_SETTINGS;
-          var coCustom = parseFloat(c.kopCompanySize);
-          var tgCustom = parseFloat(c.kopTaglineSize);
-          var subCustom = parseFloat(c.kopSubSize);
+        fitKopLines: function () {
           var run = function () {
             var box = $('doc-kop-box');
             if (!box) return;
@@ -5228,33 +5237,12 @@
               spanEl.parentNode.style.fontSize = best.toFixed(2) + 'pt';
               return best;
             };
-            var coEl = $('doc-kop-company');
-            var tgEl = $('doc-kop-tagline');
-            var adEl = $('doc-kop-address');
-            var ctEl = $('doc-kop-contact');
-            var coPt;
-            if (!isNaN(coCustom) && coCustom > 0 && coEl && coEl.parentNode) {
-              coPt = coCustom;
-              coEl.parentNode.style.fontSize = coPt + 'pt';
-            } else {
-              coPt = fit(coEl, 13, 27);
-            }
-            var tgPt;
-            if (!isNaN(tgCustom) && tgCustom > 0 && tgEl && tgEl.parentNode) {
-              tgPt = tgCustom;
-              tgEl.parentNode.style.fontSize = tgPt + 'pt';
-            } else {
-              var tgMax = Math.min(13.5, coPt * 0.62);
-              tgPt = fit(tgEl, 7.2, Math.max(7.2, tgMax));
-            }
-            if (!isNaN(subCustom) && subCustom > 0) {
-              if (adEl && adEl.parentNode) adEl.parentNode.style.fontSize = subCustom + 'pt';
-              if (ctEl && ctEl.parentNode) ctEl.parentNode.style.fontSize = subCustom + 'pt';
-            } else {
-              var subMax = Math.min(11.5, tgPt * 1.05);
-              fit(adEl, 7.2, Math.max(7.2, subMax));
-              fit(ctEl, 7.2, Math.max(7.2, subMax));
-            }
+            var coPt = fit($('doc-kop-company'), 13, 21.5);
+            var tgMax = Math.min(11.2, coPt * 0.56);
+            var tgPt = fit($('doc-kop-tagline'), 7.4, Math.max(7.4, tgMax));
+            var subMax = Math.min(9.8, tgPt * 0.96);
+            fit($('doc-kop-address'), 7.2, Math.max(7.2, subMax));
+            fit($('doc-kop-contact'), 7.2, Math.max(7.2, subMax));
           };
           run();
           if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
@@ -5297,24 +5285,36 @@
           var insp = esc((s.inspectorName || '').trim() || cfg.defaultInspector || '( .................................................. )');
           var wit = (s.witnessName || '').trim() ? '( ' + esc(s.witnessName.trim()) + ' )' : '( .................................................. )';
 
-          // Apply PDF Theme Accent & Kop Text Colors/Sizes
+          // Apply PDF Theme Accent & Kop Mode (Text vs Full PNG Image)
           if (typeof this.applyPdfTheme === 'function') this.applyPdfTheme(cfg);
-          var kopCoColor = cfg.kopCompanyColor || DEFAULT_SETTINGS.kopCompanyColor;
-          var kopTgColor = cfg.kopTaglineColor || DEFAULT_SETTINGS.kopTaglineColor;
-          var kopSubColor = cfg.kopSubColor || DEFAULT_SETTINGS.kopSubColor;
-
-          // Dynamic Kop & Meter on Sheet 1
-          $('doc-kop-company').textContent = compName;
-          $('doc-kop-company').parentNode.style.color = kopCoColor;
-          $('doc-kop-tagline').textContent = cfg.companyTagline || DEFAULT_SETTINGS.companyTagline;
-          $('doc-kop-tagline').parentNode.style.color = kopTgColor;
-          $('doc-kop-address').textContent = cfg.companyAddress || DEFAULT_SETTINGS.companyAddress;
-          $('doc-kop-address').parentNode.style.color = kopSubColor;
-          $('doc-kop-contact').parentNode.style.color = kopSubColor;
-          $('doc-kop-contact').innerHTML =
-            'Telp/WA: <b style="color:var(--pdf-accent);">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
-            (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">' + esc(cfg.companyEmail) + '</b>') : '');
-          if (typeof this.fitKopLines === 'function') this.fitKopLines(cfg);
+          var useImgKop = (cfg.kopMode === 'image') && !!cfg.kopImage;
+          var kopTextWrap = $('doc-kop-text-wrap');
+          var kopImgWrap = $('doc-kop-image-wrap');
+          var kopImgEl = $('doc-kop-img');
+          if (kopTextWrap) kopTextWrap.style.display = useImgKop ? 'none' : 'flex';
+          if (kopImgWrap) {
+            kopImgWrap.style.display = useImgKop ? 'block' : 'none';
+            kopImgWrap.style.borderBottom = (useImgKop && cfg.kopImageBorder) ? '3.5px double var(--pdf-accent)' : 'none';
+            kopImgWrap.style.paddingBottom = (useImgKop && cfg.kopImageBorder) ? '8px' : '0';
+          }
+          if (useImgKop && kopImgEl) {
+            kopImgEl.src = cfg.kopImage;
+          } else {
+            var kopCoColor = cfg.kopCompanyColor || DEFAULT_SETTINGS.kopCompanyColor;
+            var kopTgColor = cfg.kopTaglineColor || DEFAULT_SETTINGS.kopTaglineColor;
+            var kopSubColor = cfg.kopSubColor || DEFAULT_SETTINGS.kopSubColor;
+            $('doc-kop-company').textContent = compName;
+            $('doc-kop-company').parentNode.style.color = kopCoColor;
+            $('doc-kop-tagline').textContent = cfg.companyTagline || DEFAULT_SETTINGS.companyTagline;
+            $('doc-kop-tagline').parentNode.style.color = kopTgColor;
+            $('doc-kop-address').textContent = cfg.companyAddress || DEFAULT_SETTINGS.companyAddress;
+            $('doc-kop-address').parentNode.style.color = kopSubColor;
+            $('doc-kop-contact').parentNode.style.color = kopSubColor;
+            $('doc-kop-contact').innerHTML =
+              'Telp/WA: <b style="color:var(--pdf-accent);">' + esc(cfg.companyPhone || DEFAULT_SETTINGS.companyPhone) + '</b>' +
+              (cfg.companyEmail ? (' &nbsp;&bull;&nbsp; Email: <b style="color:var(--pdf-accent);">' + esc(cfg.companyEmail) + '</b>') : '');
+            if (typeof this.fitKopLines === 'function') this.fitKopLines();
+          }
           $('doc-ba-company-inline').textContent = compName;
           $('doc-ba-sig-company').textContent = compName;
           $('doc-ba-footer-company').textContent = compName + ' — Berita Acara Pengujian Tahanan Isolasi (Megger Test)';
@@ -8992,7 +8992,7 @@
 
       /* 7. APP CONTROLLER, SETTINGS, ARCHIVE & HELPERS MODULE */
       var App = {
-        APP_VERSION: '1.3.41',
+        APP_VERSION: '1.3.42',
         _updating: false,
 
         checkForUpdate: async function (manual) {
@@ -9739,12 +9739,11 @@
           if ($('set-kopCompanyColor')) $('set-kopCompanyColor').value = cfg.kopCompanyColor || DEFAULT_SETTINGS.kopCompanyColor;
           if ($('set-kopTaglineColor')) $('set-kopTaglineColor').value = cfg.kopTaglineColor || DEFAULT_SETTINGS.kopTaglineColor;
           if ($('set-kopSubColor')) $('set-kopSubColor').value = cfg.kopSubColor || DEFAULT_SETTINGS.kopSubColor;
-          if ($('set-kopCompanySize')) $('set-kopCompanySize').value = cfg.kopCompanySize || '';
-          if ($('set-kopTaglineSize')) $('set-kopTaglineSize').value = cfg.kopTaglineSize || '';
-          if ($('set-kopSubSize')) $('set-kopSubSize').value = cfg.kopSubSize || '';
+          if ($('set-kopImageBorder')) $('set-kopImageBorder').checked = !!cfg.kopImageBorder;
           var pdfAcc = cfg.pdfAccentColor || DEFAULT_SETTINGS.pdfAccentColor;
           if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = pdfAcc;
           if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = pdfAcc.toUpperCase();
+          this.renderKopModeUI(cfg.kopMode || 'text', cfg.kopImage || '');
           $('set-meterBrand').value = cfg.meterBrand || '';
           $('set-meterModel').value = cfg.meterModel || '';
           $('set-meterCap').value = cfg.meterCap || '';
@@ -9781,6 +9780,24 @@
 
           this.switchSettingsTab(tabNum || '1');
           $('settings-modal').classList.add('open');
+        },
+
+        renderKopModeUI: function (mode, imgSrc) {
+          var isImg = mode === 'image';
+          var bTxt = $('btn-kop-mode-text');
+          var bImg = $('btn-kop-mode-image');
+          if (bTxt) { bTxt.className = 'btn btn-sm ' + (isImg ? 'btn-outline' : 'btn-navy'); }
+          if (bImg) { bImg.className = 'btn btn-sm ' + (isImg ? 'btn-navy' : 'btn-outline'); }
+          var pnl = $('settings-kop-image-panel');
+          if (pnl) { pnl.classList.toggle('hidden', !isImg); pnl.style.display = isImg ? 'flex' : 'none'; }
+          var colW = $('settings-kop-colors-wrap');
+          if (colW) colW.style.display = isImg ? 'none' : 'flex';
+          var prev = $('settings-kop-img-preview');
+          if (prev) {
+            prev.innerHTML = imgSrc
+              ? '<img src="' + imgSrc + '" alt="Preview Kop" style="width:100%;max-height:92px;object-fit:contain;display:block;" />'
+              : '<span class="field-hint">Belum ada gambar kop surat diunggah.</span>';
+          }
         },
 
         switchSettingsTab: function (num) {
@@ -9854,9 +9871,7 @@
           cfg.kopCompanyColor = ($('set-kopCompanyColor') && $('set-kopCompanyColor').value) || DEFAULT_SETTINGS.kopCompanyColor;
           cfg.kopTaglineColor = ($('set-kopTaglineColor') && $('set-kopTaglineColor').value) || DEFAULT_SETTINGS.kopTaglineColor;
           cfg.kopSubColor = ($('set-kopSubColor') && $('set-kopSubColor').value) || DEFAULT_SETTINGS.kopSubColor;
-          cfg.kopCompanySize = ($('set-kopCompanySize') ? $('set-kopCompanySize').value : '').trim();
-          cfg.kopTaglineSize = ($('set-kopTaglineSize') ? $('set-kopTaglineSize').value : '').trim();
-          cfg.kopSubSize = ($('set-kopSubSize') ? $('set-kopSubSize').value : '').trim();
+          cfg.kopImageBorder = !!($('set-kopImageBorder') && $('set-kopImageBorder').checked);
           cfg.pdfAccentColor = ($('set-pdfAccentColor') && $('set-pdfAccentColor').value) || DEFAULT_SETTINGS.pdfAccentColor;
           cfg.meterBrand = ($('set-meterBrand').value || '').trim() || 'Kyoritsu';
           cfg.meterModel = ($('set-meterModel').value || '').trim() || '3005A';
@@ -10286,6 +10301,38 @@
             e.target.value = '';
             applyLogoFile(f);
           });
+          function applyKopImageFile(f) {
+            if (!f) return;
+            self.processImageFile(f, { max: 1800, quality: 0.92, png: /png/i.test(f.type || '') }, function (dataUrl) {
+              Store.settings.kopImage = dataUrl;
+              Store.settings.kopMode = 'image';
+              Store.saveSettings();
+              self.renderKopModeUI('image', dataUrl);
+              DocView.render();
+              self.toast('Gambar kop surat berhasil diunggah.');
+            });
+          }
+          if ($('btn-settings-upload-kop')) {
+            $('btn-settings-upload-kop').addEventListener('click', function () {
+              self.pickImage('Pilih Gambar Kop Surat Lengkap (PNG / JPG)', applyKopImageFile, 'inp-kop-file');
+            });
+          }
+          if ($('btn-settings-clear-kop')) {
+            $('btn-settings-clear-kop').addEventListener('click', function () {
+              Store.settings.kopImage = '';
+              Store.saveSettings();
+              self.renderKopModeUI(Store.settings.kopMode || 'image', '');
+              DocView.render();
+              self.toast('Gambar kop surat dihapus.');
+            });
+          }
+          if ($('inp-kop-file')) {
+            $('inp-kop-file').addEventListener('change', function (e) {
+              var f = e.target.files && e.target.files[0];
+              e.target.value = '';
+              applyKopImageFile(f);
+            });
+          }
           document.querySelectorAll('.modal-tab-btn').forEach(function (b) {
             b.addEventListener('click', function () { self.switchSettingsTab(b.getAttribute('data-stab')); });
           });
@@ -10880,6 +10927,10 @@
               var i1 = Store.settings.presetGroups1P.indexOf(val);
               if (i1 > -1) { Store.settings.presetGroups1P.splice(i1, 1); Store.saveSettings(); self.renderSettingsLists(); EditorView.renderCheckboxes(); DocView.render(); }
             }
+            else if (act === 'set-kop-mode') {
+              Store.settings.kopMode = (val === 'image') ? 'image' : 'text';
+              self.renderKopModeUI(Store.settings.kopMode, Store.settings.kopImage || '');
+            }
             else if (act === 'pick-pdf-accent') {
               if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = val;
               if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = String(val || '#1B365D').toUpperCase();
@@ -10888,9 +10939,6 @@
               if ($('set-kopCompanyColor')) $('set-kopCompanyColor').value = DEFAULT_SETTINGS.kopCompanyColor;
               if ($('set-kopTaglineColor')) $('set-kopTaglineColor').value = DEFAULT_SETTINGS.kopTaglineColor;
               if ($('set-kopSubColor')) $('set-kopSubColor').value = DEFAULT_SETTINGS.kopSubColor;
-              if ($('set-kopCompanySize')) $('set-kopCompanySize').value = '';
-              if ($('set-kopTaglineSize')) $('set-kopTaglineSize').value = '';
-              if ($('set-kopSubSize')) $('set-kopSubSize').value = '';
               if ($('set-pdfAccentColor')) $('set-pdfAccentColor').value = DEFAULT_SETTINGS.pdfAccentColor;
               if ($('lbl-pdfAccentHex')) $('lbl-pdfAccentHex').textContent = DEFAULT_SETTINGS.pdfAccentColor.toUpperCase();
             }

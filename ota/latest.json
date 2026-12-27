@@ -1,8 +1,8 @@
 {
     "type":  "patch",
-    "version":  "1.3.41",
-    "fileName":  "patch-v1.3.41.html",
-    "sha256":  "53e07cb884cd56490cd82ccf0f14712ff287cffb58fb713a5c355a34cb5e38d5",
-    "notes":  "Rapikan tabel Data Instalasi (slot kosong selalu di kanan bawah), hapus duplikat No. Tes Megger di Lembar 2, tambah pengaturan warna \u0026 ukuran teks Kop Surat, serta kustomisasi warna aksen PDF",
-    "publishedAt":  "2026-12-27T11:49:51.2671019+08:00"
+    "version":  "1.3.42",
+    "fileName":  "patch-v1.3.42.html",
+    "sha256":  "90609e6245bebbee2fd75a6e9b805ad582801a2c8c41d92b75c54241708fe270",
+    "notes":  "Tambah opsi Mode Kop Surat (Teks \u0026 Logo atau Import Gambar Kop Lengkap PNG/JPG) serta perbaiki kerapian spasi \u0026 font kop teks agar tidak terpotong",
+    "publishedAt":  "2026-12-27T12:15:02.8600442+08:00"
 }
